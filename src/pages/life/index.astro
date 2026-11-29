@@ -10,20 +10,21 @@
   <title>中村達希の記録</title>
   <meta name="robots" content="noindex">
   <meta name="description" content="なにげない一日を、ここに置く。研究のモデルには、しない。">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
   <style>
     :root {
       color-scheme: light;
       --paper: #F6EFE4;
-      --ink: #1C1915;
+      --ink: var(--ink-primary);
       --date: #6B5E4E;
-      --rule: #E3DCD0;
+      --rule: var(--border-warm);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       color: var(--ink);
-      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
-      line-height: 1.9;
+      font-family: var(--font-serif);
+      line-height: var(--leading-relaxed);
       letter-spacing: 0.03em;
       background:
         radial-gradient(900px 520px at 50% -8%, #FFF9F2 0%, rgba(255, 249, 242, 0) 60%),
@@ -58,13 +59,13 @@
     .notebook {
       position: relative;
       z-index: 2;
-      max-width: 36rem;
+      max-width: var(--width-prose);
       margin: 0 auto;
       padding: 2.5rem 1.5rem 5rem;
     }
     .top-nav {
       margin-bottom: 2.2rem;
-      font-family: system-ui, sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.88rem;
     }
     .top-nav a {
@@ -104,7 +105,7 @@
       font-size: 1.05rem;
       font-weight: 500;
       color: var(--date);
-      font-family: system-ui, sans-serif;
+      font-family: var(--font-sans);
       border-bottom: 1px solid var(--rule);
       padding-bottom: 0.5rem;
       margin-bottom: 1.5rem;
@@ -124,7 +125,7 @@
     .record-date {
       color: var(--date);
       font-size: 0.88rem;
-      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-family: var(--font-mono);
       white-space: nowrap;
     }
     .record-body { font-size: 0.98rem; }

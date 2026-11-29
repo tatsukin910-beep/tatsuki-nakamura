@@ -1,0 +1,61 @@
+/* ===========================================================================
+   Design Tokens — tatsuki-nakamura.com (Quiet Study & Art Catalog Tone)
+   =========================================================================== */
+
+:root {
+  /* ── Surface & Background ── */
+  --surface-paper: #FAF8F5;        /* 基調のオフホワイト（紙面） */
+  --surface-pure: #FFFFFF;         /* 純白（研究側・カード面） */
+  --surface-warm: #F7F3EC;         /* 小麦色・淡いベージュ（日常側・面切り替え） */
+  --surface-tint: #FCFBF9;         /* わずかに温かみのあるカード背景 */
+  --surface-accent-soft: #FDF9EE;  /* 淡い金茶のハイライト面 */
+  --surface-impact-soft: #F2F5F8;  /* 静かな青灰の補足面 */
+
+  /* ── Ink & Typography Color ── */
+  --ink-primary: #1C1915;          /* 墨色（見出し・本文の主軸） */
+  --ink-body: #242D38;             /* 深い濃紺灰（長文可読用） */
+  --ink-secondary: #556270;        /* 落ち着いた副文・キャプション */
+  --ink-muted: #7E8C9C;            /* メタ情報・日付・注釈 */
+
+  /* ── Accent & Boundary ── */
+  --accent-gold: #A87B1D;          /* 真鍮・金茶（研究の品格・フォーカス） */
+  --accent-gold-border: rgba(168, 123, 29, 0.28);
+  --accent-gold-faint: rgba(168, 123, 29, 0.12);
+  --accent-impact: #3A6085;        /* 静かな藍灰 */
+  --border-subtle: #E8E2D8;        /* 紙面の境界線 */
+  --border-warm: #E3DCD0;          /* ベージュ面の境界線 */
+
+  /* ── Typography ── */
+  --font-serif: "Libre Baskerville", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ── Leading & Measure ── */
+  --leading-tight: 1.35;
+  --leading-base: 1.85;
+  --leading-relaxed: 2.0;
+  --width-prose: 640px;
+  --width-portal: 840px;
+  --width-header: 900px;
+
+  /* ── Elevation & Radius ── */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 8px 24px rgba(168, 130, 70, 0.05);
+
+  /* ── Legacy Compatibility Aliases (--cma-*) ── */
+  --cma-bg: var(--surface-paper);
+  --cma-surface: var(--surface-pure);
+  --cma-card-bg: var(--surface-tint);
+  --cma-text: var(--ink-body);
+  --cma-secondary: var(--ink-secondary);
+  --cma-muted: var(--ink-muted);
+  --cma-gold: var(--accent-gold);
+  --cma-gold-border: var(--accent-gold-border);
+  --cma-gold-soft: var(--surface-accent-soft);
+  --cma-gold-faint: var(--accent-gold-faint);
+  --cma-border: var(--border-subtle);
+  --cma-impact: var(--accent-impact);
+  --cma-impact-soft: var(--surface-impact-soft);
+}

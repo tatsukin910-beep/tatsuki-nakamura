@@ -46,7 +46,7 @@ const {
   <meta name="author" content="中村達希 (Tatsuki Nakamura)">
   <meta name="keywords" content="複合的多層的虐待,CMA,Complex Multilayered Abuse,当事者研究,支援困難,制度的無応答,ガスライティング,閉鎖環境">
   <meta name="robots" content={robots}>
-  <meta name="theme-color" content="#0B1220">
+  <meta name="theme-color" content="#FAF8F5">
   <link rel="canonical" href={canonicalUrl}>
 
   <!-- OGP / SNS Share -->
@@ -61,7 +61,8 @@ const {
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
 
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
   <StructuredData
     pageTitle={title}
     pageDescription={description}
@@ -73,7 +74,7 @@ const {
 </head>
 <body>
   <a class="skip-link" href="#content">本文へ進む</a>
-  <p class="draft-bar">確認用の下書きです。本番の <a href="https://tatsuki-nakamura.com">tatsuki-nakamura.com</a> は切り替えていません。</p>
+  <p id="draft-bar" class="draft-bar" hidden>確認用の下書きです。本番の <a href="https://tatsuki-nakamura.com">tatsuki-nakamura.com</a> は切り替えていません。</p>
   <div id="home" class="cma-home-root">
     <Header homeHref={homeHref} gateHref={gateHref} />
     <main id="content">
@@ -84,6 +85,10 @@ const {
 
   <script is:inline>
     (function () {
+      var draftBar = document.getElementById("draft-bar");
+      if (draftBar && location.hostname !== "tatsuki-nakamura.com" && location.hostname !== "www.tatsuki-nakamura.com") {
+        draftBar.hidden = false;
+      }
       var key = "cma-theme";
       var root = document.documentElement;
       var btn = document.getElementById("contrast-toggle");
