@@ -172,6 +172,148 @@ function htmlToMarkdown(html, requestUrl) {
   return `${parts.join("\n\n")}\n`;
 }
 
+const API_CATALOG = {
+  linkset: [
+    {
+      anchor: "https://tatsuki-nakamura.com/.well-known/search",
+      "service-desc": [
+        {
+          href: "https://tatsuki-nakamura.com/.well-known/openapi.json",
+          type: "application/vnd.oai.openapi+json;version=3.1",
+        },
+      ],
+      "service-doc": [
+        {
+          href: "https://tatsuki-nakamura.com/portal/archive/",
+          type: "text/html",
+        },
+      ],
+      status: [
+        {
+          href: "https://tatsuki-nakamura.com/.well-known/health",
+          type: "application/json",
+        },
+      ],
+    },
+  ],
+};
+
+const OPENAPI_SPEC = {
+  openapi: "3.1.0",
+  info: {
+    title: "Tatsuki Nakamura Research Portal API",
+    version: "2.1.0",
+    description:
+      "Machine-readable discovery endpoints for the Complex Multilayered Abuse (CMA) research portal.",
+    contact: {
+      name: "Tatsuki Nakamura",
+      url: "https://tatsuki-nakamura.com/portal/contact/",
+      email: "contact@tatsuki-nakamura.com",
+    },
+    license: {
+      name: "CC BY 4.0",
+      url: "https://creativecommons.org/licenses/by/4.0/",
+    },
+  },
+  servers: [{ url: "https://tatsuki-nakamura.com" }],
+  paths: {
+    "/.well-known/search": {
+      get: {
+        summary: "Search research portal content for AI agents",
+        parameters: [
+          {
+            name: "q",
+            in: "query",
+            required: true,
+            schema: { type: "string" },
+            description: "Keyword or natural-language search query",
+          },
+        ],
+        responses: {
+          200: {
+            description: "Markdown search results",
+            content: {
+              "text/markdown": {
+                schema: { type: "string" },
+              },
+            },
+          },
+        },
+      },
+    },
+    "/.well-known/health": {
+      get: {
+        summary: "Service health check",
+        responses: {
+          200: {
+            description: "Service operational status",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    status: { type: "string", example: "ok" },
+                    service: { type: "string", example: "tatsuki-nakamura-portal" },
+                  },
+                  required: ["status", "service"],
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+};
+
+/**
+ * Serves well-known API discovery endpoints (RFC 9727 api-catalog, OpenAPI spec, health).
+ * @param {Request} request
+ * @returns {Response | null}
+ */
+function handleWellKnown(request) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const { pathname } = new URL(request.url);
+
+  if (pathname === "/.well-known/api-catalog") {
+    const body = request.method === "HEAD" ? null : JSON.stringify(API_CATALOG, null, 2);
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "Content-Type": 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"',
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
+
+  if (pathname === "/.well-known/openapi.json") {
+    const body = request.method === "HEAD" ? null : JSON.stringify(OPENAPI_SPEC, null, 2);
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/vnd.oai.openapi+json;version=3.1",
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
+
+  if (pathname === "/.well-known/health") {
+    const body =
+      request.method === "HEAD"
+        ? null
+        : JSON.stringify({ status: "ok", service: "tatsuki-nakamura-portal" });
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
+  return null;
+}
+
 export default {
   /**
    * @param {Request} request
@@ -179,6 +321,11 @@ export default {
    * @returns {Promise<Response>}
    */
   async fetch(request, env) {
+    const wellKnownResponse = handleWellKnown(request);
+    if (wellKnownResponse) {
+      return wellKnownResponse;
+    }
+
     const assetResponse = await env.ASSETS.fetch(request);
     const contentType = assetResponse.headers.get("content-type") || "";
 
@@ -188,6 +335,7 @@ export default {
 
     const headers = new Headers(assetResponse.headers);
     headers.append("Vary", "Accept");
+    headers.append("Link", '</.well-known/api-catalog>; rel="api-catalog"');
 
     if (!acceptsMarkdown(request)) {
       return new Response(assetResponse.body, {
