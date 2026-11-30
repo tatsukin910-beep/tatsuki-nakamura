@@ -70,6 +70,14 @@ const {
     includeFaq={includeFaq}
   />
   <slot name="head" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5HR6N362X5"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5HR6N362X5');
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#content">本文へ進む</a>
