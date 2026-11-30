@@ -82,7 +82,6 @@ const {
 </head>
 <body>
   <a class="skip-link" href="#content">本文へ進む</a>
-  <p id="draft-bar" class="draft-bar" hidden>確認用の下書きです。本番の <a href="https://tatsuki-nakamura.com">tatsuki-nakamura.com</a> は切り替えていません。</p>
   <div id="home" class="cma-home-root">
     <Header homeHref={homeHref} gateHref={gateHref} />
     <main id="content">
@@ -93,10 +92,6 @@ const {
 
   <script is:inline>
     (function () {
-      var draftBar = document.getElementById("draft-bar");
-      if (draftBar && location.hostname !== "tatsuki-nakamura.com" && location.hostname !== "www.tatsuki-nakamura.com") {
-        draftBar.hidden = false;
-      }
       var key = "cma-theme";
       var root = document.documentElement;
       var btn = document.getElementById("contrast-toggle");
