@@ -201,6 +201,10 @@ import SectionNav from '../../components/SectionNav.astro';
           </p>
         </section>
 
+        <p class="cma-quiet-support">
+          この研究活動を支援する → <a href="/portal/support/">14 ご支援について</a>
+        </p>
+
         <SectionNav
           prev={{ href: "/portal/framework/", label: "← 02 5層モデルへ" }}
           next={{ href: "/portal/about/", label: "08 プロフィールへ →" }}
@@ -267,4 +271,18 @@ import SectionNav from '../../components/SectionNav.astro';
     padding: 16px 18px;
   }
   #cma06-content .cma06-method a { color: var(--cma-gold); font-weight: 700; }
+  #cma06-content .cma-quiet-support {
+    margin: 0 0 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+  #cma06-content .cma-quiet-support a {
+    color: var(--accent-gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
 </style>

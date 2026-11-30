@@ -3,9 +3,23 @@
 // Part 1 (SDK <script>) is loaded once in <head> via support.astro.
 ---
 
-<div id="paypal-container-AQSBMHKVYJ3LC"></div>
+<div class="paypal-button-slot">
+  <div id="paypal-container-AQSBMHKVYJ3LC"></div>
+</div>
 <script is:inline>
   paypal.HostedButtons({
     hostedButtonId: "AQSBMHKVYJ3LC",
   }).render("#paypal-container-AQSBMHKVYJ3LC");
 </script>
+
+<style>
+  .paypal-button-slot {
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #paypal-container-AQSBMHKVYJ3LC {
+    min-height: 110px;
+  }
+</style>

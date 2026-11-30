@@ -7,23 +7,23 @@ import SectionNav from './SectionNav.astro';
   <div class="card">
     <h1 class="title">14 ご支援について</h1>
     <p class="lead">
-      研究は、支援がなくても同じ内容で公開します。受け取った支援で、結論や公開範囲は変えません。<br />
-      Support is optional. It does not change the research, or what is published.
+      研究は支援の有無にかかわらず同じ内容で公開し、結論や公開範囲も変わりません。<br />
+      <span lang="en">Support is optional and does not alter the research or its public scope.</span>
     </p>
 
     <div class="grid">
       <article>
-        <h2>X サブスクリプション</h2>
-        <p>Xでは書ききれなかった日常、記事になる前の考え、研究の途中を、もう少し近くで置く場所です。研究の正本ではありません。</p>
-        <a class="btn" href="https://x.com/tatsu97910/creator-subscriptions/subscribe" target="_blank" rel="noopener noreferrer">
-          Xでメンバーになる
-        </a>
+        <h2>CMA支援金（PayPal）</h2>
+        <p>サイト維持や資料確保のための任意の単発支援です。</p>
+        <PayPalSupportButton />
       </article>
 
       <article>
-        <h2>CMA支援金（PayPal）</h2>
-        <p>サイトの維持や資料確保のために、任意の金額を受け付けています。一度きりの支援です。</p>
-        <PayPalSupportButton />
+        <h2>X サブスクリプション</h2>
+        <p>Xでは書ききれない日常や思考の途中を置く場所です（研究の正本ではありません）。</p>
+        <a class="btn" href="https://x.com/tatsu97910/creator-subscriptions/subscribe" target="_blank" rel="noopener noreferrer">
+          Xでメンバーになる
+        </a>
       </article>
     </div>
 
@@ -41,7 +41,7 @@ import SectionNav from './SectionNav.astro';
     width: 100%;
     max-width: 960px;
     margin: 0 auto;
-    padding: 40px 16px 80px;
+    padding: 24px 16px 64px;
     color: var(--cma-text);
     font-family: var(--font-sans);
     scroll-margin-top: 80px;
@@ -51,40 +51,49 @@ import SectionNav from './SectionNav.astro';
     background: var(--cma-surface);
     border: 1px solid var(--cma-border);
     border-radius: 24px;
-    padding: clamp(28px, 5vw, 56px);
+    padding: clamp(20px, 3.5vw, 36px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
   }
   .title {
     font-family: var(--font-serif);
-    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-size: clamp(1.55rem, 3.4vw, 2.1rem);
     border-bottom: 3px solid var(--cma-gold);
-    padding-bottom: 0.8rem;
-    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    margin: 0 0 0.75rem;
   }
   .lead {
     color: var(--cma-secondary);
-    line-height: 1.85;
-    margin: 0 0 1.6rem;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    margin: 0 0 1.1rem;
   }
   .grid {
     display: grid;
-    gap: 16px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   article {
     background: var(--cma-card-bg);
     border: 1px solid var(--cma-border);
     border-radius: 16px;
-    padding: 22px;
+    padding: 18px 20px;
   }
   h2 {
-    font-size: 1.15rem;
-    margin: 0 0 8px;
+    font-size: 1.08rem;
+    margin: 0 0 6px;
     color: var(--cma-text);
   }
   article p {
     color: var(--cma-secondary);
-    line-height: 1.8;
-    margin: 0 0 14px;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin: 0 0 12px;
   }
   .btn {
     display: inline-flex;

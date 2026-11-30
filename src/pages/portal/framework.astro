@@ -95,6 +95,10 @@ import CmaLayerDiagram from '../../components/CmaLayerDiagram.astro';
           <p>各層の関係性や外部介入時の動態をインタラクティブに確認するための探索的シミュレーターです。</p>
           <p><a href="https://cma-structural-dynam-pza8.bolt.host/" target="_blank" rel="noopener noreferrer">見取り図シミュレーターを開く ↗</a></p>
         </div>
+
+        <p class="cma-quiet-support">
+          この研究活動を支援する → <a href="/portal/support/">14 ご支援について</a>
+        </p>
       </div>
 
       <SectionNav
@@ -103,3 +107,20 @@ import CmaLayerDiagram from '../../components/CmaLayerDiagram.astro';
     </div>
   </section>
 </PortalLayout>
+
+<style>
+  .cma-quiet-support {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+  .cma-quiet-support a {
+    color: var(--accent-gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+</style>
