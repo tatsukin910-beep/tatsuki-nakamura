@@ -1,3 +1,7 @@
+# Portal root -> site root
+/portal / 301
+/portal/ / 301
+
 # Legacy root paths -> new portal English slugs
 /framework /portal/framework/ 301
 /framework/ /portal/framework/ 301

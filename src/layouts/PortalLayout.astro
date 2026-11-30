@@ -27,12 +27,11 @@ const {
   canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://tatsuki-nakamura.com").toString(),
   ogType = "article",
   breadcrumbs = [
-    { name: "HOME", url: "https://tatsuki-nakamura.com/" },
-    { name: "研究サイト", url: "https://tatsuki-nakamura.com/portal/" }
+    { name: "HOME", url: "https://tatsuki-nakamura.com/" }
   ],
   includeFaq = false,
-  homeHref = "/portal/",
-  gateHref = "/"
+  homeHref = "/",
+  gateHref = "/life/"
 } = Astro.props;
 ---
 

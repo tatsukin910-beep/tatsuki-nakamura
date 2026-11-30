@@ -1,211 +1,175 @@
 ---
-import StructuredData from '../components/StructuredData.astro';
-// Entrance (index.astro)
+import PortalLayout from '../layouts/PortalLayout.astro';
 ---
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>中村達希 | Tatsuki Nakamura</title>
-  <meta name="robots" content="index, follow">
-  <meta name="description" content="ようこそ。研究の記録も、なにげない日常も、気になるところからゆっくりのぞいてみてください。">
-  <link rel="canonical" href="https://tatsuki-nakamura.com/">
-  <meta property="og:site_name" content="中村達希 | Tatsuki Nakamura">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="中村達希 | Tatsuki Nakamura">
-  <meta property="og:description" content="ようこそ。研究の記録も、なにげない日常も、気になるところからゆっくりのぞいてみてください。">
-  <meta property="og:url" content="https://tatsuki-nakamura.com/">
-  <meta property="og:locale" content="ja_JP">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:site" content="@tatsu97910">
-  <meta name="twitter:title" content="中村達希 | Tatsuki Nakamura">
-  <meta name="twitter:description" content="ようこそ。研究の記録も、なにげない日常も、気になるところからゆっくりのぞいてみてください。">
-  <StructuredData
-    pageTitle="中村達希 | Tatsuki Nakamura"
-    pageDescription="ようこそ。研究の記録も、なにげない日常も、気になるところからゆっくりのぞいてみてください。"
-    pageUrl="https://tatsuki-nakamura.com/"
-    breadcrumbs={[{ name: "入口", url: "https://tatsuki-nakamura.com/" }]}
-    includeFaq={false}
-  />
-  <style>
-    :root {
-      --bg-research: #FFFFFF;
-      --bg-daily: #F7F3EC;
-      --ink-main: #1C1915;
-      --ink-sub: #556270;
-      --boundary: #E3DCD0;
-    }
-    body, html {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Kaku Gothic ProN", sans-serif;
-      color: var(--ink-main);
-      background-color: var(--bg-research);
-      letter-spacing: 0.04em;
-    }
-    .welcome-header {
-      margin: 0;
-      padding: 2.5rem 8% 1.5rem;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-      line-height: 1.9;
-      color: var(--ink-main);
-    }
-    .split-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 55vh;
-      border-top: 1px solid var(--boundary);
-      border-bottom: 1px solid var(--boundary);
-    }
-    .split-pane {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 4.5rem 12%;
-      text-decoration: none;
-      color: inherit;
-      transition: background-color 0.2s ease;
-    }
-    .split-pane:focus-visible {
-      outline: 3px solid var(--ink-main);
-      outline-offset: -3px;
-    }
-    .pane-research { background-color: var(--bg-research); }
-    .pane-research:hover { background-color: #FAFAFA; }
-    .pane-daily {
-      background-color: var(--bg-daily);
-      border-left: 1px solid var(--boundary);
-    }
-    .pane-daily:hover { background-color: #F0EAE0; }
-    .scent-label {
-      margin: 0 0 0.8rem;
-      font-size: 0.85rem;
-      letter-spacing: 0.12em;
-      color: var(--ink-sub);
-    }
-    .scent-title {
-      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-      font-weight: 500;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      margin: 0;
-      line-height: 1.7;
-    }
-    .arrow-icon {
-      width: 28px;
-      height: 28px;
-      margin-top: 2.5rem;
-      fill: none;
-      stroke: var(--ink-main);
-      stroke-width: 1.5;
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .split-pane:hover .arrow-icon { transform: translateX(12px); }
 
-    .bottom-guide-area {
-      padding: 4rem 1.5rem 5.5rem;
-      background: linear-gradient(180deg, var(--bg-research) 0%, #FAF8F5 100%);
-    }
-    .bottom-guide-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      color: var(--ink-main);
-      text-align: left;
-    }
-    .bottom-guide-catch {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin: 0 0 1.25rem;
-      line-height: 1.6;
-      color: var(--ink-main);
-    }
-    .bottom-guide-desc {
-      font-size: 0.98rem;
-      line-height: 2.0;
-      color: var(--ink-sub);
-      margin: 0;
-    }
+<PortalLayout
+  title="中村達希 公式研究サイト｜Complex Multilayered Abuse (CMA)"
+  description="当事者研究者・独立研究者 中村達希の公式研究サイト。人が支援に繋がれず抜け出せなくなる閉鎖環境の維持構造を分析する非診断的な概念フレームワーク「複合的多層的虐待（CMA）」を体系化。支援困難や制度的無応答を読み解く入門ガイド・学術資料を公開。"
+  canonicalUrl="https://tatsuki-nakamura.com/"
+  ogType="website"
+  breadcrumbs={[{ name: "HOME", url: "https://tatsuki-nakamura.com/" }]}
+  includeFaq={true}
+>
+  <div class="cma-home-body" lang="ja">
+    <div class="cma-wrap">
+      <article class="main-hero-card">
+        <h1 class="cma-hero-title" lang="en">COMPLEX MULTILAYERED ABUSE (CMA)</h1>
+        <p class="positioning-lead">
+          なぜ助けを求められなかったのか。その理由を、人の心に戻さず、仕組みから考える。
+        </p>
+        <p class="positioning-sub">
+          閉鎖環境において虐待構造が自己補強的に維持される過程と、その持続的影響を分析するための概念フレームワーク（当事者研究・構造分析・参照定義 v2.1）。
+        </p>
+        <div>
+          <a href="/portal/framework/" class="hero-guide-link">
+            <span>まずは「02 5層の役割と関係」からご覧いただけます</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
 
-    .profile-card {
-      margin-top: 1.25rem;
-      padding-left: 1rem;
-      border-left: 1px solid var(--boundary);
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Kaku Gothic ProN", sans-serif;
-      font-size: 0.82rem;
-      line-height: 1.8;
-      color: var(--ink-sub);
-    }
-    .profile-card p { margin: 0; }
-    .profile-name { color: var(--ink-main); }
+      <section class="core-perspectives-band" aria-labelledby="core-perspectives-title">
+        <div class="core-band-header">
+          <span class="core-eyebrow" lang="en">Core Perspectives</span>
+          <h2 id="core-perspectives-title">CMAのコアとなる3つの視点</h2>
+        </div>
+        <div class="core-perspectives-grid">
+          <article class="core-perspective-card">
+            <span class="core-num" lang="en">01 / Structural</span>
+            <h3>個人の心ではなく「構造」を見る</h3>
+            <p>
+              助けを求められない背景を個人の性格や弱さに還元せず、孤立・依存・正常化・制度的無応答（L1〜L4）の相互補強として捉えます。
+            </p>
+          </article>
 
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-    @media (max-width: 768px) {
-      .welcome-header { padding: 2rem 1.5rem 1.25rem; }
-      .split-layout {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
-      .pane-daily {
-        border-left: none;
-        border-top: 1px solid var(--boundary);
-      }
-      .split-pane { padding: 3.5rem 1.5rem; }
-      .bottom-guide-area { padding: 3rem 1.5rem 4.5rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .arrow-icon { transition: none; }
-      .split-pane:hover .arrow-icon { transform: none; }
-      .split-pane { transition: none; }
-    }
-  </style>
-</head>
-<body>
-  <header class="welcome-header">
-    <h1 class="visually-hidden">中村達希｜研究サイトと日常の入口</h1>
-    <p>ようこそ。研究の記録も、なにげない日常も、気になるところからゆっくりのぞいてみてください。</p>
-    <div class="profile-card">
-      <p class="profile-name">中村 達希 / Tatsuki Nakamura — Independent Lived-Experience Researcher（当事者研究者）</p>
-      <p class="profile-theory">Complex Multilayered Abuse (CMA) — Current Theory Definition: v2.1 (CC BY 4.0)</p>
+          <article class="core-perspective-card">
+            <span class="core-num" lang="en">02 / Experience ≠ Theory</span>
+            <h3>経験と理論を切り分ける</h3>
+            <p>
+              当事者経験（N=1）は研究の出発点ですが、モデルそのものではありません。主観的な体験談と、構造を記述する枠組みを区別します。
+            </p>
+          </article>
+
+          <article class="core-perspective-card">
+            <span class="core-num" lang="en">03 / Non-Diagnostic</span>
+            <h3>非診断・非評価の分析枠組み</h3>
+            <p>
+              個人の診断や重症度の点数化を目的としません。第5層（身体／記憶の断片化）も維持層と同型にせず、長期的作用の帰結として位置づけます。
+            </p>
+          </article>
+        </div>
+
+        <p class="external-links-guide">
+          ORCID・Google Scholar・Zenodo・GitHub・note などの外部リンクは、すべて
+          <a href="/portal/about/">08 プロフィール（/portal/about/）</a>に集約しています。
+        </p>
+      </section>
+
+      <aside class="life-quiet-note" aria-label="日常の記録への案内">
+        <p>※ 研究とは切り分けられた日常の記録は、<a href="/life/">こちら（/life/）</a>に置いています。</p>
+      </aside>
     </div>
-  </header>
+  </div>
+</PortalLayout>
 
-  <main class="split-layout" aria-label="二つの入口">
-    <a href="/portal/" class="split-pane pane-research">
-      <p class="scent-label">研究サイト</p>
-      <h2 class="scent-title">助けを求められなかった真因を、<br>心ではなく仕組みから探る</h2>
-      <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="square" stroke-linejoin="miter"/>
-      </svg>
-    </a>
-    <a href="/life/" class="split-pane pane-daily">
-      <p class="scent-label">日常</p>
-      <h2 class="scent-title">なにげない1日も<br>ここに書きとめる</h2>
-      <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="square" stroke-linejoin="miter"/>
-      </svg>
-    </a>
-  </main>
-
-  <footer class="bottom-guide-area">
-    <div class="bottom-guide-inner">
-      <h2 class="bottom-guide-catch">研究のメモも、毎日あったことも、ここにあるよ。</h2>
-      <p class="bottom-guide-desc">
-        長い時間をかけて集めてきた資料やメモ、日常の出来事の記録をひとまとめにして、読みやすい形に整理することをねらいにしています。気になるところから、どうぞのぞいてみてね。
-      </p>
-    </div>
-  </footer>
-</body>
-</html>
+<style>
+  .core-perspectives-band {
+    background: var(--surface-warm);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-lg);
+    padding: clamp(22px, 3.8vw, 36px);
+    box-shadow: var(--shadow-card);
+  }
+  .core-band-header {
+    margin-bottom: 20px;
+  }
+  .core-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+  }
+  .core-band-header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: var(--leading-tight);
+  }
+  .core-perspectives-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .core-perspective-card {
+    background: var(--surface-pure);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .core-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-impact);
+    letter-spacing: 0.04em;
+  }
+  .core-perspective-card h3 {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.45;
+  }
+  .core-perspective-card p {
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.75;
+  }
+  .external-links-guide {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-warm);
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.75;
+  }
+  .external-links-guide a {
+    color: var(--accent-gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .external-links-guide a:hover {
+    color: #7D6415;
+  }
+  .life-quiet-note {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .life-quiet-note p {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+  .life-quiet-note a {
+    color: var(--ink-secondary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .life-quiet-note a:hover {
+    color: var(--accent-gold);
+  }
+  @media (max-width: 768px) {
+    .core-perspectives-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

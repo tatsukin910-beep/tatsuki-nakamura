@@ -9,13 +9,13 @@ interface Props {
 
 const {
   versionText = "参照定義：v2.1",
-  homeHref = "/portal/",
-  gateHref = "/"
+  homeHref = "/",
+  gateHref = "/life/"
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const navLinks = [
-  { href: "/portal/", label: "HOME", match: (p: string) => p === "/portal" || p === "/portal/" || p === "/portal/index.html" },
+  { href: "/", label: "HOME", match: (p: string) => p === "/" || p === "/index.html" },
   { href: "/portal/framework/", label: "02 5層モデル", match: (p: string) => p.startsWith("/portal/framework") },
   { href: "/portal/archive/", label: "06 資料・方法", match: (p: string) => p.startsWith("/portal/archive") },
   { href: "/portal/about/", label: "08 プロフィール", match: (p: string) => p.startsWith("/portal/about") },
@@ -26,7 +26,7 @@ const navLinks = [
 
 <header id="cma-header">
   <div class="inner">
-    <a class="gate-link" href={gateHref}>入口</a>
+    <a class="gate-link" href={gateHref}>日常</a>
     <a href={homeHref} class="brand-group" aria-label="CMA ホームへ">
       <OrbitalLogo />
       <div>
