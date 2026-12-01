@@ -1,0 +1,226 @@
+---
+interface Props {
+  doi: string;
+  apaText?: string;
+  bibtexText?: string;
+}
+
+const { doi, apaText, bibtexText } = Astro.props;
+const doiUrl = `https://doi.org/${doi}`;
+
+async function fetchCitation(acceptHeader: string): Promise<string | null> {
+  try {
+    const response = await fetch(doiUrl, {
+      headers: {
+        Accept: acceptHeader,
+      },
+      redirect: "follow",
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (!response.ok) {
+      return null;
+    }
+
+    const text = (await response.text()).trim();
+    if (!text || text.startsWith("<!DOCTYPE") || text.startsWith("<html")) {
+      return null;
+    }
+
+    return text;
+  } catch {
+    return null;
+  }
+}
+
+const resolvedApa =
+  apaText?.trim() ||
+  (await fetchCitation("text/x-bibliography; style=apa")) ||
+  `DOI: ${doiUrl}`;
+
+const resolvedBibtex =
+  bibtexText?.trim() ||
+  (await fetchCitation("application/x-bibtex")) ||
+  `@misc{nakamura_${doi.replace(/[^a-zA-Z0-9]/g, "_")},\n  doi = {${doi}},\n  url = {${doiUrl}}\n}`;
+---
+
+<section class="cma-citation-box" aria-label={`Citation for ${doi}`}>
+  <div class="cma-citation-header">
+    <div>
+      <span class="cma-citation-eyebrow" lang="en">Cite This Work</span>
+      <h2 class="cma-citation-title">引用フォーマット（APA 7th / BibTeX）</h2>
+    </div>
+    <a href={doiUrl} class="cma-citation-doi-link" target="_blank" rel="noopener noreferrer">
+      DOI: {doi} ↗
+    </a>
+  </div>
+
+  <div class="cma-citation-blocks">
+    <div class="cma-citation-block">
+      <div class="cma-citation-block-head">
+        <span class="cma-citation-format" lang="en">APA 7th</span>
+        <button type="button" class="cma-copy-btn" data-copy-btn>Copy</button>
+      </div>
+      <pre class="cma-citation-pre"><code data-copy-source>{resolvedApa}</code></pre>
+    </div>
+
+    <div class="cma-citation-block">
+      <div class="cma-citation-block-head">
+        <span class="cma-citation-format" lang="en">BibTeX</span>
+        <button type="button" class="cma-copy-btn" data-copy-btn>Copy</button>
+      </div>
+      <pre class="cma-citation-pre"><code data-copy-source>{resolvedBibtex}</code></pre>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    if (window.__cmaCitationBound) return;
+    window.__cmaCitationBound = true;
+
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+      var btn = target.closest("[data-copy-btn]");
+      if (!btn) return;
+
+      var block = btn.closest(".cma-citation-block");
+      var codeEl = block ? block.querySelector("[data-copy-source]") : null;
+      var text = codeEl ? codeEl.textContent || "" : "";
+      if (!text) return;
+
+      function markCopied() {
+        var prev = btn.getAttribute("data-original-label") || btn.textContent || "Copy";
+        btn.setAttribute("data-original-label", prev);
+        btn.textContent = "Copied!";
+        btn.classList.add("is-copied");
+        window.clearTimeout(btn.__copyTimer);
+        btn.__copyTimer = window.setTimeout(function () {
+          btn.textContent = prev;
+          btn.classList.remove("is-copied");
+        }, 2000);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(function () {});
+      } else {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          if (document.execCommand("copy")) markCopied();
+        } finally {
+          document.body.removeChild(area);
+        }
+      }
+    });
+  })();
+</script>
+
+<style>
+  .cma-citation-box {
+    margin: 2.5rem 0;
+    padding: 24px;
+    background: var(--surface-tint, #FCFBF9);
+    border: 1px solid var(--border-subtle, #E8E2D8);
+    border-left: 4px solid var(--accent-gold, #A87B1D);
+    border-radius: 0 var(--radius-lg, 20px) var(--radius-lg, 20px) 0;
+  }
+  .cma-citation-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle, #E8E2D8);
+  }
+  .cma-citation-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent-gold, #A87B1D);
+    margin-bottom: 4px;
+  }
+  .cma-citation-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    color: var(--ink-primary, #1C1915);
+  }
+  .cma-citation-doi-link {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-impact, #3A6085);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  .cma-citation-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .cma-citation-block {
+    background: var(--surface-pure, #FFFFFF);
+    border: 1px solid var(--border-subtle, #E8E2D8);
+    border-radius: var(--radius-md, 12px);
+    overflow: hidden;
+  }
+  .cma-citation-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: var(--surface-paper, #FAF8F5);
+    border-bottom: 1px solid var(--border-subtle, #E8E2D8);
+  }
+  .cma-citation-format {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-secondary, #556270);
+  }
+  .cma-copy-btn {
+    min-height: 30px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--accent-gold-border, rgba(168, 123, 29, 0.28));
+    background: var(--surface-pure, #FFFFFF);
+    color: var(--ink-body, #242D38);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .cma-copy-btn:hover {
+    background: var(--surface-accent-soft, #FDF9EE);
+    border-color: var(--accent-gold, #A87B1D);
+    color: var(--accent-gold, #A87B1D);
+  }
+  .cma-copy-btn.is-copied {
+    background: var(--accent-gold, #A87B1D);
+    border-color: var(--accent-gold, #A87B1D);
+    color: #FFFFFF;
+  }
+  .cma-citation-pre {
+    margin: 0;
+    padding: 14px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--ink-body, #242D38);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>

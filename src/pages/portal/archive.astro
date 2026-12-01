@@ -1,6 +1,8 @@
 ---
 import PortalLayout from '../../layouts/PortalLayout.astro';
 import SectionNav from '../../components/SectionNav.astro';
+import CitationBox from '../../components/CitationBox.astro';
+import OrcidWorks from '../../components/OrcidWorks.astro';
 ---
 
 <PortalLayout
@@ -153,6 +155,10 @@ import SectionNav from '../../components/SectionNav.astro';
             </a>
           </article>
         </div>
+
+        <CitationBox doi="10.5281/zenodo.24218373" />
+
+        <OrcidWorks />
 
         <section class="cma06-method" aria-labelledby="s06-method">
           <h2 id="s06-method">研究方法</h2>

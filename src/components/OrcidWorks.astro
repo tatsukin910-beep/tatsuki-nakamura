@@ -1,0 +1,250 @@
+---
+// ORCID Public API Works Component (SSG build-time fetch)
+const ORCID_ID = "0009-0004-9696-7896";
+const ORCID_PROFILE_URL = `https://orcid.org/${ORCID_ID}`;
+const ORCID_API_URL = `https://pub.orcid.org/v3.0/${ORCID_ID}/works`;
+
+interface OrcidWorkItem {
+  title: string;
+  year: string;
+  month: string;
+  dateLabel: string;
+  sortKey: number;
+  type: string;
+  doi: string | null;
+}
+
+let works: OrcidWorkItem[] = [];
+let fetchFailed = false;
+
+try {
+  const response = await fetch(ORCID_API_URL, {
+    headers: {
+      Accept: "application/json",
+    },
+    signal: AbortSignal.timeout(8000),
+  });
+
+  if (!response.ok) {
+    throw new Error(`ORCID API returned ${response.status}`);
+  }
+
+  const data = await response.json();
+  const groups = Array.isArray(data?.group) ? data.group : [];
+
+  works = groups
+    .map((group: any): OrcidWorkItem | null => {
+      const summaries = Array.isArray(group?.["work-summary"]) ? group["work-summary"] : [];
+      const summary = summaries[0];
+      if (!summary) return null;
+
+      const title = summary?.title?.title?.value?.trim();
+      if (!title) return null;
+
+      const year = summary?.["publication-date"]?.year?.value ?? "";
+      const month = summary?.["publication-date"]?.month?.value ?? "";
+      const dateLabel = year ? (month ? `${year}-${month.padStart(2, "0")}` : year) : "Date n/a";
+      const sortKey = year ? Number(`${year}${month ? month.padStart(2, "0") : "00"}`) : 0;
+
+      const rawType = typeof summary?.type === "string" && summary.type.trim() ? summary.type.trim() : "other";
+
+      const externalIds = Array.isArray(summary?.["external-ids"]?.["external-id"])
+        ? summary["external-ids"]["external-id"]
+        : [];
+      const doiEntry = externalIds.find(
+        (id: any) =>
+          typeof id?.["external-id-type"] === "string" &&
+          id["external-id-type"].toLowerCase() === "doi" &&
+          typeof id?.["external-id-value"] === "string" &&
+          id["external-id-value"].trim() !== ""
+      );
+      const doi = doiEntry ? doiEntry["external-id-value"].trim() : null;
+
+      return {
+        title,
+        year,
+        month,
+        dateLabel,
+        sortKey,
+        type: rawType,
+        doi,
+      };
+    })
+    .filter((item: OrcidWorkItem | null): item is OrcidWorkItem => item !== null)
+    .sort((a: OrcidWorkItem, b: OrcidWorkItem) => b.sortKey - a.sortKey);
+} catch {
+  fetchFailed = true;
+}
+---
+
+<section class="cma-orcid-works" aria-labelledby="orcid-works-heading">
+  <div class="cma-orcid-header">
+    <div>
+      <span class="cma-orcid-eyebrow" lang="en">ORCID Public Record</span>
+      <h2 id="orcid-works-heading">ORCID 公開業績一覧</h2>
+    </div>
+    <a
+      href={ORCID_PROFILE_URL}
+      class="cma-orcid-profile-link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      ORCID ({ORCID_ID}) ↗
+    </a>
+  </div>
+
+  {fetchFailed || works.length === 0 ? (
+    <div class="cma-orcid-fallback" role="note">
+      <p>
+        最新の業績一覧は ORCID プロフィール（
+        <a href={ORCID_PROFILE_URL} target="_blank" rel="noopener noreferrer">
+          {ORCID_PROFILE_URL}
+        </a>
+        ）から直接ご確認いただけます。
+      </p>
+    </div>
+  ) : (
+    <ul class="cma-orcid-list">
+      {works.map((work) => (
+        <li class="cma-orcid-item">
+          <div class="cma-orcid-meta">
+            <span class="cma-orcid-type">{work.type}</span>
+            <time class="cma-orcid-date" datetime={work.dateLabel !== "Date n/a" ? work.dateLabel : undefined}>
+              {work.dateLabel}
+            </time>
+          </div>
+          <h3 class="cma-orcid-item-title">{work.title}</h3>
+          {work.doi && (
+            <p class="cma-orcid-doi">
+              <a
+                href={`https://doi.org/${work.doi}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://doi.org/{work.doi} ↗
+              </a>
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<style>
+  .cma-orcid-works {
+    margin: 2.5rem 0;
+    padding: 24px;
+    background: var(--surface-tint, #FCFBF9);
+    border: 1px solid var(--border-subtle, #E8E2D8);
+    border-radius: var(--radius-lg, 20px);
+  }
+  .cma-orcid-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-subtle, #E8E2D8);
+  }
+  .cma-orcid-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent-gold, #A87B1D);
+    margin-bottom: 4px;
+  }
+  .cma-orcid-header h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--ink-primary, #1C1915);
+  }
+  .cma-orcid-profile-link {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-gold, #A87B1D);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  .cma-orcid-fallback {
+    padding: 16px 18px;
+    background: var(--surface-pure, #FFFFFF);
+    border: 1px solid var(--border-subtle, #E8E2D8);
+    border-left: 4px solid var(--accent-gold, #A87B1D);
+    border-radius: 0 var(--radius-md, 12px) var(--radius-md, 12px) 0;
+  }
+  .cma-orcid-fallback p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--ink-secondary, #556270);
+  }
+  .cma-orcid-fallback a {
+    color: var(--accent-gold, #A87B1D);
+    font-weight: 700;
+    word-break: break-all;
+  }
+  .cma-orcid-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cma-orcid-item {
+    padding: 16px 18px;
+    background: var(--surface-pure, #FFFFFF);
+    border: 1px solid var(--border-subtle, #E8E2D8);
+    border-radius: var(--radius-md, 12px);
+  }
+  .cma-orcid-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cma-orcid-type {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm, 4px);
+    background: var(--surface-accent-soft, #FDF9EE);
+    color: var(--accent-gold, #A87B1D);
+    border: 1px solid var(--accent-gold-border, rgba(168, 123, 29, 0.28));
+  }
+  .cma-orcid-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted, #7E8C9C);
+  }
+  .cma-orcid-item-title {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--ink-body, #242D38);
+  }
+  .cma-orcid-doi {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+  .cma-orcid-doi a {
+    color: var(--accent-impact, #3A6085);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    word-break: break-all;
+  }
+</style>
