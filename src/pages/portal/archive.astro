@@ -9,6 +9,10 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
   title="資料・研究方法論・DOIアーカイブ（CMA v2.1.1）｜中村達希"
   description="複合的多層的虐待（CMA）Theory Definition v2.1.1（DOI: 10.5281/zenodo.24737914）をはじめ、研究方法論規範 Research Architecture V2.1 や関連プレプリントの公式Zenodoアーカイブ一覧です。"
   canonicalUrl="https://tatsuki-nakamura.com/portal/archive/"
+  breadcrumbs={[
+    { name: "HOME", url: "https://tatsuki-nakamura.com/" },
+    { name: "06 資料・研究方法論・DOIアーカイブ", url: "https://tatsuki-nakamura.com/portal/archive/" }
+  ]}
 >
   <div id="section06">
     <section id="cma06-content" class="cma06-wrap" aria-labelledby="s06-title" lang="ja">
@@ -174,6 +178,15 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
         <CitationBox
           doi="10.5281/zenodo.24737914"
           apaText="Nakamura, T. (2026). Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1 (Version 2.1.1). Zenodo. https://doi.org/10.5281/zenodo.24737914"
+          bibtexText={`@misc{nakamura_2026_24737914,
+  author    = {Nakamura, Tatsuki},
+  title     = {Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {2.1.1},
+  doi       = {10.5281/zenodo.24737914},
+  url       = {https://doi.org/10.5281/zenodo.24737914}
+}`}
         />
 
         <OrcidWorks />

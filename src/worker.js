@@ -202,7 +202,7 @@ const OPENAPI_SPEC = {
   openapi: "3.1.0",
   info: {
     title: "Tatsuki Nakamura Research Portal API",
-    version: "2.1.0",
+    version: "2.1.1",
     description:
       "Machine-readable discovery endpoints for the Complex Multilayered Abuse (CMA) research portal.",
     contact: {
