@@ -37,12 +37,14 @@ const works: OrcidWorkItem[] = Array.isArray(orcidData?.works)
         </span>
       )}
       <a
-        href={ORCID_PROFILE_URL}
-        class="cma-orcid-profile-link"
+        href={`https://orcid.org/${ORCID_ID}`}
+        aria-label={`View ORCID record - ${ORCID_ID}`}
         target="_blank"
         rel="noopener noreferrer"
+        class="cma-orcid-profile-link"
       >
-        ORCID ({ORCID_ID}) ↗
+        <img src="/ORCID-iD_icon_vector.svg" alt="ORCID iD" width="18" height="18" />
+        <span>https://orcid.org/{ORCID_ID}</span>
       </a>
     </div>
   </div>
@@ -130,12 +132,20 @@ const works: OrcidWorkItem[] = Array.isArray(orcidData?.works)
     color: var(--ink-muted, #7E8C9C);
   }
   .cma-orcid-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-family: var(--font-mono);
     font-size: 0.82rem;
     font-weight: 700;
+    line-height: 1.2;
     color: var(--accent-gold, #A87B1D);
     text-decoration: underline;
     text-underline-offset: 0.22em;
+  }
+  .cma-orcid-profile-link img {
+    display: block;
+    flex-shrink: 0;
   }
   .cma-orcid-fallback {
     padding: 16px 18px;
