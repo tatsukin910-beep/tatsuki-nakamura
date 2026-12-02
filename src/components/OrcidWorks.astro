@@ -1,8 +1,5 @@
 ---
-// ORCID Public API Works Component (SSG build-time fetch)
-const ORCID_ID = "0009-0004-9696-7896";
-const ORCID_PROFILE_URL = `https://orcid.org/${ORCID_ID}`;
-const ORCID_API_URL = `https://pub.orcid.org/v3.0/${ORCID_ID}/works`;
+import orcidData from "../data/orcid-works.json";
 
 interface OrcidWorkItem {
   title: string;
@@ -12,69 +9,19 @@ interface OrcidWorkItem {
   sortKey: number;
   type: string;
   doi: string | null;
+  url: string | null;
 }
 
-let works: OrcidWorkItem[] = [];
-let fetchFailed = false;
+const ORCID_ID = orcidData?.orcidId || "0009-0004-9696-7896";
+const ORCID_PROFILE_URL = `https://orcid.org/${ORCID_ID}`;
+const syncedDateLabel =
+  typeof orcidData?.syncedAt === "string" && orcidData.syncedAt.length >= 10
+    ? orcidData.syncedAt.slice(0, 10)
+    : null;
 
-try {
-  const response = await fetch(ORCID_API_URL, {
-    headers: {
-      Accept: "application/json",
-    },
-    signal: AbortSignal.timeout(8000),
-  });
-
-  if (!response.ok) {
-    throw new Error(`ORCID API returned ${response.status}`);
-  }
-
-  const data = await response.json();
-  const groups = Array.isArray(data?.group) ? data.group : [];
-
-  works = groups
-    .map((group: any): OrcidWorkItem | null => {
-      const summaries = Array.isArray(group?.["work-summary"]) ? group["work-summary"] : [];
-      const summary = summaries[0];
-      if (!summary) return null;
-
-      const title = summary?.title?.title?.value?.trim();
-      if (!title) return null;
-
-      const year = summary?.["publication-date"]?.year?.value ?? "";
-      const month = summary?.["publication-date"]?.month?.value ?? "";
-      const dateLabel = year ? (month ? `${year}-${month.padStart(2, "0")}` : year) : "Date n/a";
-      const sortKey = year ? Number(`${year}${month ? month.padStart(2, "0") : "00"}`) : 0;
-
-      const rawType = typeof summary?.type === "string" && summary.type.trim() ? summary.type.trim() : "other";
-
-      const externalIds = Array.isArray(summary?.["external-ids"]?.["external-id"])
-        ? summary["external-ids"]["external-id"]
-        : [];
-      const doiEntry = externalIds.find(
-        (id: any) =>
-          typeof id?.["external-id-type"] === "string" &&
-          id["external-id-type"].toLowerCase() === "doi" &&
-          typeof id?.["external-id-value"] === "string" &&
-          id["external-id-value"].trim() !== ""
-      );
-      const doi = doiEntry ? doiEntry["external-id-value"].trim() : null;
-
-      return {
-        title,
-        year,
-        month,
-        dateLabel,
-        sortKey,
-        type: rawType,
-        doi,
-      };
-    })
-    .filter((item: OrcidWorkItem | null): item is OrcidWorkItem => item !== null)
-    .sort((a: OrcidWorkItem, b: OrcidWorkItem) => b.sortKey - a.sortKey);
-} catch {
-  fetchFailed = true;
-}
+const works: OrcidWorkItem[] = Array.isArray(orcidData?.works)
+  ? [...(orcidData.works as OrcidWorkItem[])].sort((a, b) => b.sortKey - a.sortKey)
+  : [];
 ---
 
 <section class="cma-orcid-works" aria-labelledby="orcid-works-heading">
@@ -83,17 +30,24 @@ try {
       <span class="cma-orcid-eyebrow" lang="en">ORCID Public Record</span>
       <h2 id="orcid-works-heading">ORCID 公開業績一覧</h2>
     </div>
-    <a
-      href={ORCID_PROFILE_URL}
-      class="cma-orcid-profile-link"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      ORCID ({ORCID_ID}) ↗
-    </a>
+    <div class="cma-orcid-header-meta">
+      {syncedDateLabel && (
+        <span class="cma-orcid-synced">
+          Synced: <time datetime={syncedDateLabel}>{syncedDateLabel}</time>
+        </span>
+      )}
+      <a
+        href={ORCID_PROFILE_URL}
+        class="cma-orcid-profile-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ORCID ({ORCID_ID}) ↗
+      </a>
+    </div>
   </div>
 
-  {fetchFailed || works.length === 0 ? (
+  {works.length === 0 ? (
     <div class="cma-orcid-fallback" role="note">
       <p>
         最新の業績一覧は ORCID プロフィール（
@@ -114,14 +68,14 @@ try {
             </time>
           </div>
           <h3 class="cma-orcid-item-title">{work.title}</h3>
-          {work.doi && (
+          {(work.doi || work.url) && (
             <p class="cma-orcid-doi">
               <a
-                href={`https://doi.org/${work.doi}`}
+                href={work.doi ? `https://doi.org/${work.doi}` : work.url!}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://doi.org/{work.doi} ↗
+                {work.doi ? `https://doi.org/${work.doi}` : work.url} ↗
               </a>
             </p>
           )}
@@ -163,6 +117,17 @@ try {
     font-family: var(--font-serif);
     font-size: 1.2rem;
     color: var(--ink-primary, #1C1915);
+  }
+  .cma-orcid-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .cma-orcid-synced {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted, #7E8C9C);
   }
   .cma-orcid-profile-link {
     font-family: var(--font-mono);
