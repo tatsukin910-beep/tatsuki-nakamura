@@ -6,8 +6,8 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
 ---
 
 <PortalLayout
-  title="資料・研究方法論・DOIアーカイブ（CMA v2.1）｜中村達希"
-  description="複合的多層的虐待（CMA）Theory Definition v2.1（DOI: 10.5281/zenodo.24218373）をはじめ、研究方法論規範 Research Architecture V2.1 や関連プレプリントの公式Zenodoアーカイブ一覧です。"
+  title="資料・研究方法論・DOIアーカイブ（CMA v2.1.1）｜中村達希"
+  description="複合的多層的虐待（CMA）Theory Definition v2.1.1（DOI: 10.5281/zenodo.24737914）をはじめ、研究方法論規範 Research Architecture V2.1 や関連プレプリントの公式Zenodoアーカイブ一覧です。"
   canonicalUrl="https://tatsuki-nakamura.com/portal/archive/"
 >
   <div id="section06">
@@ -20,15 +20,30 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
           </p>
         </div>
         <div class="cma06-archive-grid">
-          <!-- Theory Definition v2.1 (最新版) -->
+          <!-- Theory Definition v2.1.1 (現行正本 / 最新版) -->
           <article class="cma06-archive-item">
             <div class="cma06-item-header">
-              <span class="cma06-tag">Theory Definition</span>
-              <span class="cma06-date">2026-11-16</span>
+              <span class="cma06-tag">Theory Definition（現行正本）</span>
+              <span class="cma06-date">2026-12-02（基準日: 2026-11-23）</span>
             </div>
-            <h2 class="cma06-item-title">Complex Multilayered Abuse (CMA) Theory Definition Version 2.1</h2>
+            <h2 class="cma06-item-title">Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1</h2>
             <p class="cma06-item-desc">
-              閉鎖環境における孤立・依存・正常化・制度的無応答の力学、および結果としての身体化（Layer 05）を構造的に整理した正本定義書（v2.1）です。
+              閉鎖環境における孤立・依存・正常化・制度的無応答の力学（Layer 01–04：環境維持層）、および長期的作用に伴う帰結としての身体・記憶の断片化（Layer 05：影響層）を整理した現行正本定義書（v2.1.1 / Concept DOI: 10.5281/zenodo.21876468）です。
+            </p>
+            <a href="https://doi.org/10.5281/zenodo.24737914" class="cma06-link-btn" target="_blank" rel="noopener noreferrer">
+              DOI: 10.5281/zenodo.24737914 で閲覧・引用する ↗
+            </a>
+          </article>
+
+          <!-- Theory Definition v2.1 (前版) -->
+          <article class="cma06-archive-item">
+            <div class="cma06-item-header">
+              <span class="cma06-tag">Theory Definition（前版）</span>
+              <span class="cma06-date">2026-11-14</span>
+            </div>
+            <h2 class="cma06-item-title">Complex Multilayered Abuse (CMA) Theory Definition Version 2.1（前版）</h2>
+            <p class="cma06-item-desc">
+              v2.0を一次基盤としつつ、Layer 01–04とLayer 05の区別、研究の三水準（Level A–C）、隣接概念との境界線、公式用語ロックを統合した前版定義書（v2.1）です。
             </p>
             <a href="https://doi.org/10.5281/zenodo.24218373" class="cma06-link-btn" target="_blank" rel="noopener noreferrer">
               DOI: 10.5281/zenodo.24218373 で閲覧・引用する ↗
@@ -156,14 +171,17 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
           </article>
         </div>
 
-        <CitationBox doi="10.5281/zenodo.24218373" />
+        <CitationBox
+          doi="10.5281/zenodo.24737914"
+          apaText="Nakamura, T. (2026). Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1 (Version 2.1.1). Zenodo. https://doi.org/10.5281/zenodo.24737914"
+        />
 
         <OrcidWorks />
 
         <section class="cma06-method" aria-labelledby="s06-method">
           <h2 id="s06-method">研究方法</h2>
           <p>
-            CMAは、長期的な当事者経験と内部観察（N=1）を出発点としています。個人の体験談を、そのまま普遍的な理論だとは扱いません。繰り返して見える構造の型を取り出し、非診断的な構造分析の枠組み（Theory Definition v2.1）として整理しています。大規模な標本による検証や、一般化できるかどうかの確認は、これからの課題です。
+            CMAは、長期的な当事者経験と内部観察（N=1）を出発点としています。個人の体験談を、そのまま普遍的な理論だとは扱いません。繰り返して見える構造の型を取り出し、非診断的な構造分析の枠組み（Theory Definition v2.1.1）として整理しています。大規模な標本による検証や、一般化できるかどうかの確認は、これからの課題です。
           </p>
           <ol class="cma06-steps">
             <li>Lived experience（N=1の内部観察）</li>
