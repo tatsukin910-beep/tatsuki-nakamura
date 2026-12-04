@@ -1,27 +1,27 @@
-# Portal root -> site root
+# Legacy portal paths -> new root-level routes
 /portal / 301
 /portal/ / 301
+/portal/framework /framework/ 301
+/portal/framework/ /framework/ 301
+/portal/archive /research/ 301
+/portal/archive/ /research/ 301
+/portal/about /about/ 301
+/portal/about/ /about/ 301
+/portal/contact /contact/ 301
+/portal/contact/ /contact/ 301
+/portal/support /support/ 301
+/portal/support/ /support/ 301
 
-# Legacy root paths -> new portal English slugs
-/framework /portal/framework/ 301
-/framework/ /portal/framework/ 301
-/research /portal/archive/ 301
-/research/ /portal/archive/ 301
-/about /portal/about/ 301
-/about/ /portal/about/ 301
-/story /portal/about/ 301
-/story/ /portal/about/ 301
-/contact /portal/contact/ 301
-/contact/ /portal/contact/ 301
-
-# Numbered portal pages -> English slugs
-/portal/02 /portal/framework/ 301
-/portal/02.html /portal/framework/ 301
-/portal/06 /portal/archive/ 301
-/portal/06.html /portal/archive/ 301
-/portal/08 /portal/about/ 301
-/portal/08.html /portal/about/ 301
-/portal/09 /portal/contact/ 301
-/portal/09.html /portal/contact/ 301
-/portal/14 /portal/support/ 301
-/portal/14.html /portal/support/ 301
+# Legacy aliases & numbered portal pages -> new root-level routes
+/story /about/ 301
+/story/ /about/ 301
+/portal/02 /framework/ 301
+/portal/02.html /framework/ 301
+/portal/06 /research/ 301
+/portal/06.html /research/ 301
+/portal/08 /about/ 301
+/portal/08.html /about/ 301
+/portal/09 /contact/ 301
+/portal/09.html /contact/ 301
+/portal/14 /support/ 301
+/portal/14.html /support/ 301

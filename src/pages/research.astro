@@ -1,23 +1,23 @@
 ---
-import PortalLayout from '../../layouts/PortalLayout.astro';
-import SectionNav from '../../components/SectionNav.astro';
-import CitationBox from '../../components/CitationBox.astro';
-import OrcidWorks from '../../components/OrcidWorks.astro';
+import PortalLayout from '../layouts/PortalLayout.astro';
+import SectionNav from '../components/SectionNav.astro';
+import CitationBox from '../components/CitationBox.astro';
+import OrcidWorks from '../components/OrcidWorks.astro';
 ---
 
 <PortalLayout
   title="資料・研究方法論・DOIアーカイブ（CMA v2.1.1）｜中村達希"
   description="複合的多層的虐待（CMA）Theory Definition v2.1.1（DOI: 10.5281/zenodo.24737914）をはじめ、研究方法論規範 Research Architecture V2.1 や関連プレプリントの公式Zenodoアーカイブ一覧です。"
-  canonicalUrl="https://tatsuki-nakamura.com/portal/archive/"
+  canonicalUrl="https://tatsuki-nakamura.com/research/"
   breadcrumbs={[
     { name: "HOME", url: "https://tatsuki-nakamura.com/" },
-    { name: "06 資料・研究方法論・DOIアーカイブ", url: "https://tatsuki-nakamura.com/portal/archive/" }
+    { name: "資料・研究方法論・DOIアーカイブ", url: "https://tatsuki-nakamura.com/research/" }
   ]}
 >
   <div id="section06">
     <section id="cma06-content" class="cma06-wrap" aria-labelledby="s06-title" lang="ja">
       <div class="cma06-card">
-        <h1 id="s06-title" class="cma06-title">06 Research Archive & Primary Sources</h1>
+        <h1 id="s06-title" class="cma06-title">Research Archive & Primary Sources</h1>
         <div class="cma06-lead">
           <p>
             定義・用語・論文は、このすぐ下の資料からDOIで開けます。研究方法は、資料のあとに置いています。
@@ -32,7 +32,7 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
             </div>
             <h2 class="cma06-item-title">Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1</h2>
             <p class="cma06-item-desc">
-              閉鎖環境における孤立・依存・正常化・制度的無応答の力学（Layer 01–04：環境維持層）、および長期的作用に伴う帰結としての身体・記憶の断片化（Layer 05：影響層）を整理した現行正本定義書（v2.1.1 / Concept DOI: 10.5281/zenodo.21876468）です。
+              閉鎖環境における孤立・依存・正常化・制度的不応答の力学（Layer 01–04：環境維持層）、および長期的作用に伴う帰結としての身体・記憶の断片化（Layer 05：影響層）を整理した現行正本定義書（v2.1.1 / Concept DOI: 10.5281/zenodo.21876468）です。
             </p>
             <a href="https://doi.org/10.5281/zenodo.24737914" class="cma06-link-btn" target="_blank" rel="noopener noreferrer">
               DOI: 10.5281/zenodo.24737914 で閲覧・引用する ↗
@@ -77,7 +77,7 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
             </div>
             <h2 class="cma06-item-title">Complex Multilayered Abuse (CMA) Theory Definition Version 2.0（過去の版）</h2>
             <p class="cma06-item-desc">
-              閉鎖環境における孤立・依存・正常化・制度的無応答の力学、および結果としての身体化（Layer 05）を構造的に整理したマスター定義書です。
+              閉鎖環境における孤立・依存・正常化・制度的不応答の力学、および結果としての身体化（Layer 05）を構造的に整理したマスター定義書です。
             </p>
             <a href="https://doi.org/10.5281/zenodo.21876469" class="cma06-link-btn" target="_blank" rel="noopener noreferrer">
               DOI: 10.5281/zenodo.21876469 で閲覧・引用する ↗
@@ -107,7 +107,7 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
             </div>
             <h2 class="cma06-item-title">支援要請に対する無反応状況下における虐待体験の維持構造（Exploratory N=1 Analysis）</h2>
             <p class="cma06-item-desc">
-              制度的無応答（第4層）が第1〜3層と相互作用して閉鎖環境を自己強化する動態を、体験記録と客観的資料から検証した探索的分析です。非診断的枠組みとして整理されています。
+              制度的不応答（第4層）が第1〜3層と相互作用して閉鎖環境を自己強化する動態を、体験記録と客観的資料から検証した探索的分析です。非診断的枠組みとして整理されています。
             </p>
             <a href="https://doi.org/10.5281/zenodo.23397760" class="cma06-link-btn" target="_blank" rel="noopener noreferrer">
               DOI: 10.5281/zenodo.23397760 で閲覧・引用する ↗
@@ -154,8 +154,8 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
             <p class="cma06-item-desc">
               理論的フレームワークおよび体系化されたドキュメント群の著作権登録記録。CC BY 4.0ライセンスに基づく自由な引用・研究利用を保証します。
             </p>
-            <a href="/portal/contact/" class="cma06-link-btn">
-              利用規約・ライセンス詳細（09 Contact）へ ↗
+            <a href="/contact/" class="cma06-link-btn">
+              利用規約・ライセンス詳細（Contact）へ ↗
             </a>
           </article>
 
@@ -210,7 +210,7 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
           <ul>
             <li><strong>幼少期・学齢期。</strong>身体的・心理的な侵襲、ネグレクト、強制的な支配に加え、学校などでの不対応が、家庭内の孤立と依存を初期に固定していく過程が観察された。</li>
             <li><strong>青年期。</strong>関係の孤立と、認知の正常化が進んだ。心理的・経済的な支配、職場など第二の環境でのハラスメント、社会資源への到達の失敗が重なる過程が観察された。</li>
-            <li><strong>成人期・現在。</strong>制度的無応答が重なったあと、その長期的な作用の帰結として、身体・記憶・自己の断片化が生じる過程が観察された。</li>
+            <li><strong>成人期・現在。</strong>制度的不応答が重なったあと、その長期的な作用の帰結として、身体・記憶・自己の断片化が生じる過程が観察された。</li>
           </ul>
           <h3>既存の枠組みとの位置</h3>
           <p>CMAは、既存の理論を置き換えるものではありません。症状の記述だけでは見えにくい、閉鎖環境の構造と、その自己維持を補う枠組みです。</p>
@@ -221,7 +221,7 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
             </article>
             <article>
               <strong>ACEs</strong>
-              逆境体験を数として測る。CMAは、層のあいだの質的な相互作用と、制度的無応答を加える。
+              逆境体験を数として測る。CMAは、層のあいだの質的な相互作用と、制度的不応答を加える。
             </article>
             <article>
               <strong>DTD</strong>
@@ -239,12 +239,12 @@ import OrcidWorks from '../../components/OrcidWorks.astro';
         </section>
 
         <p class="cma-quiet-support">
-          この研究活動を支援する → <a href="/portal/support/">14 ご支援について</a>
+          この研究活動を支援する → <a href="/support/">ご支援について</a>
         </p>
 
         <SectionNav
-          prev={{ href: "/portal/framework/", label: "← 02 5層モデルへ" }}
-          next={{ href: "/portal/about/", label: "08 プロフィールへ →" }}
+          prev={{ href: "/framework/", label: "← 5層モデルへ" }}
+          next={{ href: "/about/", label: "プロフィールへ →" }}
         />
       </div>
     </section>

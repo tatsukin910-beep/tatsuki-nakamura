@@ -1,22 +1,22 @@
 ---
-import PortalLayout from '../../layouts/PortalLayout.astro';
-import SectionNav from '../../components/SectionNav.astro';
+import PortalLayout from '../layouts/PortalLayout.astro';
+import SectionNav from '../components/SectionNav.astro';
 ---
 
 <PortalLayout
   title="プロフィール・外部拠点（ORCID / Google Scholar）｜中村達希"
   description="当事者研究者・独立研究者 中村達希（Tatsuki Nakamura）のプロフィールと公式外部リンク集です。ORCID（0009-0004-9696-7896）、Google Scholar、Zenodo、GitHub、note への正規導線を掲載しています。"
-  canonicalUrl="https://tatsuki-nakamura.com/portal/about/"
+  canonicalUrl="https://tatsuki-nakamura.com/about/"
   breadcrumbs={[
     { name: "HOME", url: "https://tatsuki-nakamura.com/" },
-    { name: "08 研究者プロフィール", url: "https://tatsuki-nakamura.com/portal/about/" }
+    { name: "研究者プロフィール", url: "https://tatsuki-nakamura.com/about/" }
   ]}
 >
   <div id="section08">
     <section id="cma08-content" class="cma08-wrap" aria-labelledby="s08-title" lang="ja">
       <div class="cma08-card">
         <header class="cma08-header">
-          <span class="cma08-badge">08 About Researcher</span>
+          <span class="cma08-badge">About Researcher</span>
           <h1 id="s08-title" class="cma08-name">中村 達希</h1>
           <div class="cma08-en-name">Tatsuki Nakamura</div>
           <div class="cma08-role">当事者研究者・独立研究者（元介護職員）</div>
@@ -95,8 +95,8 @@ import SectionNav from '../../components/SectionNav.astro';
           </a>
         </div>
         <SectionNav
-          prev={{ href: "/portal/archive/", label: "← 06 論文・資料へ" }}
-          next={{ href: "/portal/contact/", label: "09 お問い合わせへ →" }}
+          prev={{ href: "/research/", label: "← 論文・資料へ" }}
+          next={{ href: "/contact/", label: "お問い合わせへ →" }}
         />
       </div>
     </section>

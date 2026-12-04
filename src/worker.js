@@ -184,7 +184,7 @@ const API_CATALOG = {
       ],
       "service-doc": [
         {
-          href: "https://tatsuki-nakamura.com/portal/archive/",
+          href: "https://tatsuki-nakamura.com/research/",
           type: "text/html",
         },
       ],
@@ -207,7 +207,7 @@ const OPENAPI_SPEC = {
       "Machine-readable discovery endpoints for the Complex Multilayered Abuse (CMA) research portal.",
     contact: {
       name: "Tatsuki Nakamura",
-      url: "https://tatsuki-nakamura.com/portal/contact/",
+      url: "https://tatsuki-nakamura.com/contact/",
       email: "contact@tatsuki-nakamura.com",
     },
     license: {
@@ -314,6 +314,49 @@ function handleWellKnown(request) {
   return null;
 }
 
+const PERMANENT_REDIRECTS = new Map([
+  ["/portal", "/"],
+  ["/portal/", "/"],
+  ["/portal/framework", "/framework/"],
+  ["/portal/framework/", "/framework/"],
+  ["/portal/02", "/framework/"],
+  ["/portal/02.html", "/framework/"],
+  ["/portal/archive", "/research/"],
+  ["/portal/archive/", "/research/"],
+  ["/portal/06", "/research/"],
+  ["/portal/06.html", "/research/"],
+  ["/portal/about", "/about/"],
+  ["/portal/about/", "/about/"],
+  ["/portal/08", "/about/"],
+  ["/portal/08.html", "/about/"],
+  ["/story", "/about/"],
+  ["/story/", "/about/"],
+  ["/portal/contact", "/contact/"],
+  ["/portal/contact/", "/contact/"],
+  ["/portal/09", "/contact/"],
+  ["/portal/09.html", "/contact/"],
+  ["/portal/support", "/support/"],
+  ["/portal/support/", "/support/"],
+  ["/portal/14", "/support/"],
+  ["/portal/14.html", "/support/"],
+]);
+
+/**
+ * Handles permanent (301) redirects from legacy portal URLs to root-level routes.
+ * @param {Request} request
+ * @returns {Response | null}
+ */
+function handleRedirects(request) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const destination = PERMANENT_REDIRECTS.get(url.pathname);
+  if (!destination) return null;
+
+  const targetUrl = new URL(destination, url.origin);
+  targetUrl.search = url.search;
+  return Response.redirect(targetUrl.toString(), 301);
+}
+
 export default {
   /**
    * @param {Request} request
@@ -321,6 +364,11 @@ export default {
    * @returns {Promise<Response>}
    */
   async fetch(request, env) {
+    const redirectResponse = handleRedirects(request);
+    if (redirectResponse) {
+      return redirectResponse;
+    }
+
     const wellKnownResponse = handleWellKnown(request);
     if (wellKnownResponse) {
       return wellKnownResponse;

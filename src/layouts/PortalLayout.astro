@@ -17,7 +17,6 @@ interface Props {
   breadcrumbs?: BreadcrumbItem[];
   includeFaq?: boolean;
   homeHref?: string;
-  gateHref?: string;
 }
 
 const {
@@ -30,8 +29,7 @@ const {
     { name: "HOME", url: "https://tatsuki-nakamura.com/" }
   ],
   includeFaq = false,
-  homeHref = "/",
-  gateHref = "/life/"
+  homeHref = "/"
 } = Astro.props;
 ---
 
@@ -85,7 +83,7 @@ const {
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip-link" href="#content">本文へ進む</a>
   <div id="home" class="cma-home-root">
-    <Header homeHref={homeHref} gateHref={gateHref} />
+    <Header homeHref={homeHref} />
     <main id="content">
       <slot />
     </main>

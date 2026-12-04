@@ -1,5 +1,6 @@
 ---
 import PortalLayout from '../layouts/PortalLayout.astro';
+import CmaLayerDiagram from '../components/CmaLayerDiagram.astro';
 ---
 
 <PortalLayout
@@ -11,59 +12,56 @@ import PortalLayout from '../layouts/PortalLayout.astro';
   includeFaq={true}
 >
   <div class="cma-home-body" lang="ja">
-    <div class="cma-wrap">
-      <article class="main-hero-card">
-        <h1 class="cma-hero-title" lang="en">COMPLEX MULTILAYERED ABUSE (CMA)</h1>
+    <div class="cma-wrap quiet-home-wrap">
+      <section class="quiet-hero" aria-labelledby="home-hero-title">
+        <span class="hero-eyebrow" lang="en">COMPLEX MULTILAYERED ABUSE (CMA)</span>
+        <h1 id="home-hero-title" class="cma-hero-title">なぜ、助けを求められなかったのか。</h1>
         <p class="positioning-lead">
-          なぜ助けを求められなかったのか。その理由を、人の心に戻さず、仕組みから考える。
+          その理由を、個人の心の弱さではなく、閉鎖環境が維持される「仕組み」から考えます。
         </p>
-        <p class="positioning-sub">
-          閉鎖環境において虐待構造が自己補強的に維持される過程と、その持続的影響を分析するための概念フレームワーク（当事者研究・構造分析・参照定義 v2.1.1）。
-        </p>
-        <div>
-          <a href="/portal/framework/" class="hero-guide-link">
-            <span>まずは「02 5層の役割と関係」からご覧いただけます</span>
+        <div class="hero-actions">
+          <a href="/framework/" class="hero-guide-link">
+            <span>5層の役割と関係を見る（Framework）</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
-      </article>
-
-      <section class="core-perspectives-band" aria-labelledby="core-perspectives-title">
-        <div class="core-band-header">
-          <span class="core-eyebrow" lang="en">Core Perspectives</span>
-          <h2 id="core-perspectives-title">CMAのコアとなる3つの視点</h2>
-        </div>
-        <div class="core-perspectives-grid">
-          <article class="core-perspective-card">
-            <span class="core-num" lang="en">01 / Structural</span>
-            <h3>個人の心ではなく「構造」を見る</h3>
-            <p>
-              助けを求められない背景を個人の性格や弱さに還元せず、孤立・依存・正常化・制度的無応答（L1〜L4）の相互補強として捉えます。
-            </p>
-          </article>
-
-          <article class="core-perspective-card">
-            <span class="core-num" lang="en">02 / Experience ≠ Theory</span>
-            <h3>経験と理論を切り分ける</h3>
-            <p>
-              当事者経験（N=1）は研究の出発点ですが、モデルそのものではありません。主観的な体験談と、構造を記述する枠組みを区別します。
-            </p>
-          </article>
-
-          <article class="core-perspective-card">
-            <span class="core-num" lang="en">03 / Non-Diagnostic</span>
-            <h3>非診断・非評価の分析枠組み</h3>
-            <p>
-              個人の診断や重症度の点数化を目的としません。第5層（身体・記憶の断片化）も維持層と同型にせず、長期的作用の帰結として位置づけます。
-            </p>
-          </article>
-        </div>
-
-        <p class="external-links-guide">
-          ORCID・Google Scholar・Zenodo・GitHub・note などの外部リンクは、すべて
-          <a href="/portal/about/">08 プロフィール（/portal/about/）</a>に集約しています。
-        </p>
       </section>
+
+      <div class="quiet-bridge">
+        <p>
+          当事者の経験は、この研究の出発点です。ただし、個人の体験談そのものではなく、閉鎖環境が自己補強的に維持される仕組みを記述する枠組みとして整理しています。
+        </p>
+      </div>
+
+      <section class="quiet-diagram-section" aria-label="CMA 5層構造の見取り図">
+        <CmaLayerDiagram />
+      </section>
+
+      <nav class="quiet-routes" aria-label="主要コンテンツへの案内">
+        <ul class="quiet-route-list">
+          <li>
+            <a href="/framework/" class="quiet-route-link">
+              <span class="quiet-route-name" lang="en">Framework</span>
+              <span class="quiet-route-desc">5層の役割と、構造分析の前提（非診断・経験≠理論）</span>
+              <span class="quiet-route-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="/research/" class="quiet-route-link">
+              <span class="quiet-route-name" lang="en">Research</span>
+              <span class="quiet-route-desc">理論定義書（v2.1.1）・研究方法論・DOIアーカイブ</span>
+              <span class="quiet-route-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="/about/" class="quiet-route-link">
+              <span class="quiet-route-name" lang="en">About</span>
+              <span class="quiet-route-desc">研究者プロフィール・ORCID・外部活動拠点</span>
+              <span class="quiet-route-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
 
       <aside class="life-quiet-note" aria-label="日常の記録への案内">
         <p>※ 研究とは切り分けられた日常の記録は、<a href="/life/">こちら（/life/）</a>に置いています。</p>
@@ -73,84 +71,94 @@ import PortalLayout from '../layouts/PortalLayout.astro';
 </PortalLayout>
 
 <style>
-  .core-perspectives-band {
-    background: var(--surface-warm);
-    border: 1px solid var(--border-warm);
-    border-radius: var(--radius-lg);
-    padding: clamp(22px, 3.8vw, 36px);
-    box-shadow: var(--shadow-card);
+  .quiet-home-wrap {
+    max-width: var(--width-portal);
   }
-  .core-band-header {
-    margin-bottom: 20px;
+  .quiet-hero {
+    padding: clamp(24px, 4vw, 44px) 0 clamp(28px, 4.5vw, 44px);
   }
-  .core-eyebrow {
+  .hero-eyebrow {
     display: inline-block;
     font-family: var(--font-mono);
     font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--accent-gold);
-    margin-bottom: 6px;
+    margin-bottom: 16px;
   }
-  .core-band-header h2 {
-    font-family: var(--font-serif);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--ink-primary);
-    line-height: var(--leading-tight);
-  }
-  .core-perspectives-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .core-perspective-card {
-    background: var(--surface-pure);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 18px 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .core-num {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--accent-impact);
-    letter-spacing: 0.04em;
-  }
-  .core-perspective-card h3 {
-    font-family: var(--font-serif);
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: var(--ink-primary);
+  .quiet-hero .cma-hero-title {
+    font-size: clamp(1.65rem, 3.6vw, 2.25rem);
     line-height: 1.45;
+    margin-bottom: 18px;
   }
-  .core-perspective-card p {
-    font-size: 0.88rem;
+  .quiet-hero .positioning-lead {
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--ink-body);
+    line-height: var(--leading-base);
+    margin-bottom: 24px;
+    max-width: var(--width-prose);
+  }
+  .quiet-bridge {
+    padding: 20px 0 28px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .quiet-bridge p {
+    font-size: 0.94rem;
     color: var(--ink-secondary);
-    line-height: 1.75;
+    line-height: var(--leading-base);
+    max-width: var(--width-prose);
   }
-  .external-links-guide {
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border-warm);
-    font-size: 0.88rem;
-    color: var(--ink-secondary);
-    line-height: 1.75;
+  .quiet-diagram-section {
+    padding: 8px 0 36px;
   }
-  .external-links-guide a {
-    color: var(--accent-gold);
+  .quiet-routes {
+    margin-top: 8px;
+  }
+  .quiet-route-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .quiet-route-link {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    align-items: baseline;
+    gap: 12px 20px;
+    padding: 18px 4px;
+    border-top: 1px solid var(--border-subtle);
+    text-decoration: none;
+    color: var(--ink-body);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .quiet-route-name {
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
     font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+    color: var(--ink-primary);
+    letter-spacing: 0.02em;
   }
-  .external-links-guide a:hover {
-    color: #7D6415;
+  .quiet-route-desc {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+  .quiet-route-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--accent-gold);
+    transition: transform 0.15s ease;
+  }
+  .quiet-route-link:hover .quiet-route-name,
+  .quiet-route-link:hover .quiet-route-desc {
+    color: var(--accent-gold);
+  }
+  .quiet-route-link:hover .quiet-route-arrow {
+    transform: translateX(3px);
   }
   .life-quiet-note {
-    margin-top: 44px;
+    margin-top: 48px;
     padding-top: 20px;
     border-top: 1px solid var(--border-subtle);
   }
@@ -167,9 +175,28 @@ import PortalLayout from '../layouts/PortalLayout.astro';
   .life-quiet-note a:hover {
     color: var(--accent-gold);
   }
-  @media (max-width: 768px) {
-    .core-perspectives-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 640px) {
+    .quiet-route-link {
+      grid-template-columns: 1fr auto;
+      gap: 4px 12px;
+      padding: 16px 2px;
+    }
+    .quiet-route-name {
+      grid-column: 1;
+    }
+    .quiet-route-arrow {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .quiet-route-desc {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .quiet-route-link,
+    .quiet-route-arrow {
+      transition: none !important;
+      transform: none !important;
     }
   }
 </style>

@@ -4,29 +4,23 @@ import OrbitalLogo from './OrbitalLogo.astro';
 interface Props {
   versionText?: string;
   homeHref?: string;
-  gateHref?: string;
 }
 
 const {
   versionText = "参照定義：v2.1.1",
-  homeHref = "/",
-  gateHref = "/life/"
+  homeHref = "/"
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const navLinks = [
-  { href: "/", label: "HOME", match: (p: string) => p === "/" || p === "/index.html" },
-  { href: "/portal/framework/", label: "02 5層モデル", match: (p: string) => p.startsWith("/portal/framework") },
-  { href: "/portal/archive/", label: "06 資料・方法", match: (p: string) => p.startsWith("/portal/archive") },
-  { href: "/portal/about/", label: "08 プロフィール", match: (p: string) => p.startsWith("/portal/about") },
-  { href: "/portal/contact/", label: "09 お問い合わせ", match: (p: string) => p.startsWith("/portal/contact") },
-  { href: "/portal/support/", label: "14 ご支援", match: (p: string) => p.startsWith("/portal/support") },
+  { href: "/framework/", label: "Framework", match: (p: string) => p.startsWith("/framework") || p.startsWith("/portal/framework") },
+  { href: "/research/", label: "Research", match: (p: string) => p.startsWith("/research") || p.startsWith("/portal/archive") },
+  { href: "/about/", label: "About", match: (p: string) => p.startsWith("/about") || p.startsWith("/portal/about") },
 ];
 ---
 
 <header id="cma-header">
   <div class="inner">
-    <a class="gate-link" href={gateHref}>日常</a>
     <a href={homeHref} class="brand-group" aria-label="CMA ホームへ">
       <OrbitalLogo />
       <div>
