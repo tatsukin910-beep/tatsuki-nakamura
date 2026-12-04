@@ -1,6 +1,5 @@
 ---
 import PortalLayout from '../layouts/PortalLayout.astro';
-import CmaLayerDiagram from '../components/CmaLayerDiagram.astro';
 ---
 
 <PortalLayout
@@ -32,10 +31,6 @@ import CmaLayerDiagram from '../components/CmaLayerDiagram.astro';
           当事者の経験は、この研究の出発点です。ただし、個人の体験談そのものではなく、閉鎖環境が自己補強的に維持される仕組みを記述する枠組みとして整理しています。
         </p>
       </div>
-
-      <section class="quiet-diagram-section" aria-label="CMA 5層構造の見取り図">
-        <CmaLayerDiagram />
-      </section>
 
       <nav class="quiet-routes" aria-label="主要コンテンツへの案内">
         <ul class="quiet-route-list">
@@ -100,7 +95,7 @@ import CmaLayerDiagram from '../components/CmaLayerDiagram.astro';
     max-width: var(--width-prose);
   }
   .quiet-bridge {
-    padding: 20px 0 28px;
+    padding: 24px 0 32px;
     border-top: 1px solid var(--border-subtle);
   }
   .quiet-bridge p {
@@ -109,11 +104,8 @@ import CmaLayerDiagram from '../components/CmaLayerDiagram.astro';
     line-height: var(--leading-base);
     max-width: var(--width-prose);
   }
-  .quiet-diagram-section {
-    padding: 8px 0 36px;
-  }
   .quiet-routes {
-    margin-top: 8px;
+    margin-top: 4px;
   }
   .quiet-route-list {
     list-style: none;
@@ -158,7 +150,7 @@ import CmaLayerDiagram from '../components/CmaLayerDiagram.astro';
     transform: translateX(3px);
   }
   .life-quiet-note {
-    margin-top: 48px;
+    margin-top: 40px;
     padding-top: 20px;
     border-top: 1px solid var(--border-subtle);
   }
