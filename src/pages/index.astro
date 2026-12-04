@@ -28,7 +28,7 @@ import PortalLayout from '../layouts/PortalLayout.astro';
 
       <div class="quiet-bridge">
         <p>
-          当事者の経験は、この研究の出発点です。ただし、個人の体験談そのものではなく、閉鎖環境が自己補強的に維持される仕組みを記述する枠組みとして整理しています。
+          当事者の経験を出発点としつつ、経験そのものを理論とはせず（Experience ≠ Theory）、閉鎖環境が維持される仕組みを非診断の構造分析として整理しています。詳しくは <a href="/framework/">Framework</a> をご覧ください。
         </p>
       </div>
 
@@ -106,10 +106,16 @@ import PortalLayout from '../layouts/PortalLayout.astro';
     border-top: 1px solid var(--border-subtle);
   }
   .quiet-bridge p {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     color: var(--ink-secondary);
     line-height: var(--leading-base);
     max-width: var(--width-prose);
+  }
+  .quiet-bridge a {
+    color: var(--accent-gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
   .quiet-routes {
     margin-top: 4px;
@@ -157,14 +163,14 @@ import PortalLayout from '../layouts/PortalLayout.astro';
     transform: translateX(3px);
   }
   .life-quiet-note {
-    margin-top: 40px;
-    padding-top: 20px;
+    margin-top: 32px;
+    padding-top: 16px;
     border-top: 1px solid var(--border-subtle);
   }
   .life-quiet-note p {
-    font-size: 0.84rem;
+    font-size: 0.78rem;
     color: var(--ink-muted);
-    line-height: 1.7;
+    line-height: 1.65;
   }
   .life-quiet-note a {
     color: var(--ink-secondary);
