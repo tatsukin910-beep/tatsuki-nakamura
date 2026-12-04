@@ -26,6 +26,15 @@ import SectionNav from '../components/SectionNav.astro';
             複合的多層的虐待（Complex Multilayered Abuse: CMA）の構造分析・当事者研究に従事。閉鎖環境において虐待構造が自己補強的に維持される過程と、その持続的影響を非診断的な視座から客観的に解明する枠組みの構築を行っています。
           </p>
         </div>
+        <section class="cma08-stance" aria-labelledby="s08-stance-title">
+          <h2 id="s08-stance-title" class="cma08-links-title">研究の動機と立ち位置</h2>
+          <p>
+            この研究は、長期にわたる当事者経験を出発点としています。ただし、個人の体験談そのものや医学的・心理的な診断に還元するのではなく、なぜ支援に繋がれず抜け出せなくなるのかという閉鎖環境の自己補強的な「仕組み」を、客観的に言語化・構造化するために CMA フレームワークを構築しています。
+          </p>
+          <p>
+            Experience ≠ Theory（経験と理論の区別）を前提に、当事者の語りをそのまま普遍化せず、構造分析の枠組みとして検証・改訂を続けています。
+          </p>
+        </section>
         <h2 class="cma08-links-title">公式リンク・学術ID・発信一覧</h2>
         <div class="cma08-links-grid">
           <a href="https://note.com/tatsu97910" class="cma08-link-card" target="_blank" rel="noopener noreferrer">
@@ -94,6 +103,14 @@ import SectionNav from '../components/SectionNav.astro';
             <span class="cma08-link-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
+        <aside class="cma08-next-doors" aria-label="お問い合わせとご支援への案内">
+          <p>
+            研究・取材・引用確認等のお問い合わせは <a href="/contact/">お問い合わせ窓口（Contact）</a> からお受けしています。
+          </p>
+          <p>
+            また、研究活動の継続とサイト維持のための任意のご支援については <a href="/support/">ご支援について（Support）</a> をご覧ください。
+          </p>
+        </aside>
         <SectionNav
           prev={{ href: "/research/", label: "← 論文・資料へ" }}
           next={{ href: "/contact/", label: "お問い合わせへ →" }}
@@ -166,7 +183,39 @@ import SectionNav from '../components/SectionNav.astro';
     color: var(--cma-secondary);
     line-height: 1.85;
     font-size: 0.98rem;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
+  }
+  #cma08-content .cma08-stance {
+    margin-bottom: 36px;
+  }
+  #cma08-content .cma08-stance p {
+    color: var(--cma-secondary);
+    line-height: 1.85;
+    font-size: 0.95rem;
+    margin: 0 0 12px;
+  }
+  #cma08-content .cma08-stance p:last-child {
+    margin-bottom: 0;
+  }
+  #cma08-content .cma08-next-doors {
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cma-border);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--cma-secondary);
+  }
+  #cma08-content .cma08-next-doors p {
+    margin: 0 0 8px;
+  }
+  #cma08-content .cma08-next-doors p:last-child {
+    margin-bottom: 0;
+  }
+  #cma08-content .cma08-next-doors a {
+    color: var(--cma-gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
   #cma08-content .cma08-links-title {
     font-size: 1.1rem;
