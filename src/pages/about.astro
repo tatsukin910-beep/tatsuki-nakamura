@@ -16,10 +16,23 @@ import SectionNav from '../components/SectionNav.astro';
     <section id="cma08-content" class="cma08-wrap" aria-labelledby="s08-title" lang="ja">
       <div class="cma08-card">
         <header class="cma08-header">
-          <span class="cma08-badge">About Researcher</span>
-          <h1 id="s08-title" class="cma08-name">中村 達希</h1>
-          <div class="cma08-en-name">Tatsuki Nakamura</div>
-          <div class="cma08-role">当事者研究者・独立研究者（元介護職員）</div>
+          <div class="cma08-profile-row">
+            <img
+              class="cma08-avatar"
+              src="/images/tatsuki-nakamura-profile.jpg"
+              alt="中村 達希（Tatsuki Nakamura）"
+              width="96"
+              height="96"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="cma08-header-text">
+              <span class="cma08-badge">About Researcher</span>
+              <h1 id="s08-title" class="cma08-name">中村 達希</h1>
+              <div class="cma08-en-name">Tatsuki Nakamura</div>
+              <div class="cma08-role">当事者研究者・独立研究者（元介護職員）</div>
+            </div>
+          </div>
         </header>
         <div class="cma08-bio">
           <p>
@@ -143,6 +156,23 @@ import SectionNav from '../components/SectionNav.astro';
     border-bottom: 1px solid var(--cma-border);
     padding-bottom: 24px;
     margin-bottom: 28px;
+  }
+  #cma08-content .cma08-profile-row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  #cma08-content .cma08-avatar {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--cma-border);
+    background: var(--surface-paper, #FAF8F5);
+    flex-shrink: 0;
+  }
+  #cma08-content .cma08-header-text {
+    min-width: 0;
   }
   #cma08-content .cma08-badge {
     display: inline-block;
@@ -276,6 +306,15 @@ import SectionNav from '../components/SectionNav.astro';
   @media (max-width: 768px) {
     #cma08-content.cma08-wrap { padding: 24px 12px 60px; }
     #cma08-content .cma08-card { padding: 24px 16px; border-radius: 18px; }
+    #cma08-content .cma08-profile-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    #cma08-content .cma08-avatar {
+      width: 88px;
+      height: 88px;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     #cma08-content .cma08-link-card {
