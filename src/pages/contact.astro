@@ -5,7 +5,7 @@ import SectionNav from '../components/SectionNav.astro';
 
 <PortalLayout
   title="お問い合わせ・引用・研究連絡｜中村達希（CMA研究）"
-  description="複合的多層的虐待（CMA）に関する研究連絡、定義・用語の引用確認、取材や協働のお問い合わせ窓口です。公式メールアドレスおよびご連絡時の案内事項を掲載しています。"
+  description="複合的多層的虐待（CMA）に関する研究連絡、定義・用語の引用確認、取材や協働のお問い合わせ窓口です。公式お問い合わせフォームおよびご連絡時の案内事項を掲載しています。"
   canonicalUrl="https://tatsuki-nakamura.com/contact/"
   breadcrumbs={[
     { name: "HOME", url: "https://tatsuki-nakamura.com/" },
@@ -48,9 +48,23 @@ import SectionNav from '../components/SectionNav.astro';
             <input type="hidden" name="subject" value="【CMA研究サイト】新しいお問い合わせ">
             <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
-            <input type="text" name="name" class="cma09-input" placeholder="お名前 / 組織名" required>
-            <input type="email" name="email" class="cma09-input" placeholder="メールアドレス" required>
-            <textarea name="message" class="cma09-textarea" placeholder="お問い合わせ内容をご記入ください" required></textarea>
+            <div class="cma09-field">
+              <label for="contact-name" class="cma09-label">お名前 / 組織名</label>
+              <input id="contact-name" type="text" name="name" class="cma09-input" placeholder="お名前 / 組織名" maxlength="100" required>
+            </div>
+            <div class="cma09-field">
+              <label for="contact-email" class="cma09-label">メールアドレス</label>
+              <input id="contact-email" type="email" name="email" class="cma09-input" placeholder="メールアドレス" maxlength="254" required>
+            </div>
+            <div class="cma09-field">
+              <label for="contact-message" class="cma09-label">お問い合わせ内容</label>
+              <textarea id="contact-message" name="message" class="cma09-textarea" placeholder="お問い合わせ内容をご記入ください" maxlength="3000" required></textarea>
+            </div>
+
+            <p class="cma09-form-note">
+              ※ ご入力いただいた情報は、お問い合わせへの確認・返信のみに利用します（送信処理には外部フォーム基盤 Web3Forms を使用しています）。<br>
+              ※ 返信には数日いただく場合があります。また、営業目的のご連絡や個別の臨床相談など、内容によっては返信できない場合があります。
+            </p>
 
             <button type="submit" class="cma09-btn-submit">
               <span aria-hidden="true">✉</span>
@@ -91,3 +105,24 @@ import SectionNav from '../components/SectionNav.astro';
     </section>
   </div>
 </PortalLayout>
+
+<style>
+  .cma09-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+  }
+  .cma09-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--cma-text);
+  }
+  .cma09-form-note {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--cma-muted);
+    text-align: left;
+  }
+</style>

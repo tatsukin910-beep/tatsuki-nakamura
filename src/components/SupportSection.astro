@@ -29,6 +29,21 @@ import SectionNav from './SectionNav.astro';
 
     <p class="note">定義と論文の正本は、DOIです。支援のページは、その代わりではありません。</p>
 
+    <aside class="notice" aria-labelledby="support-notice-title">
+      <h2 id="support-notice-title" class="notice-title">ご支援にあたっての注意事項</h2>
+      <ul class="notice-list">
+        <li>
+          <strong>対価・返礼について：</strong>CMA支援金（PayPal）は任意のご支援であり、商品・返礼品・個別相談・優先対応などの対価を伴うものではありません（X サブスクリプションも限定投稿の閲覧を目的としたものであり、個別の臨床相談等をお受けするものではありません）。
+        </li>
+        <li>
+          <strong>返金・解約について：</strong>任意支援の性質上、決済完了後の返金には原則として対応できません。X サブスクリプションの課金管理・解約手続きは X の規約およびアカウント設定に従います。
+        </li>
+        <li>
+          <strong>税制上の扱いについて：</strong>本支援は個人研究者への任意の活動支援であり、税制上の寄付金控除の対象外です（寄付金受領証明書等の発行は行っておりません）。
+        </li>
+      </ul>
+    </aside>
+
     <SectionNav
       prev={{ href: "/contact/", label: "← お問い合わせ" }}
       homeLabel="↑ ホームへ"
@@ -114,6 +129,28 @@ import SectionNav from './SectionNav.astro';
     color: var(--cma-secondary);
     font-size: 0.92rem;
     line-height: 1.7;
+  }
+  .notice {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: var(--cma-card-bg);
+    border: 1px solid var(--cma-border);
+    border-radius: 14px;
+  }
+  .notice-title {
+    font-size: 0.95rem;
+    margin: 0 0 8px;
+    color: var(--cma-text);
+  }
+  .notice-list {
+    margin: 0;
+    padding-left: 1.2em;
+    color: var(--cma-secondary);
+    font-size: 0.86rem;
+    line-height: 1.7;
+  }
+  .notice-list li + li {
+    margin-top: 6px;
   }
   @media (prefers-reduced-motion: reduce) {
     .btn { transition: none; }
