@@ -7,42 +7,45 @@ import SectionNav from './SectionNav.astro';
   <div class="card">
     <h1 class="title">ご支援について</h1>
     <p class="lead">
-      研究は支援の有無にかかわらず同じ内容で公開し、結論や公開範囲も変わりません。<br />
-      <span lang="en">Support is optional and does not alter the research or its public scope.</span>
+      CMA の理論公開と研究アーカイブの維持は、任意の個人支援によって支えられています。<br />
+      研究資料・理論定義はすべて無料で公開しています。
     </p>
 
     <div class="grid">
       <article>
         <h2>CMA支援金（PayPal）</h2>
-        <p>サイト維持や資料確保のための任意の単発支援です。</p>
+        <p>海外・PayPal アカウントからの任意の単発支援です。</p>
         <PayPalSupportButton />
       </article>
 
       <article>
         <h2>X サブスクリプション</h2>
-        <p>Xでは書ききれない日常や思考の途中を置く場所です（研究の正本ではありません）。</p>
+        <p>X（@tatsu97910）上での月額・継続的な応援です。</p>
         <a class="btn" href="https://x.com/tatsu97910/creator-subscriptions/subscribe" target="_blank" rel="noopener noreferrer">
           Xでメンバーになる
         </a>
       </article>
     </div>
 
-    <p class="note">定義と論文の正本は、DOIです。支援のページは、その代わりではありません。</p>
-
-    <aside class="notice" aria-labelledby="support-notice-title">
-      <h2 id="support-notice-title" class="notice-title">ご支援にあたっての注意事項</h2>
-      <ul class="notice-list">
-        <li>
-          <strong>対価・返礼について：</strong>CMA支援金（PayPal）は任意のご支援であり、商品・返礼品・個別相談・優先対応などの対価を伴うものではありません（X サブスクリプションも限定投稿の閲覧を目的としたものであり、個別の臨床相談等をお受けするものではありません）。
-        </li>
-        <li>
-          <strong>返金・解約について：</strong>任意支援の性質上、決済完了後の返金には原則として対応できません。X サブスクリプションの課金管理・解約手続きは X の規約およびアカウント設定に従います。
-        </li>
-        <li>
-          <strong>税制上の扱いについて：</strong>本支援は個人研究者への任意の活動支援であり、税制上の寄付金控除の対象外です（寄付金受領証明書等の発行は行っておりません）。
-        </li>
-      </ul>
-    </aside>
+    <details class="notice-details">
+      <summary class="notice-summary">支援に関する注意事項・規定を確認する</summary>
+      <div class="notice-body">
+        <ul class="notice-list">
+          <li>
+            <strong>研究の独立性と公開範囲：</strong>研究は支援の有無にかかわらず同じ内容で公開し、結論・公開範囲・対応が変わることはありません。定義と論文の正本は DOI であり、支援ページはその代わりではありません。
+          </li>
+          <li>
+            <strong>対価・返礼について：</strong>CMA支援金（PayPal）は無対価の任意支援であり、商品・返礼品・個別相談・優先対応などを伴うものではありません（X サブスクリプションも限定投稿の閲覧を目的としたものであり、個別の臨床相談等をお受けするものではありません）。
+          </li>
+          <li>
+            <strong>返金・解約について：</strong>任意支援の性質上、決済完了後の返金には原則として対応できません。X サブスクリプションの課金管理・解約手続きは X の規約およびアカウント設定に従います。
+          </li>
+          <li>
+            <strong>税制上の扱いについて：</strong>本支援は個人研究者への任意の活動支援であり、税制上の寄付金控除の対象外です（寄付金受領証明書等の発行は行っておりません）。
+          </li>
+        </ul>
+      </div>
+    </details>
 
     <SectionNav
       prev={{ href: "/contact/", label: "← お問い合わせ" }}
@@ -124,28 +127,54 @@ import SectionNav from './SectionNav.astro';
     transition: background 0.2s ease;
   }
   .btn:hover { background: #8f6816; }
-  .note {
-    margin: 18px 0 0;
-    color: var(--cma-secondary);
-    font-size: 0.92rem;
-    line-height: 1.7;
-  }
-  .notice {
-    margin-top: 18px;
-    padding: 16px 18px;
-    background: var(--cma-card-bg);
-    border: 1px solid var(--cma-border);
+  .notice-details {
+    margin-top: 20px;
+    background: var(--surface-tint);
+    border: 1px solid var(--border-subtle);
     border-radius: 14px;
   }
-  .notice-title {
-    font-size: 0.95rem;
-    margin: 0 0 8px;
-    color: var(--cma-text);
+  .notice-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink-secondary);
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 14px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .notice-summary::-webkit-details-marker {
+    display: none;
+  }
+  .notice-summary::after {
+    content: "+";
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+  .notice-details[open] .notice-summary::after {
+    content: "−";
+  }
+  .notice-summary:hover {
+    color: var(--ink-body);
+  }
+  .notice-summary:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+  .notice-body {
+    padding: 0 18px 16px;
+    border-top: 1px solid var(--border-subtle);
   }
   .notice-list {
-    margin: 0;
+    margin: 12px 0 0;
     padding-left: 1.2em;
-    color: var(--cma-secondary);
+    color: var(--ink-secondary);
     font-size: 0.86rem;
     line-height: 1.7;
   }
@@ -153,6 +182,7 @@ import SectionNav from './SectionNav.astro';
     margin-top: 6px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .btn { transition: none; }
+    .btn,
+    .notice-summary { transition: none; }
   }
 </style>
