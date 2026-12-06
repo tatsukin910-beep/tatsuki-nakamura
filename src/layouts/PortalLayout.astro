@@ -15,6 +15,8 @@ interface Props {
   canonicalUrl?: string;
   dateModified?: string;
   ogType?: "website" | "article";
+  ogImage?: string;
+  ogImageAlt?: string;
   breadcrumbs?: BreadcrumbItem[];
   includeFaq?: boolean;
   homeHref?: string;
@@ -27,12 +29,16 @@ const {
   canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://tatsuki-nakamura.com").toString(),
   dateModified = "2026-12-06T00:00:00+09:00",
   ogType = "article",
+  ogImage = "/images/og-default.png",
+  ogImageAlt = "中村達希 公式研究サイト｜複合的多層的虐待（CMA）の構造分析",
   breadcrumbs = [
     { name: "HOME", url: "https://tatsuki-nakamura.com/" }
   ],
   includeFaq = false,
   homeHref = "/"
 } = Astro.props;
+
+const resolvedOgImage = new URL(ogImage, Astro.site ?? "https://tatsuki-nakamura.com").toString();
 ---
 
 <!DOCTYPE html>
@@ -62,10 +68,16 @@ const {
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonicalUrl}>
   <meta property="og:locale" content="ja_JP">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content={resolvedOgImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogImageAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@tatsu97910">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={resolvedOgImage} />
+  <meta name="twitter:image:alt" content={ogImageAlt} />
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/style.css">
