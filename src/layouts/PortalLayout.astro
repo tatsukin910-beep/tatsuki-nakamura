@@ -13,6 +13,7 @@ interface Props {
   description: string;
   robots?: string;
   canonicalUrl?: string;
+  dateModified?: string;
   ogType?: "website" | "article";
   breadcrumbs?: BreadcrumbItem[];
   includeFaq?: boolean;
@@ -24,6 +25,7 @@ const {
   description,
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://tatsuki-nakamura.com").toString(),
+  dateModified = "2026-12-06T00:00:00+09:00",
   ogType = "article",
   breadcrumbs = [
     { name: "HOME", url: "https://tatsuki-nakamura.com/" }
@@ -71,6 +73,7 @@ const {
     pageTitle={title}
     pageDescription={description}
     pageUrl={canonicalUrl}
+    dateModified={dateModified}
     breadcrumbs={breadcrumbs}
     includeFaq={includeFaq}
   />

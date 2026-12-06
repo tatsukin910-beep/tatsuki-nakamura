@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+
 interface BreadcrumbItem {
   name: string;
   url: string;
@@ -19,7 +21,7 @@ const {
   pageTitle = "中村達希 公式研究サイト｜Complex Multilayered Abuse (CMA)",
   pageDescription = "当事者研究者・独立研究者 中村達希の公式研究サイト。人が支援に繋がれず抜け出せなくなる閉鎖環境の維持構造を分析する非診断的な概念フレームワーク「複合的多層的虐待（CMA）」の理論定義、5層モデル、学術アーカイブを公開しています。",
   pageUrl = `${SITE}/`,
-  dateModified = "2026-12-05T00:00:00+09:00",
+  dateModified = "2026-12-06T00:00:00+09:00",
   breadcrumbs = [
     { name: "HOME", url: `${SITE}/` }
   ],
@@ -33,17 +35,58 @@ const isMainPortal = normalizedUrl === `${SITE}/`;
 const isResearchPage = normalizedUrl === `${SITE}/research/`;
 const isAboutPage = normalizedUrl === `${SITE}/about/`;
 
-const articleIds = [
-  "https://doi.org/10.5281/zenodo.24737914",
-  "https://doi.org/10.5281/zenodo.24218373",
-  "https://doi.org/10.5281/zenodo.21876469",
-  "https://doi.org/10.5281/zenodo.22052937",
-  "https://doi.org/10.5281/zenodo.23397760",
-  "https://doi.org/10.5281/zenodo.22205874",
-  "https://doi.org/10.5281/zenodo.23976957",
-  "https://doi.org/10.5281/zenodo.20103896",
-  `${SITE}/#manuscript-affect-regulation-2026`
-];
+const researchItems = isResearchPage
+  ? (await getCollection('research', ({ data }) => !data.draft)).sort((a, b) => {
+      if (a.data.order !== b.data.order) {
+        return a.data.order - b.data.order;
+      }
+      return b.data.datePublished.localeCompare(a.data.datePublished);
+    })
+  : [];
+
+const scholarlyArticles: Record<string, any>[] = researchItems.map((entry) => {
+  const { data, id } = entry;
+  const doiUrl = data.doi ? `https://doi.org/${data.doi}` : undefined;
+  const targetUrl =
+    doiUrl ??
+    data.externalUrl ??
+    (data.internalHref ? new URL(data.internalHref, SITE).toString() : `${SITE}/research/#${id}`);
+  const articleId = doiUrl ?? `${SITE}/research/#${id}`;
+  const zenodoSameAs =
+    data.doi && data.doi.startsWith("10.5281/zenodo.")
+      ? `https://zenodo.org/records/${data.doi.replace("10.5281/zenodo.", "")}`
+      : undefined;
+
+  return {
+    "@type": "ScholarlyArticle",
+    "@id": articleId,
+    "headline": data.title,
+    "name": data.title,
+    "description": data.description,
+    "author": { "@id": `${SITE}/#person` },
+    "about": { "@id": `${SITE}/#cma` },
+    "datePublished": data.datePublished,
+    "dateModified": data.dateModified,
+    "url": targetUrl,
+    "inLanguage": data.doi ? ["ja", "en"] : "ja",
+    ...(data.version ? { "version": data.version.replace(/^v/i, "") } : {}),
+    ...(zenodoSameAs ? { "sameAs": zenodoSameAs } : {}),
+    ...(data.doi
+      ? {
+          "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" },
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "DOI",
+            "value": data.doi,
+            "url": doiUrl
+          }
+        }
+      : {})
+  };
+});
+
+const articleIds = scholarlyArticles.map((article) => article["@id"] as string);
 
 const portalParts = [
   { path: "framework/", name: "5層の役割と関係（Framework）" },
@@ -68,6 +111,7 @@ const graph: Record<string, any>[] = [
     "familyName": "Nakamura",
     "alternateName": ["Tatsuki Nakamura", "Nakamura Tatsuki"],
     "url": `${SITE}/`,
+    "image": `${SITE}/images/tatsuki-nakamura-profile.jpg`,
     "email": "mailto:contact@tatsuki-nakamura.com",
     "affiliation": {
       "@type": "Organization",
@@ -143,7 +187,7 @@ const graph: Record<string, any>[] = [
     "about": { "@id": `${SITE}/#cma` },
     ...(isAboutPage ? { "mainEntity": { "@id": `${SITE}/#person` } } : {}),
     ...(isMainPortal ? { "hasPart": portalParts } : {}),
-    ...((isMainPortal || isResearchPage)
+    ...(isResearchPage && articleIds.length > 0
       ? { "mentions": articleIds.map((id) => ({ "@id": id })) }
       : {}),
     "author": { "@id": `${SITE}/#person` },
@@ -173,15 +217,9 @@ const graph: Record<string, any>[] = [
     "description": "Complex Multilayered Abuse（CMA / 複合的多層的虐待）は、複数の虐待・排除と機能的な構造層（第1層：孤立・情報遮断、第2層：依存固定、第3層：正常化・ガスライティング、第4層：制度的不応答）との相互作用によって、当事者が支援に繋がれず抜け出せなくなる閉鎖的かつ自己強化的な環境が維持される仕組みを分析する非診断的な概念フレームワークである。第5層（身体・記憶の断片化）は環境を維持する第1〜4層と同型の仕組みではなく、長期的作用に伴う帰結として位置づけられる。当事者経験は研究の出発点であり、理論モデルそのものではない（Experience ≠ Theory）。",
     "url": `${SITE}/framework/`,
     "subjectOf": [
-      { "@id": "https://doi.org/10.5281/zenodo.24737914" },
-      { "@id": "https://doi.org/10.5281/zenodo.24218373" },
-      { "@id": "https://doi.org/10.5281/zenodo.21876469" },
-      { "@id": "https://doi.org/10.5281/zenodo.22052937" },
-      { "@id": "https://doi.org/10.5281/zenodo.23397760" },
-      { "@id": "https://doi.org/10.5281/zenodo.22205874" },
-      { "@id": "https://doi.org/10.5281/zenodo.23976957" },
-      { "@id": "https://doi.org/10.5281/zenodo.20103896" },
-      { "@id": `${SITE}/#manuscript-affect-regulation-2026` },
+      ...(isResearchPage
+        ? articleIds.map((id) => ({ "@id": id }))
+        : [{ "@id": "https://doi.org/10.5281/zenodo.24737914" }]),
       { "@id": "https://github.com/tatsukin910-beep/cma-theory-core" }
     ]
   },
@@ -199,202 +237,8 @@ const graph: Record<string, any>[] = [
     "license": "https://creativecommons.org/licenses/by/4.0/"
   },
 
-  // 7. 学術アーカイブ一覧（ScholarlyArticles: 9件）
-  {
-    "@type": "ScholarlyArticle",
-    "@id": "https://doi.org/10.5281/zenodo.24737914",
-    "headline": "Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1",
-    "name": "Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1",
-    "alternateName": ["CMA Theory Definition v2.1.1", "CMA 理論定義書 Version 2.1.1（改訂統合・表記整合版）"],
-    "sameAs": "https://zenodo.org/records/24737914",
-    "author": { "@id": `${SITE}/#person` },
-    "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" },
-    "about": { "@id": `${SITE}/#cma` },
-    "version": "2.1.1",
-    "datePublished": "2026-12-02T00:00:00+09:00",
-    "isBasedOn": { "@id": "https://doi.org/10.5281/zenodo.24218373" },
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "DOI",
-      "value": "10.5281/zenodo.24737914",
-      "url": "https://doi.org/10.5281/zenodo.24737914"
-    },
-    "url": "https://doi.org/10.5281/zenodo.24737914",
-    "inLanguage": ["ja", "en"],
-    "keywords": ["Complex Multilayered Abuse", "CMA", "Institutional Non-Responsiveness", "Somatic & Memory Fragmentation", "Lived Experience Research", "Structural Analysis of Abuse"],
-    "description": "Complex Multilayered Abuse (CMA) 理論定義書 Version 2.1.1（改訂統合・表記整合版 / 基準日 2026-11-23）。v2.1を基盤とし、Layer 05公式日本語表記を「身体・記憶の断片化」へ統一し、Layer 01–04（環境維持層・Structuring）とLayer 05（持続的作用の帰結・Stabilization）の区別、研究の三水準（Level A–C）、対称的Level B仮説境界を明記した現行正本定義書。"
-  },
-  {
-    "@type": "ScholarlyArticle",
-    "@id": "https://doi.org/10.5281/zenodo.24218373",
-    "headline": "Complex Multilayered Abuse (CMA) Theory Definition Version 2.1",
-    "name": "Complex Multilayered Abuse (CMA) Theory Definition Version 2.1",
-    "alternateName": ["CMA Theory Definition v2.1", "CMA 理論定義書 Version 2.1（改訂統合版）"],
-    "author": { "@id": `${SITE}/#person` },
-    "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" },
-    "about": { "@id": `${SITE}/#cma` },
-    "version": "2.1",
-    "datePublished": "2026-11-14T00:00:00+09:00",
-    "isBasedOn": { "@id": "https://doi.org/10.5281/zenodo.21876469" },
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "DOI",
-      "value": "10.5281/zenodo.24218373",
-      "url": "https://doi.org/10.5281/zenodo.24218373"
-    },
-    "url": "https://doi.org/10.5281/zenodo.24218373",
-    "inLanguage": ["ja", "en"],
-    "keywords": ["Complex Multilayered Abuse", "CMA", "Institutional Non-Responsiveness", "Lived Experience Research", "Structural Analysis of Abuse"],
-    "description": "Complex Multilayered Abuse (CMA) 理論定義書 Version 2.1（改訂統合版）。v2.0を一次基盤としつつ、Layer 01–04（環境維持層・Structuring）とLayer 05（持続的作用の帰結・Stabilization／フィードバック仮説境界）の区別、研究の三水準（Level A–C）、隣接概念との境界線、説明用図式、公式用語ロックを統合した非診断的概念フレームワーク定義書。"
-  },
-  {
-    "@type": "ScholarlyArticle",
-    "@id": "https://doi.org/10.5281/zenodo.21876469",
-    "headline": "Complex Multilayered Abuse (CMA) Theory Definition Version 2.0",
-    "name": "Complex Multilayered Abuse (CMA) Theory Definition Version 2.0",
-    "alternateName": ["CMA Theory Definition v2.0", "CMA 理論定義書 Version 2.0"],
-    "author": { "@id": `${SITE}/#person` },
-    "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" },
-    "about": { "@id": `${SITE}/#cma` },
-    "version": "2.0",
-    "datePublished": "2026-08-10T00:00:00+09:00",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "DOI",
-      "value": "10.5281/zenodo.21876469",
-      "url": "https://doi.org/10.5281/zenodo.21876469"
-    },
-    "url": "https://doi.org/10.5281/zenodo.21876469",
-    "inLanguage": ["ja", "en"],
-    "keywords": ["Complex Multilayered Abuse", "CMA", "Institutional Non-Responsiveness", "Lived Experience Research", "Structural Analysis of Abuse"]
-  },
-  {
-    "@type": "ScholarlyArticle",
-    "@id": "https://doi.org/10.5281/zenodo.22052937",
-    "headline": "CMA Research Architecture V2.1",
-    "name": "CMA Research Architecture V2.1: Methodological Specification for N=1 Structural Lived-Experience Research",
-    "alternateName": ["CMA 研究方法論規範 V2.1", "Research Architecture V2.1"],
-    "author": { "@id": `${SITE}/#person` },
-    "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" },
-    "about": { "@id": `${SITE}/#cma` },
-    "version": "2.1",
-    "datePublished": "2026-08-22T00:00:00+09:00",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "DOI",
-      "value": "10.5281/zenodo.22052937",
-      "url": "https://doi.org/10.5281/zenodo.22052937"
-    },
-    "url": "https://doi.org/10.5281/zenodo.22052937",
-    "inLanguage": ["ja", "en"],
-    "keywords": ["Research Architecture", "Methodology", "Lived Experience Research", "N=1", "Complex Multilayered Abuse"]
-  },
-  {
-    "@type": "ScholarlyArticle",
-    "@id": "https://doi.org/10.5281/zenodo.23397760",
-    "headline": "支援要請に対する無反応状況下における虐待体験の維持構造 (Exploratory N=1 Analysis)",
-    "name": "Maintenance Structure of Abuse Experiences under Institutional Non-Response to Support Requests: An Exploratory N=1 Analysis Integrating Lived-Experience Records and Objective Documents",
-    "alternateName": ["支援要請に対する無反応状況下における虐待体験の維持構造――当事者の体験記録と客観的資料を統合した探索的分析"],
-    "author": { "@id": `${SITE}/#person` },
-    "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" },
-    "about": { "@id": `${SITE}/#cma` },
-    "datePublished": "2026-10-15T00:00:00+09:00",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "DOI",
-      "value": "10.5281/zenodo.23397760",
-      "url": "https://doi.org/10.5281/zenodo.23397760"
-    },
-    "url": "https://doi.org/10.5281/zenodo.23397760",
-    "inLanguage": ["ja", "en"],
-    "keywords": ["Institutional Non-Responsiveness", "Self-Reinforcing Structure", "Complex Multilayered Abuse"],
-    "description": "Exploratory N=1 analysis examining how Institutional Non-Responsiveness (Layer 04) interacts with Layers 01–03 to sustain a self-reinforcing structure. Layer 05 is treated as a consequence of sustained adaptation. Non-diagnostic and non-generalizable."
-  },
-  {
-    "@type": "ScholarlyArticle",
-    "@id": "https://doi.org/10.5281/zenodo.22205874",
-    "headline": "CMA 5 Core Layers: Official Terminology and Interpretive Notes",
-    "name": "CMA 5 Core Layers: Official Terminology and Interpretive Notes",
-    "alternateName": ["CMA 5中核層：公式用語および解釈指針", "Official Terminology v1.0.1"],
-    "author": { "@id": `${SITE}/#person` },
-    "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" },
-    "about": { "@id": `${SITE}/#cma` },
-    "version": "1.0.1",
-    "datePublished": "2026-08-31T00:00:00+09:00",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "DOI",
-      "value": "10.5281/zenodo.22205874",
-      "url": "https://doi.org/10.5281/zenodo.22205874"
-    },
-    "url": "https://doi.org/10.5281/zenodo.22205874",
-    "inLanguage": ["ja", "en"],
-    "keywords": ["Official Terminology", "Interpretive Notes", "Five Core Layers", "Complex Multilayered Abuse"]
-  },
-  {
-    "@type": "ScholarlyArticle",
-    "@id": "https://doi.org/10.5281/zenodo.23976957",
-    "headline": "An Exploratory Study of AI-Based Recognition and Reconstruction of an Independent Researcher's Public Profile: Research Plan and Verification Criteria (v1.0)",
-    "name": "An Exploratory Study of AI-Based Recognition and Reconstruction of an Independent Researcher's Public Profile: Research Plan and Verification Criteria (v1.0)",
-    "alternateName": ["大規模言語モデルによる独立研究者の公開情報再構成に関する探索的調査計画書", "Research Plan and Verification Criteria (v1.0)"],
-    "author": { "@id": `${SITE}/#person` },
-    "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" },
-    "about": { "@id": `${SITE}/#cma` },
-    "datePublished": "2026-11-05T00:00:00+09:00",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "DOI",
-      "value": "10.5281/zenodo.23976957",
-      "url": "https://doi.org/10.5281/zenodo.23976957"
-    },
-    "url": "https://doi.org/10.5281/zenodo.23976957",
-    "inLanguage": ["ja", "en"],
-    "keywords": ["Study Plan", "Large Language Models", "Public Information Reconstruction", "Lived Experience Research", "Complex Multilayered Abuse"],
-    "description": "公開情報だけを使って、大規模言語モデルが独立研究者の公開像をどう再構成するかを調べる前の計画書です（v1.0）。結果は報告していません。定義の正本でもありません。",
-    "version": "1.0"
-  },
-  {
-    "@type": "ScholarlyArticle",
-    "@id": "https://doi.org/10.5281/zenodo.20103896",
-    "headline": "Complex Multilayered Abuse Theory - Initial Concept Definition (v1.0)",
-    "name": "Complex Multilayered Abuse Theory - Initial Concept Definition (v1.0)",
-    "alternateName": ["CMA 最初期概念定義書（v1.0）"],
-    "author": { "@id": `${SITE}/#person` },
-    "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" },
-    "about": { "@id": `${SITE}/#cma` },
-    "version": "1.0",
-    "datePublished": "2026-05-10T00:00:00+09:00",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "DOI",
-      "value": "10.5281/zenodo.20103896",
-      "url": "https://doi.org/10.5281/zenodo.20103896"
-    },
-    "url": "https://doi.org/10.5281/zenodo.20103896",
-    "inLanguage": ["ja", "en"]
-  },
-  {
-    "@type": "ScholarlyArticle",
-    "@id": `${SITE}/#manuscript-affect-regulation-2026`,
-    "headline": "Distress-Linked Solitary Sexual Discharge as Affect Regulation",
-    "name": "Distress-Linked Solitary Sexual Discharge as Affect Regulation: A Non-Diagnostic Structural Observation Anchored to CMA Layer 5 Status",
-    "alternateName": ["情動調整としての苦痛誘発性孤発的性的解放：CMA第5層ステータスに定位した非診断的構造観察", "CMA Working Manuscript (2026)"],
-    "author": { "@id": `${SITE}/#person` },
-    "publisher": { "@type": "Organization", "name": "PaperLens", "url": "https://paperlens.science/" },
-    "about": { "@id": `${SITE}/#cma` },
-    "url": "https://paperlens.science/app/profile/tatsu97910",
-    "datePublished": "2026-10-20T00:00:00+09:00",
-    "inLanguage": "en",
-    "description": "A non-diagnostic structural observation framing distress-linked solitary sexual discharge as an affect regulation mechanism anchored to CMA Layer 5 (Somatization/Memory Fragmentation) and Layer 3 (Normalization), preventing pathologizing labels from reproducing Layer 1 isolation."
-  }
+  // 7. 学術アーカイブ一覧（/research/ のみ Content Collections から動的生成）
+  ...scholarlyArticles
 ];
 
 // 8. FAQPage

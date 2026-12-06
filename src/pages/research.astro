@@ -27,7 +27,10 @@ const researchItems = (
   <div id="section06">
     <section id="cma06-content" class="cma06-wrap" aria-labelledby="s06-title" lang="ja">
       <div class="cma06-card">
-        <h1 id="s06-title" class="cma06-title">Research Archive & Primary Sources</h1>
+        <h1 id="s06-title" class="cma06-title">
+          研究アーカイブ・一次資料
+          <span class="cma06-title-en" lang="en">Research Archive &amp; Primary Sources</span>
+        </h1>
         <div class="cma06-lead">
           <p>
             定義・用語・論文は、このすぐ下の資料からDOIで開けます。研究方法は、資料のあとに置いています。
@@ -140,6 +143,15 @@ const researchItems = (
 </PortalLayout>
 
 <style>
+  #cma06-content .cma06-title-en {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.48em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cma-muted);
+  }
   #cma06-content .cma06-method { margin: 0 0 2.5rem; }
   #cma06-content .cma06-method h2 {
     margin: 0 0 14px;

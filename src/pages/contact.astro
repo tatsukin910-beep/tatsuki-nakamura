@@ -15,7 +15,10 @@ import SectionNav from '../components/SectionNav.astro';
   <div id="section09">
     <section id="cma09-content" class="cma09-wrap" aria-labelledby="s09-title" lang="ja">
       <div class="cma09-card">
-        <h1 id="s09-title" class="cma09-title">Contact &amp; Guidelines</h1>
+        <h1 id="s09-title" class="cma09-title">
+          お問い合わせ・ご連絡ガイドライン
+          <span class="cma09-title-en" lang="en">Contact &amp; Guidelines</span>
+        </h1>
         <p class="cma09-lead">
           CMA（複合的多層的虐待）の研究に関心をお寄せいただき、ありがとうございます。<br>
           取材や執筆のご相談、理論に関するお問い合わせは、以下の公式窓口よりお気軽にご連絡ください。
@@ -107,6 +110,15 @@ import SectionNav from '../components/SectionNav.astro';
 </PortalLayout>
 
 <style>
+  .cma09-title-en {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.48em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cma-muted);
+  }
   .cma09-field {
     display: flex;
     flex-direction: column;
