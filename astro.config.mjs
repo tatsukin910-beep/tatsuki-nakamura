@@ -7,5 +7,6 @@ export default defineConfig({
   site: 'https://tatsuki-nakamura.com',
   build: {
     format: 'directory',
+    inlineStylesheets: 'always',
   },
 });

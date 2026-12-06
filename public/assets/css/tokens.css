@@ -15,10 +15,11 @@
   --ink-primary: #1C1915;          /* 墨色（見出し・本文の主軸） */
   --ink-body: #242D38;             /* 深い濃紺灰（長文可読用） */
   --ink-secondary: #556270;        /* 落ち着いた副文・キャプション */
-  --ink-muted: #7E8C9C;            /* メタ情報・日付・注釈 */
+  --ink-muted: #637080;            /* メタ情報・日付・注釈 */
 
   /* ── Accent & Boundary ── */
   --accent-gold: #A87B1D;          /* 真鍮・金茶（研究の品格・フォーカス） */
+  --accent-gold-text: #8B6312;     /* テキスト用金茶（WCAG AA 4.5:1以上） */
   --accent-gold-border: rgba(168, 123, 29, 0.28);
   --accent-gold-faint: rgba(168, 123, 29, 0.12);
   --accent-impact: #3A6085;        /* 静かな藍灰 */
@@ -52,6 +53,7 @@
   --cma-secondary: var(--ink-secondary);
   --cma-muted: var(--ink-muted);
   --cma-gold: var(--accent-gold);
+  --cma-gold-text: var(--accent-gold-text);
   --cma-gold-border: var(--accent-gold-border);
   --cma-gold-soft: var(--surface-accent-soft);
   --cma-gold-faint: var(--accent-gold-faint);

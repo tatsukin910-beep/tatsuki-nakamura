@@ -1240,7 +1240,7 @@ html[data-theme="invert"] video {
   margin-bottom: 0;
 }
 .cma-portal-footer-inner a {
-  color: var(--cma-gold);
+  color: var(--cma-gold-text);
   font-weight: 700;
 }
 .cma-portal-footer-meta {
