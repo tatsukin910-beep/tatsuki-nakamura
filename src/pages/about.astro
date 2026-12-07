@@ -4,8 +4,8 @@ import SectionNav from '../components/SectionNav.astro';
 ---
 
 <PortalLayout
-  title="プロフィール・外部拠点（ORCID / Google Scholar）｜中村達希"
-  description="当事者研究者・独立研究者 中村達希（Tatsuki Nakamura）のプロフィールと公式外部リンク集です。ORCID（0009-0004-9696-7896）、Google Scholar、Zenodo、GitHub、note への正規導線を掲載しています。"
+  title="中村達希（Tatsuki Nakamura）｜複合的多層的虐待（CMA）独立研究者・クラシック調ピアノ小品作曲家"
+  description="複合的多層的虐待（CMA）独立研究者・当事者研究者であり、クラシック調ピアノ小品作曲家としても活動する中村達希（Tatsuki Nakamura）の公式プロフィール。非診断の構造分析と創作の姿勢、ORCID・Google Scholar等の公式外部拠点を掲載しています。"
   canonicalUrl="https://tatsuki-nakamura.com/about/"
   breadcrumbs={[
     { name: "HOME", url: "https://tatsuki-nakamura.com/" },
@@ -27,16 +27,22 @@ import SectionNav from '../components/SectionNav.astro';
               decoding="async"
             />
             <div class="cma08-header-text">
-              <span class="cma08-badge">About Researcher</span>
+              <span class="cma08-badge" lang="en">About Researcher</span>
               <h1 id="s08-title" class="cma08-name">中村 達希</h1>
-              <div class="cma08-en-name">Tatsuki Nakamura</div>
+              <div class="cma08-en-name" lang="en">Tatsuki Nakamura</div>
               <div class="cma08-role">当事者研究者・独立研究者（元介護職員）</div>
             </div>
           </div>
         </header>
         <div class="cma08-bio">
           <p>
-            複合的多層的虐待（Complex Multilayered Abuse: CMA）の構造分析・当事者研究に従事。閉鎖環境において虐待構造が自己補強的に維持される過程と、その持続的影響を非診断的な視座から客観的に解明する枠組みの構築を行っています。
+            当事者研究者・独立研究者として、「複合的多層的虐待（CMA：<span lang="en">Complex Multilayered Abuse</span>）」の構造分析フレームワークを研究しています。当事者の経験を出発点としつつ、経験そのものを理論とはせず（<span lang="en">Experience ≠ Theory</span>）、閉鎖環境が維持される仕組みを非診断の視点から整理・公開しています。
+          </p>
+          <p>
+            研究活動と並行して、クラシック調のピアノ小品を創作する作曲家としても活動しています。音の粒立ちや和声の重層性を丁寧に検討しながら、静謐さと深い感情を同時に喚起するソロピアノの響きを形にしています。
+          </p>
+          <p>
+            言語の構造を丁寧に読み解くことと、音楽の構造を静かに組み立てることは、私にとって同じ営みの異なる面です。理論と創作の双方を通じて、静かに心に寄り添う表現と記録を積み重ねています。
           </p>
         </div>
         <section class="cma08-stance" aria-labelledby="s08-stance-title">
@@ -49,73 +55,111 @@ import SectionNav from '../components/SectionNav.astro';
           </p>
         </section>
         <h2 class="cma08-links-title">公式リンク・学術ID・発信一覧</h2>
-        <div class="cma08-links-grid">
-          <a href="https://note.com/tatsu97910" class="cma08-link-card" target="_blank" rel="noopener noreferrer">
-            <div class="cma08-link-info">
-              <strong>note</strong>
-              <span>日々の思考・エッセイ・手記</span>
-            </div>
-            <span class="cma08-link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a
-            href="https://orcid.org/0009-0004-9696-7896"
-            class="cma08-link-card"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View ORCID record - 0009-0004-9696-7896"
-          >
-            <div class="cma08-link-info">
-              <strong class="orcid-heading">
-                <img class="orcid-icon" src="/ORCID-iD_icon_vector.svg" alt="" width="24" height="24" />
-                https://orcid.org/0009-0004-9696-7896
-              </strong>
-              <span>ORCID iD（学術研究者識別子）</span>
-            </div>
-            <span class="cma08-link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://x.com/tatsu97910" class="cma08-link-card" target="_blank" rel="noopener noreferrer">
-            <div class="cma08-link-info">
-              <strong>X (@tatsu97910)</strong>
-              <span>最新の活動・研究ポスト</span>
-            </div>
-            <span class="cma08-link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://github.com/tatsukin910-beep/cma-theory-core" class="cma08-link-card" target="_blank" rel="noopener noreferrer">
-            <div class="cma08-link-info">
-              <strong>GitHub</strong>
-              <span>cma-theory-core リポジトリ</span>
-            </div>
-            <span class="cma08-link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://scholar.google.com/citations?user=NcwwIIwAAAAJ&hl=ja" class="cma08-link-card" target="_blank" rel="noopener noreferrer">
-            <div class="cma08-link-info">
-              <strong>Google Scholar</strong>
-              <span>研究者プロファイル</span>
-            </div>
-            <span class="cma08-link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://tayo.jp/users/01KSZKVJV1J84SDB73DHN6CAX0" class="cma08-link-card" target="_blank" rel="noopener noreferrer">
-            <div class="cma08-link-info">
-              <strong>tayo.jp</strong>
-              <span>研究者プラットフォーム</span>
-            </div>
-            <span class="cma08-link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://paperlens.science/app/profile/tatsu97910" class="cma08-link-card" target="_blank" rel="noopener noreferrer">
-            <div class="cma08-link-info">
-              <strong>PaperLens</strong>
-              <span>論文分析プロファイル</span>
-            </div>
-            <span class="cma08-link-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.youtube.com/@tatsuki-nakamura" class="cma08-link-card" target="_blank" rel="noopener noreferrer">
-            <div class="cma08-link-info">
-              <strong>YouTube</strong>
-              <span>@tatsuki-nakamura</span>
-            </div>
-            <span class="cma08-link-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <h3 class="cma08-links-subtitle">研究・学術ID・発信拠点</h3>
+        <ul class="cma08-links-grid cma08-links-grid--sub" role="list">
+          <li>
+            <a href="https://note.com/tatsu97910" class="cma08-link-card" target="_blank" rel="me noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong>note</strong>
+                <span>日々の思考・エッセイ・手記</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://orcid.org/0009-0004-9696-7896"
+              class="cma08-link-card"
+              target="_blank"
+              rel="me noopener noreferrer"
+              aria-label="View ORCID record - 0009-0004-9696-7896"
+            >
+              <div class="cma08-link-info">
+                <strong class="orcid-heading">
+                  <img class="orcid-icon" src="/ORCID-iD_icon_vector.svg" alt="" width="24" height="24" />
+                  https://orcid.org/0009-0004-9696-7896
+                </strong>
+                <span>ORCID iD（学術研究者識別子）</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/tatsu97910" class="cma08-link-card" target="_blank" rel="me noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong>X (@tatsu97910)</strong>
+                <span>最新の活動・研究ポスト</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/tatsukin910-beep/cma-theory-core" class="cma08-link-card" target="_blank" rel="noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong>GitHub</strong>
+                <span>cma-theory-core リポジトリ</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user=NcwwIIwAAAAJ&hl=ja" class="cma08-link-card" target="_blank" rel="me noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong>Google Scholar</strong>
+                <span>研究者プロファイル</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://tayo.jp/users/01KSZKVJV1J84SDB73DHN6CAX0" class="cma08-link-card" target="_blank" rel="me noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong>tayo.jp</strong>
+                <span>研究者プラットフォーム</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://paperlens.science/app/profile/tatsu97910" class="cma08-link-card" target="_blank" rel="me noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong>PaperLens</strong>
+                <span>論文分析プロファイル</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@tatsuki-nakamura" class="cma08-link-card" target="_blank" rel="me noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong>YouTube</strong>
+                <span>@tatsuki-nakamura</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+        <h3 class="cma08-links-subtitle">音楽創作・作品公開拠点（クラシック調ピアノ小品）</h3>
+        <ul class="cma08-links-grid" role="list">
+          <li>
+            <a href="https://musescore.com/user/114146375" class="cma08-link-card" target="_blank" rel="me noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong lang="en">MuseScore</strong>
+                <span>ピアノ小品・楽譜公開</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://audio.com/tatsuki-nakamura" class="cma08-link-card" target="_blank" rel="me noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong lang="en">audio.com</strong>
+                <span>ピアノ小品・音源公開</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
         <aside class="cma08-next-doors" aria-label="お問い合わせとご支援への案内">
           <p>
             研究に関するお問い合わせ・取材等は <a href="/contact/">Contact</a> よりご連絡ください。独立研究の継続的な支援については <a href="/support/">Support</a> にまとめています。
@@ -210,7 +254,13 @@ import SectionNav from '../components/SectionNav.astro';
     color: var(--cma-secondary);
     line-height: 1.85;
     font-size: 0.98rem;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
+  }
+  #cma08-content .cma08-bio p {
+    margin: 0 0 14px;
+  }
+  #cma08-content .cma08-bio p:last-child {
+    margin-bottom: 0;
   }
   #cma08-content .cma08-stance {
     margin-bottom: 36px;
@@ -252,16 +302,37 @@ import SectionNav from '../components/SectionNav.astro';
     padding-left: 12px;
     border-left: 4px solid var(--cma-gold);
   }
+  #cma08-content .cma08-links-subtitle {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--cma-secondary);
+    letter-spacing: 0.03em;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--cma-border);
+  }
   #cma08-content .cma08-links-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 12px;
-    margin-bottom: 36px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+  }
+  #cma08-content .cma08-links-grid--sub {
+    margin-bottom: 26px;
+  }
+  #cma08-content .cma08-links-grid > li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
   }
   #cma08-content .cma08-link-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
     padding: 12px 16px;
     background: var(--cma-card-bg);
     border: 1px solid var(--cma-border);
