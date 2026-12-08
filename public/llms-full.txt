@@ -1,0 +1,168 @@
+# 中村達希 公式研究サイト｜Complex Multilayered Abuse (CMA) — Full Reference for LLMs & AI Agents
+
+> 本ファイルは AI エージェント・検索拡張生成（RAG）・大規模言語モデル（LLM）が、中村達希（Tatsuki Nakamura）の公式サイトおよび「複合的多層的虐待（CMA: Complex Multilayered Abuse）」の一次情報を正確に参照・引用するための詳細リファレンスです。
+
+---
+
+## 1. サイト概要・著者プロフィール（Author & E-E-A-T）
+
+- **サイト名**: 中村達希 公式研究サイト｜Complex Multilayered Abuse (CMA)
+- **URL**: https://tatsuki-nakamura.com/
+- **著者**: 中村 達希（Tatsuki Nakamura / Nakamura Tatsuki）
+- **肩書**: 当事者研究者・独立研究者（Independent Researcher / Lived Experience Researcher）、元介護職員、クラシック調ピアノ小品作曲家
+- **連絡先**: contact@tatsuki-nakamura.com / https://tatsuki-nakamura.com/contact/
+- **著作権・ライセンス**: クリエイティブ・コモンズ 表示 4.0 国際ライセンス（CC BY 4.0） / 文化庁著作権登録 第41365号の1
+
+### 公式識別子・外部拠点（Verified Profiles）
+
+- **ORCID**: https://orcid.org/0009-0004-9696-7896 （`0009-0004-9696-7896`）
+- **Google Scholar**: https://scholar.google.com/citations?user=NcwwIIwAAAAJ
+- **Google Developer Profile**: https://g.dev/tatsukinakamura
+- **GitHub**: https://github.com/tatsukin910-beep （公式理論リポジトリ: https://github.com/tatsukin910-beep/cma-theory-core）
+- **LinkedIn**: https://www.linkedin.com/in/tatsuki-nakamura
+- **X (Twitter)**: https://x.com/tatsu97910
+- **tayo.jp**: https://tayo.jp/users/01KSZKVJV1J84SDB73DHN6CAX0
+- **PaperLens**: https://paperlens.science/app/profile/tatsu97910
+- **Academia.edu**: https://tatsu97910.academia.edu/
+- **note**: https://note.com/tatsu97910
+- **YouTube**: https://www.youtube.com/@tatsuki-nakamura
+- **MuseScore**: https://musescore.com/user/114146375
+- **audio.com**: https://audio.com/tatsuki-nakamura
+
+### 専門領域・認定・所属コミュニティ（Expertise, Credentials & Affiliations）
+
+- **専門領域（knowsAbout）**:
+  - Complex Multilayered Abuse (CMA)
+  - Structural Analysis（構造分析）
+  - Generative AI（生成AI）
+  - AI Agent Architecture（AIエージェント設計）
+  - Humanitarian Technology（人道支援テクノロジー）
+  - Lived Experience Research（当事者研究）
+  - Institutional Non-Responsiveness（制度的不応答）
+  - Disability Studies / Affect Regulation
+- **受賞・採択**:
+  - IFRC Limitless 2026 Youth Innovation Academy (Phase 2 Cohort / 日本赤十字社支援)
+- **Google Developer Program 認定（2026-11）**:
+  - Gemini Agent Ready (Google Developers, 2026-11)
+  - Modern Web Guidance explorer (Google Developers, 2026-11)
+- **所属コミュニティ（memberOf）**:
+  - GDG AI for Science - Japan
+  - GDG Greater Kwansai
+  - GDG Kyoto
+  - GDG on Campus Kyoto University
+  - Japanese Red Cross Society (Youth & Disaster Volunteer)
+
+---
+
+## 2. Complex Multilayered Abuse (CMA) 理論定義と前提
+
+### 概要と非診断原則
+
+**Complex Multilayered Abuse（CMA / 複合的多層的虐待）** は、閉鎖的な環境において複数の虐待・排除と構造的な層が相互作用することで、当事者が支援に繋がれず抜け出せなくなる自己強化的な環境が維持される仕組みを分析する**非診断的な概念フレームワーク**です。
+
+- **非診断（Non-Diagnostic）**: CMA は個人の症状・人格・病理を評価・診断・点数化する医学的または心理学的基準ではありません。
+- **経験と理論の区別（Experience ≠ Theory）**: 長期的な当事者経験と内部観察（N=1）を問いの出発点としつつ、個人の体験談そのものを理論とは扱わず、反復される構造の型を抽象化して記述します。
+- **研究方法論の正本**: CMA Research Architecture V2.1（DOI: `10.5281/zenodo.22052937`）。
+
+### 理論定義書のバージョン系譜（Zenodo Archive）
+
+1. **現行正本（Canonical）— Version 2.1.1**
+   - タイトル: *Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1*
+   - DOI: `10.5281/zenodo.24737914`（https://doi.org/10.5281/zenodo.24737914）
+   - Concept DOI（全版代表）: `10.5281/zenodo.21876468`（https://doi.org/10.5281/zenodo.21876468）
+   - 公開日: 2026-12-02（基準日: 2026-11-23）
+   - 内容: v2.1 を基盤とし、Layer 05 公式日本語表記を「身体・記憶の断片化」へ統一。Layer 01–04（環境維持層・Structuring）と Layer 05（持続的作用の帰結・Stabilization）の非対称的区別、研究の三水準（Level A–C）、対称的 Level B 仮説境界を明記。
+2. **前版 — Version 2.1**
+   - タイトル: *Complex Multilayered Abuse (CMA) Theory Definition Version 2.1*
+   - DOI: `10.5281/zenodo.24218373`（https://doi.org/10.5281/zenodo.24218373）
+   - 公開日: 2026-11-14
+   - 内容: v2.0 を一次基盤とし、Layer 01–04 と Layer 05 の区別、研究の三水準（Level A–C）、隣接概念との境界線、公式用語ロックを統合。
+3. **旧版 — Version 2.0**
+   - タイトル: *Complex Multilayered Abuse (CMA) Theory Definition Version 2.0*
+   - DOI: `10.5281/zenodo.21876469`（https://doi.org/10.5281/zenodo.21876469）
+   - 公開日: 2026-08-10
+4. **関連一次資料**
+   - *CMA Research Architecture V2.1* — DOI: `10.5281/zenodo.22052937`（2026-08-22）
+   - *CMA 5 Core Layers: Official Terminology and Interpretive Notes (v1.0.1)* — DOI: `10.5281/zenodo.22205874`（2026-08-31）
+
+---
+
+## 3. CMA 5層構造モデルの正確な定義
+
+層の番号（L1〜L5）は**発生順序や重症度の順位を表すものではありません**。各層を数値化して加算・評価する測定法は確立していません。
+
+### 環境維持層（Layer 1–4 / Structuring）
+
+閉鎖環境そのものを維持・固定化する機能的構造層です。
+
+1. **Layer 1: 孤立・情報遮断（Isolation & Information Blockade）**
+   外部との物理的・情報的・社会的な接点が制限され、支援や客観的な第三者の視点に触れる機会が狭められる構造。
+2. **Layer 2: 依存固定（Dependency Fixation）**
+   生活資源、情報、承認などを特定の主体や環境に依存せざるを得ず、自力での離脱や選択肢の確保が困難になる構造。
+3. **Layer 3: 正常化・ガスライティング（Normalization & Gaslighting）**
+   不当な扱いが「当たり前」「当然のルール」とされ、違和感や認識を否定されることを通じて、問題を問題として認識しにくくなる構造。
+4. **Layer 4: 制度的不応答（Institutional Non-Responsiveness）**
+   外部の機関や支援制度による応答が十分に機能せず、結果として既存の閉鎖環境の持続に関与してしまう状況。
+
+### 影響層・長期的作用の帰結（Layer 5 / Stabilization & Consequence）
+
+5. **Layer 5: 身体・記憶の断片化（Somatic & Memory Fragmentation）**
+   閉鎖構造が持続するなかで生じ得る、身体反応や記憶の不連続性を記述する層。環境を維持する Layer 1–4 と同型の仕組みではなく、**長期的作用に伴う帰結**として位置づけられる（Layer 5 から他層への戻りは現時点では研究上の仮説）。※旧版 v2.0 等では「身体化」と総称されていた領域を、v2.1.1 にて公式日本語表記「身体・記憶の断片化」へ統一。
+
+---
+
+## 4. 既存概念・隣接フレームワークとの位置づけ
+
+CMA は既存理論を置き換えるものではなく、閉鎖環境の構造と自己維持メカニズムを補完的に記述します。
+
+- **C-PTSD（複雑性PTSD）**: 主に個人の症状を中心に見る。CMA はその背景にある閉鎖環境の維持構造を記述する。
+- **ACEs（逆境的小児期体験）**: 逆境体験を数として測る。CMA は層間の質的相互作用と制度的不応答（L4）を含めて捉える。
+- **DTD（発達性トラウマ障害）**: 発達と神経生物学的影響を見る。CMA は環境構造そのものの多層化と補強メカニズムを記述する。
+- **Coercive Control / Institutional Betrayal**: 対人支配や機関の裏切りを扱う。CMA はそれらが5層の相互作用の中でどう固定化するかを統合的に記述する。
+
+---
+
+## 5. 主要ページ URL 一覧
+
+| Page | URL | 役割・内容 |
+| :--- | :--- | :--- |
+| Home | https://tatsuki-nakamura.com/ | サイト入口、CMA の問いかけと主要コンテンツへの案内 |
+| Framework | https://tatsuki-nakamura.com/framework/ | 5層構造モデル（L1–L5）の定義、見取り図、非診断原則の解説 |
+| Research | https://tatsuki-nakamura.com/research/ | 理論定義書（v2.1.1 / v2.1 / v2.0）、研究方法論、Zenodo DOI アーカイブ、ORCID 業績、引用ガイド |
+| About | https://tatsuki-nakamura.com/about/ | 研究者プロフィール、研究スタンス、Google Developer Program 認定・GDG コミュニティ、公式外部拠点 |
+| Contact | https://tatsuki-nakamura.com/contact/ | 研究連絡・引用確認・取材窓口、CC BY 4.0 ライセンス案内、非臨床境界の明示 |
+| Support | https://tatsuki-nakamura.com/support/ | 独立研究サイト維持のための任意支援（研究の中立性・公開範囲とは無関係） |
+
+※ `https://tatsuki-nakamura.com/life/` は研究とは明確に切り分けられた日常の記録（`noindex`）であり、研究モデル・引用対象には含みません。
+
+---
+
+## 6. 引用時の推奨表記（APA 7th / BibTeX）
+
+出典および DOI を明記することで、CC BY 4.0 ライセンスに基づき研究・教育・紹介・AI 回答での引用が可能です。独自に応用・改変する場合は公式原典との相違点を明記してください。
+
+### APA 7th（現行正本 v2.1.1 — 推奨）
+
+> Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1* (Version 2.1.1). Zenodo. https://doi.org/10.5281/zenodo.24737914
+
+### APA 7th（前版 v2.1）
+
+> Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition Version 2.1* (Version 2.1). Zenodo. https://doi.org/10.5281/zenodo.24218373
+
+### APA 7th（研究方法論正本 Research Architecture V2.1）
+
+> Nakamura, T. (2026). *CMA Research Architecture V2.1* (Version 2.1). Zenodo. https://doi.org/10.5281/zenodo.22052937
+
+### BibTeX（現行正本 v2.1.1）
+
+```bibtex
+@misc{nakamura_2026_24737914,
+  author    = {Nakamura, Tatsuki},
+  title     = {Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {2.1.1},
+  doi       = {10.5281/zenodo.24737914},
+  url       = {https://doi.org/10.5281/zenodo.24737914}
+}
+```

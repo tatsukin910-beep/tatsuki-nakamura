@@ -14,7 +14,7 @@ interface Props {
   robots?: string;
   canonicalUrl?: string;
   dateModified?: string;
-  ogType?: "website" | "article";
+  ogType?: "website" | "article" | "profile";
   ogImage?: string;
   ogImageAlt?: string;
   breadcrumbs?: BreadcrumbItem[];
@@ -22,12 +22,17 @@ interface Props {
   homeHref?: string;
 }
 
+const siteOrigin = Astro.site ?? "https://tatsuki-nakamura.com";
+const normalizedPath = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+
 const {
   title,
   description,
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-  canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://tatsuki-nakamura.com").toString(),
-  dateModified = "2026-12-06T00:00:00+09:00",
+  canonicalUrl = new URL(normalizedPath, siteOrigin).toString(),
+  dateModified = "2026-12-08T00:00:00+09:00",
   ogType = "article",
   ogImage = "/images/og-default.png",
   ogImageAlt = "中村達希 公式研究サイト｜複合的多層的虐待（CMA）の構造分析",
@@ -38,7 +43,7 @@ const {
   homeHref = "/"
 } = Astro.props;
 
-const resolvedOgImage = new URL(ogImage, Astro.site ?? "https://tatsuki-nakamura.com").toString();
+const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
 ---
 
 <!DOCTYPE html>
@@ -60,6 +65,8 @@ const resolvedOgImage = new URL(ogImage, Astro.site ?? "https://tatsuki-nakamura
   <meta name="theme-color" content="#FAF8F5">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={canonicalUrl}>
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
 
   <!-- OGP / SNS Share -->
   <meta property="og:site_name" content="中村達希 公式研究サイト｜CMA">
@@ -74,6 +81,7 @@ const resolvedOgImage = new URL(ogImage, Astro.site ?? "https://tatsuki-nakamura
   <meta property="og:image:alt" content={ogImageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@tatsu97910">
+  <meta name="twitter:creator" content="@tatsu97910">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={resolvedOgImage} />

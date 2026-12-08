@@ -339,6 +339,7 @@ const PERMANENT_REDIRECTS = new Map([
   ["/portal/support/", "/support/"],
   ["/portal/14", "/support/"],
   ["/portal/14.html", "/support/"],
+  ["/sitemap.xml", "/sitemap-index.xml"],
 ]);
 
 /**

@@ -7,6 +7,7 @@ import SectionNav from '../components/SectionNav.astro';
   title="中村達希（Tatsuki Nakamura）｜複合的多層的虐待（CMA）独立研究者・クラシック調ピアノ小品作曲家"
   description="複合的多層的虐待（CMA）独立研究者・当事者研究者であり、クラシック調ピアノ小品作曲家としても活動する中村達希（Tatsuki Nakamura）の公式プロフィール。非診断の構造分析と創作の姿勢、ORCID・Google Scholar等の公式外部拠点を掲載しています。"
   canonicalUrl="https://tatsuki-nakamura.com/about/"
+  ogType="profile"
   breadcrumbs={[
     { name: "HOME", url: "https://tatsuki-nakamura.com/" },
     { name: "研究者プロフィール", url: "https://tatsuki-nakamura.com/about/" }
@@ -54,6 +55,40 @@ import SectionNav from '../components/SectionNav.astro';
             当事者としての経験を出発点としつつも、経験そのものを理論とはせず（Experience ≠ Theory）、非診断の概念フレームワークとして整理しています。
           </p>
         </section>
+        <section class="cma08-tech" aria-labelledby="s08-tech-title">
+          <h2 id="s08-tech-title" class="cma08-links-title">技術基盤・認定・コミュニティ</h2>
+          <p class="cma08-tech-lead">
+            研究アーカイブの公開基盤やAIエージェント対応、モダンWeb標準の実装にあたり、<a href="https://g.dev/tatsukinakamura" target="_blank" rel="me noopener noreferrer" lang="en">Google Developer Program (g.dev/tatsukinakamura)</a> での技術認定の取得および開発者・人道支援コミュニティでの研鑽を継続しています。
+          </p>
+          <div class="cma08-tech-grid">
+            <div class="cma08-tech-box">
+              <h3 class="cma08-tech-box-title">Google Developer Program 認定</h3>
+              <ul class="cma08-tech-list">
+                <li>
+                  <strong lang="en">Gemini Agent Ready</strong>
+                  <span>Google Developers（2026年11月）</span>
+                </li>
+                <li>
+                  <strong lang="en">Modern Web Guidance explorer</strong>
+                  <span>Google Developers（2026年11月）</span>
+                </li>
+              </ul>
+            </div>
+            <div class="cma08-tech-box">
+              <h3 class="cma08-tech-box-title">所属コミュニティ</h3>
+              <ul class="cma08-tech-list">
+                <li><strong lang="en">GDG AI for Science - Japan</strong></li>
+                <li><strong lang="en">GDG Greater Kwansai</strong></li>
+                <li><strong lang="en">GDG Kyoto</strong></li>
+                <li><strong lang="en">GDG on Campus Kyoto University</strong></li>
+                <li>
+                  <strong>日本赤十字社</strong>
+                  <span>青年・防災ボランティア（<span lang="en">Japanese Red Cross Society</span>）</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
         <h2 class="cma08-links-title">公式リンク・学術ID・発信一覧</h2>
         <h3 class="cma08-links-subtitle">研究・学術ID・発信拠点</h3>
         <ul class="cma08-links-grid cma08-links-grid--sub" role="list">
@@ -98,6 +133,15 @@ import SectionNav from '../components/SectionNav.astro';
               <div class="cma08-link-info">
                 <strong>GitHub</strong>
                 <span>cma-theory-core リポジトリ</span>
+              </div>
+              <span class="cma08-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://g.dev/tatsukinakamura" class="cma08-link-card" target="_blank" rel="me noopener noreferrer">
+              <div class="cma08-link-info">
+                <strong lang="en">Google Developer Profile</strong>
+                <span>g.dev/tatsukinakamura（認定・開発者プロフィール）</span>
               </div>
               <span class="cma08-link-arrow" aria-hidden="true">↗</span>
             </a>
@@ -273,6 +317,62 @@ import SectionNav from '../components/SectionNav.astro';
   }
   #cma08-content .cma08-stance p:last-child {
     margin-bottom: 0;
+  }
+  #cma08-content .cma08-tech {
+    margin-bottom: 36px;
+  }
+  #cma08-content .cma08-tech-lead {
+    color: var(--cma-secondary);
+    line-height: 1.85;
+    font-size: 0.95rem;
+    margin: 0 0 18px;
+  }
+  #cma08-content .cma08-tech-lead a {
+    color: var(--cma-gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  #cma08-content .cma08-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  #cma08-content .cma08-tech-box {
+    background: var(--cma-card-bg);
+    border: 1px solid var(--cma-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  #cma08-content .cma08-tech-box-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--cma-text);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cma-border);
+  }
+  #cma08-content .cma08-tech-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #cma08-content .cma08-tech-list li {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--cma-secondary);
+  }
+  #cma08-content .cma08-tech-list strong {
+    display: block;
+    color: var(--cma-text);
+    font-size: 0.92rem;
+  }
+  #cma08-content .cma08-tech-list span {
+    font-size: 0.8rem;
+    color: var(--cma-muted);
   }
   #cma08-content .cma08-next-doors {
     margin-top: 8px;

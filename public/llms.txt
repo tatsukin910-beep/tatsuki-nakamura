@@ -1,0 +1,51 @@
+# 中村達希 公式研究サイト｜Complex Multilayered Abuse (CMA)
+
+> 当事者研究者・独立研究者 中村達希（Tatsuki Nakamura, ORCID: 0009-0004-9696-7896）の公式研究サイトです。閉鎖的な環境において人が支援に繋がれず抜け出せなくなる維持構造を分析する非診断的な概念フレームワーク「複合的多層的虐待（CMA: Complex Multilayered Abuse）」の理論定義、5層モデル、学術アーカイブ（Zenodo DOI / CC BY 4.0）を公開しています。
+
+## Author & Identity
+
+- Name: 中村 達希（Tatsuki Nakamura）
+- Role: Independent Researcher / Lived Experience Researcher（当事者研究者・独立研究者）
+- ORCID: https://orcid.org/0009-0004-9696-7896
+- Google Scholar: https://scholar.google.com/citations?user=NcwwIIwAAAAJ
+- Google Developer Profile: https://g.dev/tatsukinakamura
+- GitHub: https://github.com/tatsukin910-beep
+- LinkedIn: https://www.linkedin.com/in/tatsuki-nakamura
+- X: https://x.com/tatsu97910
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+- Copyright Registration: 文化庁著作権登録 第41365号の1
+
+## Core Theory: Complex Multilayered Abuse (CMA)
+
+CMA は、個人の症状や人格を診断する医学的・心理学的基準ではなく、閉鎖環境と制度の力学を記述する**非診断的な構造分析フレームワーク**です。当事者経験（N=1）を研究の出発点としつつ、経験そのものを理論とは区別します（**Experience ≠ Theory**）。
+
+- Current Canonical Edition: Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1 — DOI: https://doi.org/10.5281/zenodo.24737914 （Concept DOI: https://doi.org/10.5281/zenodo.21876468）
+- Prior Edition (v2.1): Complex Multilayered Abuse (CMA) Theory Definition Version 2.1 — DOI: https://doi.org/10.5281/zenodo.24218373
+- Earlier Edition (v2.0): Complex Multilayered Abuse (CMA) Theory Definition Version 2.0 — DOI: https://doi.org/10.5281/zenodo.21876469
+- Methodology: CMA Research Architecture V2.1 — DOI: https://doi.org/10.5281/zenodo.22052937
+- Official Terminology: CMA 5 Core Layers: Official Terminology and Interpretive Notes (v1.0.1) — DOI: https://doi.org/10.5281/zenodo.22205874
+
+### 5-Layer Structure (CMA 5層構造モデル)
+
+- **Layer 1: 孤立・情報遮断 (Isolation & Information Blockade)** [環境維持層] — 外部との物理的・情報的・社会的接点が制限され、支援や第三者の客観的視点に触れる機会が狭められる構造。
+- **Layer 2: 依存固定 (Dependency Fixation)** [環境維持層] — 生活資源・情報・承認等を特定の主体や環境に依存せざるを得ず、自力での離脱や選択肢確保が困難になる構造。
+- **Layer 3: 正常化・ガスライティング (Normalization & Gaslighting)** [環境維持層] — 不当な扱いが「当たり前」とされ、違和感や認識が否定されることで問題を問題として認識しにくくなる構造。
+- **Layer 4: 制度的不応答 (Institutional Non-Responsiveness)** [環境維持層] — 外部機関や支援制度の応答が十分に機能せず、結果として既存の閉鎖環境の持続に関与してしまう状況。
+- **Layer 5: 身体・記憶の断片化 (Somatic & Memory Fragmentation)** [影響層・帰結] — 閉鎖構造の持続に伴い生じ得る身体反応や記憶の不連続性。環境を維持する L1–L4 と同型の仕組みではなく、長期的作用に伴う帰結として区別される。
+
+## Key Pages
+
+- [Home](https://tatsuki-nakamura.com/): サイト入口・CMA の概要と主要導線
+- [Framework](https://tatsuki-nakamura.com/framework/): CMA 5層構造モデルの役割と位置関係・非診断前提の解説
+- [Research](https://tatsuki-nakamura.com/research/): 理論定義書（v2.1.1 / v2.1 / v2.0）・研究方法論・Zenodo DOI アーカイブ・ORCID 業績一覧
+- [About](https://tatsuki-nakamura.com/about/): 研究者プロフィール・研究スタンス・Google Developer Program 認定・GDG コミュニティ・公式リンク
+- [Contact](https://tatsuki-nakamura.com/contact/): 研究連絡・引用確認・取材窓口・ライセンス案内
+- [Support](https://tatsuki-nakamura.com/support/): 独立研究サイト維持のための任意支援について
+- [Full LLM Reference](https://tatsuki-nakamura.com/llms-full.txt): 詳細版リファレンス（理論定義・隣接概念比較・引用形式）
+
+## Recommended Citation (APA 7th)
+
+- Canonical (v2.1.1):
+  Nakamura, T. (2026). Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1 (Version 2.1.1). Zenodo. https://doi.org/10.5281/zenodo.24737914
+- Version 2.1:
+  Nakamura, T. (2026). Complex Multilayered Abuse (CMA) Theory Definition Version 2.1 (Version 2.1). Zenodo. https://doi.org/10.5281/zenodo.24218373

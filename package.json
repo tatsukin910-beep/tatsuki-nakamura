@@ -11,6 +11,7 @@
     "sync:orcid": "node scripts/sync-orcid.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.12"
   },
   "devDependencies": {
