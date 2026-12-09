@@ -347,6 +347,65 @@ const PERMANENT_REDIRECTS = new Map([
  * @param {Request} request
  * @returns {Response | null}
  */
+const LAB_API_DEFAULT_ORIGIN = "https://gemini-cloudrun-lab-git-909801399684.asia-northeast2.run.app";
+const LAB_ALLOWED_PATHS = new Set(["/health", "/chat", "/summarize", "/cma-analyze"]);
+
+/**
+ * Proxies `/api/lab/*` requests to the Cloud Run backend while injecting
+ * the server-side `LAB_API_KEY` secret so it is never exposed to browsers.
+ * @param {Request} request
+ * @param {{ LAB_API_URL?: string, LAB_API_KEY?: string }} env
+ * @returns {Promise<Response | null>}
+ */
+async function handleLabApiProxy(request, env) {
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith("/api/lab/")) {
+    return null;
+  }
+
+  const subPath = url.pathname.slice("/api/lab".length);
+  if (!LAB_ALLOWED_PATHS.has(subPath)) {
+    return new Response(JSON.stringify({ detail: "Not found" }), {
+      status: 404,
+      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
+
+  const isHealth = subPath === "/health";
+  if ((isHealth && request.method !== "GET") || (!isHealth && request.method !== "POST")) {
+    return new Response(JSON.stringify({ detail: "Method not allowed" }), {
+      status: 405,
+      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
+
+  const upstreamOrigin = (env.LAB_API_URL || LAB_API_DEFAULT_ORIGIN).replace(/\/+$/, "");
+  const headers = new Headers();
+  if (!isHealth) {
+    headers.set("Content-Type", request.headers.get("content-type") || "application/json");
+  }
+  if (env.LAB_API_KEY) {
+    headers.set("X-API-Key", env.LAB_API_KEY);
+  }
+
+  const upstreamRes = await fetch(`${upstreamOrigin}${subPath}`, {
+    method: request.method,
+    headers,
+    body: isHealth ? undefined : await request.arrayBuffer(),
+  });
+
+  const bodyText = await upstreamRes.text();
+  const contentType = upstreamRes.headers.get("content-type") || "application/json; charset=utf-8";
+  return new Response(bodyText, {
+    status: upstreamRes.status,
+    statusText: upstreamRes.statusText,
+    headers: {
+      "Content-Type": contentType,
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
 function handleRedirects(request) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const url = new URL(request.url);
@@ -373,6 +432,11 @@ export default {
     const wellKnownResponse = handleWellKnown(request);
     if (wellKnownResponse) {
       return wellKnownResponse;
+    }
+
+    const labApiResponse = await handleLabApiProxy(request, env);
+    if (labApiResponse) {
+      return labApiResponse;
     }
 
     const assetResponse = await env.ASSETS.fetch(request);

@@ -1,0 +1,815 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+---
+
+<PortalLayout
+  title="Gemini AI Lab（CMA 構造整理・実験ページ）｜中村達希"
+  description="複合的多層的虐待（CMA）5層構造モデルに基づく非診断的構造整理や、Gemini API（/cma-analyze・/chat・/summarize）を試せる実験ページです。"
+  canonicalUrl="https://tatsuki-nakamura.com/lab/"
+  breadcrumbs={[
+    { name: "HOME", url: "https://tatsuki-nakamura.com/" },
+    { name: "AI Lab", url: "https://tatsuki-nakamura.com/lab/" }
+  ]}
+>
+  <section class="lab-wrap" aria-labelledby="lab-title" lang="ja">
+    <div class="lab-card">
+      <div class="lab-eyebrow">EXPERIMENT / CMA STRUCTURE + GEMINI</div>
+      <h1 id="lab-title" class="lab-title">
+        Gemini AI Lab
+        <span class="lab-title-en" lang="en">CMA Structural Sandbox</span>
+      </h1>
+      <p class="lab-lead">
+        CMA（複合的多層的虐待）の5層モデルに基づく構造整理や、Cloud Run 上の Gemini API（<code>/cma-analyze</code>・<code>/chat</code>・<code>/summarize</code>）をブラウザから試せる実験ページです。
+      </p>
+
+      <div class="lab-boundary">
+        ※ 本ツールは非診断的な概念整理・研究支援の実験機能であり、医療・心理的な診断や個別の臨床相談を行うものではありません。
+      </div>
+
+      <div class="lab-settings">
+        <div class="lab-settings-grid">
+          <div class="lab-field">
+            <label for="lab-api-base">API ベース URL</label>
+            <input
+              id="lab-api-base"
+              type="text"
+              value="/api/lab"
+              placeholder="/api/lab または https://..."
+            />
+          </div>
+          <div class="lab-field">
+            <label for="lab-api-key">X-API-Key（直結時のみ任意）</label>
+            <input id="lab-api-key" type="password" placeholder="/api/lab 経由では不要" />
+          </div>
+        </div>
+        <div class="lab-presets">
+          <span class="lab-preset-label">接続先:</span>
+          <button type="button" class="lab-chip" data-url="/api/lab">
+            公開プロキシ (/api/lab)
+          </button>
+          <button
+            type="button"
+            class="lab-chip"
+            data-url="https://gemini-cloudrun-lab-git-909801399684.asia-northeast2.run.app"
+          >
+            Cloud Run 直結
+          </button>
+          <button type="button" class="lab-chip" data-url="http://localhost:8080">
+            ローカル (localhost:8080)
+          </button>
+          <button type="button" class="lab-chip" id="lab-health-btn">
+            /health チェック
+          </button>
+          <span id="lab-health-status" class="lab-status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="lab-tabs" role="tablist" aria-label="エンドポイント切り替え">
+        <button
+          type="button"
+          class="lab-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-tab="cma"
+        >
+          CMA 構造整理
+        </button>
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          aria-selected="false"
+          data-tab="chat"
+        >
+          対話 (/chat)
+        </button>
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          aria-selected="false"
+          data-tab="summarize"
+        >
+          構造化要約 (/summarize)
+        </button>
+      </div>
+
+      <!-- CMA Analyze Panel -->
+      <div id="lab-panel-cma" class="lab-panel is-active" role="tabpanel">
+        <form id="lab-cma-form">
+          <div class="lab-field">
+            <label for="lab-cma-text">整理したい研究メモ・記述（必須・最大 8,000 文字）</label>
+            <textarea
+              id="lab-cma-text"
+              required
+              maxlength="8000"
+              placeholder="例: 外部との相談経路が限られ、家庭内のルールが当たり前として受け入れられるうちに、公的窓口へ相談しても緊急性が伝わらないと感じる状況が続いた。"
+            ></textarea>
+          </div>
+          <div class="lab-row-2">
+            <div class="lab-field">
+              <label for="lab-cma-focus">着目したい観点（任意・最大 500 文字）</label>
+              <input
+                id="lab-cma-focus"
+                type="text"
+                maxlength="500"
+                placeholder="例: L1（孤立）と L4（制度的無応答）の連動"
+              />
+            </div>
+            <div class="lab-field">
+              <label for="lab-cma-temp">Temperature</label>
+              <div class="lab-range-wrap">
+                <input id="lab-cma-temp" type="range" min="0" max="2" step="0.1" value="0.2" />
+                <span id="lab-cma-temp-val" class="lab-range-val">0.2</span>
+              </div>
+            </div>
+          </div>
+          <div class="lab-actions">
+            <button type="submit" class="lab-btn-primary" id="lab-cma-submit">CMA 構造整理を実行</button>
+            <span id="lab-cma-meta" class="lab-status" aria-live="polite"></span>
+          </div>
+        </form>
+        <div id="lab-cma-error" class="lab-error" hidden></div>
+        <div id="lab-cma-result" class="lab-summary-card" hidden>
+          <h2 class="lab-summary-title">全体整理（非診断・構造視点）</h2>
+          <p id="lab-cma-overview" class="lab-summary-body"></p>
+          <h3 class="lab-summary-sub">関連し得る CMA の層（L1〜L5）</h3>
+          <ul id="lab-cma-layers" class="lab-summary-points"></ul>
+          <h3 class="lab-summary-sub">閉鎖環境を支える構造的力学</h3>
+          <ul id="lab-cma-dynamics" class="lab-summary-points"></ul>
+          <h3 class="lab-summary-sub">今後の理論検討・論点</h3>
+          <ul id="lab-cma-questions" class="lab-summary-points"></ul>
+          <p id="lab-cma-note" class="lab-cma-note"></p>
+          <details class="lab-details">
+            <summary>生の JSON レスポンスを見る</summary>
+            <pre id="lab-cma-raw"></pre>
+          </details>
+        </div>
+      </div>
+
+      <!-- Chat Panel -->
+      <div id="lab-panel-chat" class="lab-panel" role="tabpanel" hidden>
+        <div class="lab-presets" style="margin-bottom: 1rem;">
+          <span class="lab-preset-label">CMA プリセット:</span>
+          <button
+            type="button"
+            class="lab-chip lab-chat-preset"
+            data-system="あなたは複合的多層的虐待（CMA）の研究支援アシスタントです。非診断・構造分析の立場（Experience ≠ Theory）を守り、5層モデル（L1 孤立・情報遮断／L2 依存固定／L3 正常化・ガスライティング／L4 制度的無応答／L5 身体・記憶の断片化［結果層］）を用いて簡潔かつ正確に説明してください。"
+            data-prompt="CMAの5層モデルにおいて、L1〜L4とL5の役割の違いを初学者向けに3文で説明してください。"
+          >
+            5層モデルの解説
+          </button>
+          <button
+            type="button"
+            class="lab-chip lab-chat-preset"
+            data-system="あなたは学術研究の構成編集アシスタントです。個人診断を避け、構造分析の観点から論理的な見出し案と論点を提示してください。"
+            data-prompt="「助けを求めにくくなる構造」をテーマにした短い解説記事の構成案（見出し3〜4個）を作成してください。"
+          >
+            解説記事の構成案
+          </button>
+        </div>
+
+        <form id="lab-chat-form">
+          <div class="lab-field">
+            <label for="lab-chat-prompt">プロンプト（必須・最大 4,000 文字）</label>
+            <textarea
+              id="lab-chat-prompt"
+              required
+              maxlength="4000"
+              placeholder="例: Cloud Run と Gemini API を組み合わせる利点を3つ教えてください。"
+            ></textarea>
+          </div>
+          <div class="lab-row-2">
+            <div class="lab-field">
+              <label for="lab-chat-system">System Instruction（任意・最大 2,000 文字）</label>
+              <input
+                id="lab-chat-system"
+                type="text"
+                maxlength="2000"
+                placeholder="例: 簡潔かつ丁寧に答えてください"
+              />
+            </div>
+            <div class="lab-field">
+              <label for="lab-chat-temp">Temperature</label>
+              <div class="lab-range-wrap">
+                <input id="lab-chat-temp" type="range" min="0" max="2" step="0.1" value="0.7" />
+                <span id="lab-chat-temp-val" class="lab-range-val">0.7</span>
+              </div>
+            </div>
+          </div>
+          <div class="lab-actions">
+            <button type="submit" class="lab-btn-primary" id="lab-chat-submit">送信する</button>
+            <span id="lab-chat-meta" class="lab-status" aria-live="polite"></span>
+          </div>
+        </form>
+        <div id="lab-chat-error" class="lab-error" hidden></div>
+        <div id="lab-chat-result" class="lab-result" hidden></div>
+      </div>
+
+      <!-- Summarize Panel -->
+      <div id="lab-panel-summarize" class="lab-panel" role="tabpanel" hidden>
+        <form id="lab-sum-form">
+          <div class="lab-field">
+            <label for="lab-sum-text">要約・構造化したいテキスト（必須・最大 8,000 文字）</label>
+            <textarea
+              id="lab-sum-text"
+              required
+              maxlength="8000"
+              placeholder="ここにテキストやメモを貼り付けてください..."
+            ></textarea>
+          </div>
+          <div class="lab-row-2">
+            <div class="lab-field">
+              <label for="lab-sum-lang">出力言語</label>
+              <select id="lab-sum-lang">
+                <option value="ja" selected>日本語 (ja)</option>
+                <option value="en">English (en)</option>
+              </select>
+            </div>
+            <div class="lab-field">
+              <label for="lab-sum-temp">Temperature</label>
+              <div class="lab-range-wrap">
+                <input id="lab-sum-temp" type="range" min="0" max="2" step="0.1" value="0.2" />
+                <span id="lab-sum-temp-val" class="lab-range-val">0.2</span>
+              </div>
+            </div>
+          </div>
+          <div class="lab-actions">
+            <button type="submit" class="lab-btn-primary" id="lab-sum-submit">構造化要約を実行</button>
+            <span id="lab-sum-meta" class="lab-status" aria-live="polite"></span>
+          </div>
+        </form>
+        <div id="lab-sum-error" class="lab-error" hidden></div>
+        <div id="lab-sum-result" class="lab-summary-card" hidden>
+          <div class="lab-summary-header">
+            <h2 id="lab-sum-title" class="lab-summary-title"></h2>
+            <span id="lab-sum-sentiment" class="lab-sentiment"></span>
+          </div>
+          <p id="lab-sum-body" class="lab-summary-body"></p>
+          <h3 class="lab-summary-sub">重要ポイント</h3>
+          <ul id="lab-sum-points" class="lab-summary-points"></ul>
+          <div id="lab-sum-tags" class="lab-tag-list"></div>
+          <details class="lab-details">
+            <summary>生の JSON レスポンスを見る</summary>
+            <pre id="lab-sum-raw"></pre>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</PortalLayout>
+
+<script is:inline>
+  (function () {
+    var apiBaseInput = document.getElementById("lab-api-base");
+    var apiKeyInput = document.getElementById("lab-api-key");
+    var healthStatus = document.getElementById("lab-health-status");
+
+    function getBaseUrl() {
+      return apiBaseInput.value.trim().replace(/\/+$/, "");
+    }
+
+    function buildHeaders() {
+      var headers = { "Content-Type": "application/json" };
+      var key = apiKeyInput.value.trim();
+      if (key) headers["X-API-Key"] = key;
+      return headers;
+    }
+
+    function renderList(el, items) {
+      el.innerHTML = "";
+      (items || []).forEach(function (item) {
+        var li = document.createElement("li");
+        li.textContent = item;
+        el.appendChild(li);
+      });
+    }
+
+    async function postJson(path, body) {
+      var start = performance.now();
+      var res = await fetch(getBaseUrl() + path, {
+        method: "POST",
+        headers: buildHeaders(),
+        body: JSON.stringify(body),
+      });
+      var elapsed = Math.round(performance.now() - start);
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok) {
+        var detail = typeof data.detail === "string" ? data.detail : JSON.stringify(data);
+        throw new Error("HTTP " + res.status + ": " + (detail || res.statusText));
+      }
+      return { data: data, elapsed: elapsed };
+    }
+
+    document.querySelectorAll(".lab-chip[data-url]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        apiBaseInput.value = btn.getAttribute("data-url") || "";
+        healthStatus.textContent = "";
+      });
+    });
+
+    document.getElementById("lab-health-btn").addEventListener("click", async function () {
+      healthStatus.textContent = "確認中...";
+      try {
+        var res = await fetch(getBaseUrl() + "/health");
+        var text = await res.text();
+        healthStatus.textContent = res.ok
+          ? "OK (" + (text || "empty") + ")"
+          : "HTTP " + res.status + (text ? ": " + text : "");
+      } catch (err) {
+        healthStatus.textContent = "接続失敗: " + err.message;
+      }
+    });
+
+    document.querySelectorAll(".lab-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".lab-tab").forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.querySelectorAll(".lab-panel").forEach(function (panel) {
+          var show = panel.id === "lab-panel-" + target;
+          panel.classList.toggle("is-active", show);
+          panel.hidden = !show;
+        });
+      });
+    });
+
+    document.querySelectorAll(".lab-chat-preset").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.getElementById("lab-chat-system").value = btn.getAttribute("data-system") || "";
+        document.getElementById("lab-chat-prompt").value = btn.getAttribute("data-prompt") || "";
+      });
+    });
+
+    [
+      ["lab-cma-temp", "lab-cma-temp-val"],
+      ["lab-chat-temp", "lab-chat-temp-val"],
+      ["lab-sum-temp", "lab-sum-temp-val"],
+    ].forEach(function (pair) {
+      var input = document.getElementById(pair[0]);
+      var label = document.getElementById(pair[1]);
+      input.addEventListener("input", function () { label.textContent = input.value; });
+    });
+
+    // CMA Analyze
+    document.getElementById("lab-cma-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var submitBtn = document.getElementById("lab-cma-submit");
+      var meta = document.getElementById("lab-cma-meta");
+      var errBox = document.getElementById("lab-cma-error");
+      var resCard = document.getElementById("lab-cma-result");
+
+      errBox.hidden = true;
+      resCard.hidden = true;
+      submitBtn.disabled = true;
+      meta.textContent = "構造整理中...";
+
+      try {
+        var payload = {
+          text: document.getElementById("lab-cma-text").value,
+          temperature: Number(document.getElementById("lab-cma-temp").value),
+        };
+        var focus = document.getElementById("lab-cma-focus").value.trim();
+        if (focus) payload.focus = focus;
+
+        var out = await postJson("/cma-analyze", payload);
+        var r = out.data.result;
+
+        document.getElementById("lab-cma-overview").textContent = r.overview;
+        renderList(document.getElementById("lab-cma-layers"), r.relevant_layers);
+        renderList(document.getElementById("lab-cma-dynamics"), r.structural_dynamics);
+        renderList(document.getElementById("lab-cma-questions"), r.research_questions);
+        document.getElementById("lab-cma-note").textContent = r.non_diagnostic_note;
+        document.getElementById("lab-cma-raw").textContent = JSON.stringify(out.data, null, 2);
+
+        resCard.hidden = false;
+        meta.textContent = "model: " + out.data.model + " / " + out.elapsed + " ms";
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.hidden = false;
+        meta.textContent = "";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Chat
+    document.getElementById("lab-chat-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var submitBtn = document.getElementById("lab-chat-submit");
+      var meta = document.getElementById("lab-chat-meta");
+      var errBox = document.getElementById("lab-chat-error");
+      var resBox = document.getElementById("lab-chat-result");
+
+      errBox.hidden = true;
+      resBox.hidden = true;
+      submitBtn.disabled = true;
+      meta.textContent = "生成中...";
+
+      try {
+        var payload = {
+          prompt: document.getElementById("lab-chat-prompt").value,
+          temperature: Number(document.getElementById("lab-chat-temp").value),
+        };
+        var sys = document.getElementById("lab-chat-system").value.trim();
+        if (sys) payload.system_instruction = sys;
+
+        var out = await postJson("/chat", payload);
+        resBox.textContent = out.data.reply || "(空の応答)";
+        resBox.hidden = false;
+        meta.textContent = "model: " + out.data.model + " / " + out.elapsed + " ms";
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.hidden = false;
+        meta.textContent = "";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Summarize
+    document.getElementById("lab-sum-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var submitBtn = document.getElementById("lab-sum-submit");
+      var meta = document.getElementById("lab-sum-meta");
+      var errBox = document.getElementById("lab-sum-error");
+      var resCard = document.getElementById("lab-sum-result");
+
+      errBox.hidden = true;
+      resCard.hidden = true;
+      submitBtn.disabled = true;
+      meta.textContent = "解析中...";
+
+      try {
+        var payload = {
+          text: document.getElementById("lab-sum-text").value,
+          language: document.getElementById("lab-sum-lang").value,
+          temperature: Number(document.getElementById("lab-sum-temp").value),
+        };
+        var out = await postJson("/summarize", payload);
+        var r = out.data.result;
+
+        document.getElementById("lab-sum-title").textContent = r.title;
+        document.getElementById("lab-sum-body").textContent = r.summary;
+
+        var sentEl = document.getElementById("lab-sum-sentiment");
+        sentEl.textContent = r.sentiment;
+        sentEl.className = "lab-sentiment is-" + r.sentiment;
+
+        renderList(document.getElementById("lab-sum-points"), r.key_points);
+
+        var tagsEl = document.getElementById("lab-sum-tags");
+        tagsEl.innerHTML = "";
+        (r.tags || []).forEach(function (tag) {
+          var span = document.createElement("span");
+          span.className = "lab-tag";
+          span.textContent = "#" + tag;
+          tagsEl.appendChild(span);
+        });
+
+        document.getElementById("lab-sum-raw").textContent = JSON.stringify(out.data, null, 2);
+        resCard.hidden = false;
+        meta.textContent = "model: " + out.data.model + " / " + out.elapsed + " ms";
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.hidden = false;
+        meta.textContent = "";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  })();
+</script>
+
+<style>
+  .lab-wrap {
+    max-width: var(--width-portal);
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  .lab-card {
+    background: var(--cma-surface);
+    border: 1px solid var(--cma-border);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .lab-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--cma-gold-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .lab-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    color: var(--ink-primary);
+    margin: 0 0 0.75rem;
+    line-height: 1.3;
+  }
+
+  .lab-title-en {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.48em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cma-muted);
+  }
+
+  .lab-lead {
+    color: var(--cma-secondary);
+    margin: 0 0 1rem;
+    line-height: 1.75;
+  }
+
+  .lab-boundary {
+    font-size: 0.85rem;
+    color: var(--cma-muted);
+    background: var(--cma-gold-soft);
+    border: 1px solid var(--cma-gold-border);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .lab-settings {
+    background: var(--cma-card-bg);
+    border: 1px solid var(--cma-border);
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .lab-settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 210px;
+    gap: 12px;
+  }
+
+  .lab-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .lab-card { padding: 1.25rem; }
+    .lab-settings-grid,
+    .lab-row-2 { grid-template-columns: 1fr; }
+  }
+
+  .lab-field {
+    margin-bottom: 1rem;
+  }
+
+  .lab-settings .lab-field {
+    margin-bottom: 0.65rem;
+  }
+
+  .lab-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .lab-field input[type="text"],
+  .lab-field input[type="url"],
+  .lab-field input[type="password"],
+  .lab-field select,
+  .lab-field textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--cma-border);
+    border-radius: 8px;
+    background: var(--cma-surface);
+    color: var(--cma-text);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+  }
+
+  .lab-field textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .lab-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .lab-preset-label {
+    font-size: 0.82rem;
+    color: var(--cma-muted);
+  }
+
+  .lab-chip {
+    border: 1px solid var(--cma-border);
+    background: var(--cma-surface);
+    color: var(--cma-text);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .lab-chip:hover {
+    border-color: var(--cma-gold);
+  }
+
+  .lab-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .lab-tab {
+    flex: 1;
+    min-width: 150px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--cma-border);
+    border-radius: 8px;
+    background: var(--cma-card-bg);
+    color: var(--cma-secondary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+
+  .lab-tab.is-active {
+    background: var(--ink-primary);
+    color: var(--cma-surface);
+    border-color: var(--ink-primary);
+  }
+
+  .lab-range-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 0.35rem;
+  }
+
+  .lab-range-wrap input[type="range"] {
+    flex: 1;
+  }
+
+  .lab-range-val {
+    min-width: 34px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--cma-secondary);
+  }
+
+  .lab-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .lab-btn-primary {
+    background: var(--ink-primary);
+    color: var(--cma-surface);
+    border: 1px solid var(--ink-primary);
+    border-radius: 8px;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lab-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .lab-status {
+    font-size: 0.85rem;
+    color: var(--cma-muted);
+  }
+
+  .lab-result {
+    margin-top: 1.25rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--cma-border);
+    border-radius: 10px;
+    background: var(--cma-card-bg);
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.75;
+  }
+
+  .lab-error {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid #d97706;
+    border-radius: 10px;
+    background: var(--cma-gold-soft);
+    color: var(--ink-primary);
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+  }
+
+  .lab-summary-card {
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--cma-gold-border);
+    border-radius: 10px;
+    background: var(--cma-card-bg);
+  }
+
+  .lab-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 0.65rem;
+  }
+
+  .lab-summary-title {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--ink-primary);
+  }
+
+  .lab-sentiment {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--cma-border);
+    text-transform: uppercase;
+  }
+
+  .lab-summary-body {
+    margin: 0 0 0.85rem;
+    line-height: 1.75;
+  }
+
+  .lab-summary-sub {
+    font-size: 0.92rem;
+    margin: 0.85rem 0 0.4rem;
+  }
+
+  .lab-summary-points {
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .lab-cma-note {
+    margin-top: 0.9rem;
+    font-size: 0.84rem;
+    color: var(--cma-muted);
+    border-top: 1px solid var(--cma-border);
+    padding-top: 0.65rem;
+  }
+
+  .lab-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.85rem;
+  }
+
+  .lab-tag {
+    border: 1px solid var(--cma-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    color: var(--cma-secondary);
+    background: var(--cma-surface);
+  }
+
+  .lab-details {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .lab-details pre {
+    margin-top: 0.5rem;
+    padding: 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--cma-border);
+    background: var(--cma-surface);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+</style>
