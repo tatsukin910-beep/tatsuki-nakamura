@@ -23,6 +23,7 @@ CMA は、個人の症状や人格を診断する医学的・心理学的基準�
 - Prior Edition (v2.1): Complex Multilayered Abuse (CMA) Theory Definition Version 2.1 — DOI: https://doi.org/10.5281/zenodo.24218373
 - Earlier Edition (v2.0): Complex Multilayered Abuse (CMA) Theory Definition Version 2.0 — DOI: https://doi.org/10.5281/zenodo.21876469
 - Methodology: CMA Research Architecture V2.1 — DOI: https://doi.org/10.5281/zenodo.22052937
+- Methodological Supplement (Level B): CMA Research Validation Protocol v1.0 (Operational Definitions, Coding Manual, Falsification Criteria, and Internal Audit Records; Level C empirical validation not established; non-diagnostic & non-scoring) — DOI: https://doi.org/10.5281/zenodo.25122758
 - Official Terminology: CMA 5 Core Layers: Official Terminology and Interpretive Notes (v1.0.1) — DOI: https://doi.org/10.5281/zenodo.22205874
 
 ### 5-Layer Structure (CMA 5層構造モデル)

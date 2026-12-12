@@ -84,6 +84,7 @@
 4. **関連一次資料**
    - *CMA Research Architecture V2.1* — DOI: `10.5281/zenodo.22052937`（2026-08-22）
    - *CMA 5 Core Layers: Official Terminology and Interpretive Notes (v1.0.1)* — DOI: `10.5281/zenodo.22205874`（2026-08-31）
+   - *Complex Multilayered Abuse (CMA) Research Validation Protocol v1.0: Operational Definitions, Coding Manual, Falsification Criteria, and Internal Audit Records*（独立した方法論補助パッケージ / Level B — Operationalization / Level C 実証的妥当性は未確立 / 非診断・非スコア化 / Experience ≠ Theory） — DOI: `10.5281/zenodo.25122758`（2026-12-12）
 
 ---
 
@@ -152,6 +153,10 @@ CMA は既存理論を置き換えるものではなく、閉鎖環境の構造�
 ### APA 7th（研究方法論正本 Research Architecture V2.1）
 
 > Nakamura, T. (2026). *CMA Research Architecture V2.1* (Version 2.1). Zenodo. https://doi.org/10.5281/zenodo.22052937
+
+### APA 7th（方法論補助パッケージ Research Validation Protocol v1.0 / Level B）
+
+> Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Research Validation Protocol v1.0: Operational Definitions, Coding Manual, Falsification Criteria, and Internal Audit Records* (Version v1.0). Zenodo. https://doi.org/10.5281/zenodo.25122758
 
 ### BibTeX（現行正本 v2.1.1）
 

@@ -51,6 +51,7 @@ const research = defineCollection({
     category: z.enum([
       'Theory Definition',
       'Research Architecture',
+      'Validation Protocol',
       'Exploratory Paper',
       'Official Terminology',
       'Study Plan',
