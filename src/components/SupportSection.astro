@@ -5,25 +5,15 @@ import SectionNav from './SectionNav.astro';
 
 <section id="section14" class="wrap" lang="ja">
   <div class="card">
-    <h1 class="title">ご支援について</h1>
+    <h1 class="title">CMA研究を応援する</h1>
     <p class="lead">
-      CMA の理論公開と研究アーカイブの維持は、任意の個人支援によって支えられています。<br />
-      研究資料・理論定義はすべて無料で公開しています。
+      CMAの研究資料は、どなたでも無料で読めます。いただいたご支援は、研究サイトや分析ツールの維持、文献の購入、執筆活動に使います。PayPalでお好きな金額を一度だけお送りいただけます。
     </p>
 
     <div class="grid">
       <article>
-        <h2>CMA支援金（PayPal）</h2>
-        <p>海外・PayPal アカウントからの任意の単発支援です。</p>
+        <h2>PayPalでの単発支援</h2>
         <PayPalSupportButton />
-      </article>
-
-      <article>
-        <h2>X サブスクリプション</h2>
-        <p>X（@tatsu97910）上での月額・継続的な応援です。</p>
-        <a class="btn" href="https://x.com/tatsu97910/creator-subscriptions/subscribe" target="_blank" rel="noopener noreferrer">
-          Xでメンバーになる
-        </a>
       </article>
     </div>
 
@@ -35,10 +25,10 @@ import SectionNav from './SectionNav.astro';
             <strong>研究の独立性と公開範囲：</strong>研究は支援の有無にかかわらず同じ内容で公開し、結論・公開範囲・対応が変わることはありません。定義と論文の正本は DOI であり、支援ページはその代わりではありません。
           </li>
           <li>
-            <strong>対価・返礼について：</strong>CMA支援金（PayPal）は無対価の任意支援であり、商品・返礼品・個別相談・優先対応などを伴うものではありません（X サブスクリプションも限定投稿の閲覧を目的としたものであり、個別の臨床相談等をお受けするものではありません）。
+            <strong>対価・返礼について：</strong>CMA支援金（PayPal）は無対価の任意支援であり、商品・返礼品・個別相談・優先対応などを伴うものではありません。
           </li>
           <li>
-            <strong>返金・解約について：</strong>任意支援の性質上、決済完了後の返金には原則として対応できません。X サブスクリプションの課金管理・解約手続きは X の規約およびアカウント設定に従います。
+            <strong>返金について：</strong>任意支援の性質上、決済完了後の返金には原則として対応できません。
           </li>
           <li>
             <strong>税制上の扱いについて：</strong>本支援は個人研究者への任意の活動支援であり、税制上の寄付金控除の対象外です（寄付金受領証明書等の発行は行っておりません）。
@@ -90,11 +80,6 @@ import SectionNav from './SectionNav.astro';
     grid-template-columns: 1fr;
     gap: 14px;
     align-items: start;
-  }
-  @media (min-width: 720px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
   article {
     background: var(--cma-card-bg);
