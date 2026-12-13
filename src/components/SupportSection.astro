@@ -7,12 +7,21 @@ import SectionNav from './SectionNav.astro';
   <div class="card">
     <h1 class="title">CMA研究を応援する</h1>
     <p class="lead">
-      CMAの研究資料は、どなたでも無料で読めます。いただいたご支援は、研究サイトや分析ツールの維持、文献の購入、執筆活動に使います。PayPalでお好きな金額を一度だけお送りいただけます。
+      CMAの研究資料は、どなたでも無料で読めます。いただいたご支援は、研究サイトや分析ツールの維持、文献の購入、執筆活動に使います。研究を読み、考え、必要な方に伝えていただくことも、大切な応援の一つです。
     </p>
 
     <div class="grid">
       <article>
-        <h2>PayPalでの単発支援</h2>
+        <h2>OFUSEで応援する</h2>
+        <p>100円から、日本語で手軽にご利用いただける単発の支援方法です。クレジットカードや Apple Pay / Google Pay 等に対応しています。</p>
+        <a class="btn" href="https://ofuse.me/tatsu97910" target="_blank" rel="noopener noreferrer">
+          OFUSEで応援する
+        </a>
+      </article>
+
+      <article>
+        <h2>PayPalで応援する</h2>
+        <p>PayPalを通じて、ご希望の金額で一度だけ応援いただけます。海外からのご支援にも対応しています。</p>
         <PayPalSupportButton />
       </article>
     </div>
@@ -25,7 +34,10 @@ import SectionNav from './SectionNav.astro';
             <strong>研究の独立性と公開範囲：</strong>研究は支援の有無にかかわらず同じ内容で公開し、結論・公開範囲・対応が変わることはありません。定義と論文の正本は DOI であり、支援ページはその代わりではありません。
           </li>
           <li>
-            <strong>対価・返礼について：</strong>CMA支援金（PayPal）は無対価の任意支援であり、商品・返礼品・個別相談・優先対応などを伴うものではありません。
+            <strong>対価・返礼について：</strong>OFUSE・PayPal いずれも無対価の任意支援であり、商品・返礼品・限定コンテンツ・個別相談・優先対応などを伴うものではありません。OFUSE でお寄せいただいたメッセージへの個別返信や相談対応には対応しておりませんので、あらかじめご了承ください。
+          </li>
+          <li>
+            <strong>個人情報および相談内容について：</strong>メッセージには、ご本人や第三者を特定できる情報、被害の詳細、医療情報などの記載はお控えください。本ページおよび各支援サービスは、個別の被害相談や緊急支援を受け付ける窓口ではありません。
           </li>
           <li>
             <strong>返金について：</strong>任意支援の性質上、決済完了後の返金には原則として対応できません。
@@ -80,6 +92,11 @@ import SectionNav from './SectionNav.astro';
     grid-template-columns: 1fr;
     gap: 14px;
     align-items: start;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   article {
     background: var(--cma-card-bg);
