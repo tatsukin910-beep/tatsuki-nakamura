@@ -13,7 +13,8 @@ import SectionNav from './SectionNav.astro';
     <div class="grid">
       <article>
         <h2>OFUSEで応援する</h2>
-        <p>100円から、日本語で手軽にご利用いただける単発の支援方法です。クレジットカードや Apple Pay / Google Pay 等に対応しています。</p>
+        <p>100円から、メッセージを添えて研究活動を応援いただけます。日本語で手軽にご利用いただける単発の支援方法です。</p>
+        <p class="support-note">※ メッセージを送る際は、公開範囲をご確認ください。個人情報や被害の詳細などの記載はお控えください。</p>
         <a class="btn" href="https://ofuse.me/tatsu97910" target="_blank" rel="noopener noreferrer">
           OFUSEで応援する
         </a>
@@ -31,10 +32,10 @@ import SectionNav from './SectionNav.astro';
       <div class="notice-body">
         <ul class="notice-list">
           <li>
-            <strong>研究の独立性と公開範囲：</strong>研究は支援の有無にかかわらず同じ内容で公開し、結論・公開範囲・対応が変わることはありません。定義と論文の正本は DOI であり、支援ページはその代わりではありません。
+            <strong>研究の独立性と公開範囲：</strong>研究は支援の有無にかかわらず同じ内容で公開し、結論・公開範囲・対応が変わることはありません。CMAの定義および理論の詳細については、DOIを付与した研究資料を正本とします。本ページは研究活動への支援方法をご案内するものです。
           </li>
           <li>
-            <strong>対価・返礼について：</strong>OFUSE・PayPal いずれも無対価の任意支援であり、商品・返礼品・限定コンテンツ・個別相談・優先対応などを伴うものではありません。OFUSE でお寄せいただいたメッセージへの個別返信や相談対応には対応しておりませんので、あらかじめご了承ください。
+            <strong>対価・返礼について：</strong>OFUSE・PayPal いずれも無対価の任意支援であり、商品・返礼品・限定コンテンツ・個別相談・優先対応などを伴うものではありません。OFUSEでお寄せいただいたメッセージは、研究活動の励みとして大切に受け取らせていただきます。個別の返信やご相談はお受けしておりませんので、あらかじめご了承ください。
           </li>
           <li>
             <strong>個人情報および相談内容について：</strong>メッセージには、ご本人や第三者を特定できる情報、被害の詳細、医療情報などの記載はお控えください。本ページおよび各支援サービスは、個別の被害相談や緊急支援を受け付ける窓口ではありません。
@@ -114,6 +115,12 @@ import SectionNav from './SectionNav.astro';
     font-size: 0.92rem;
     line-height: 1.65;
     margin: 0 0 12px;
+  }
+  article .support-note {
+    color: var(--ink-secondary);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    margin: -4px 0 14px;
   }
   .btn {
     display: inline-flex;
