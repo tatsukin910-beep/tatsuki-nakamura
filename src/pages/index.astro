@@ -3,8 +3,8 @@ import PortalLayout from '../layouts/PortalLayout.astro';
 ---
 
 <PortalLayout
-  title="中村達希 公式研究サイト｜複合的多層的虐待（CMA）の構造分析"
-  description="当事者研究者・中村達希の公式研究サイトです。閉鎖環境が維持される仕組みを分析する非診断的概念フレームワーク「複合的多層的虐待（CMA）」の理論定義v2.1.1・5層モデル・学術アーカイブを公開しています。"
+  title="中村達希（Tatsuki Nakamura）公式研究サイト｜複合的多層的虐待（CMA）の構造分析"
+  description="当事者研究者・中村達希（Tatsuki Nakamura）の公式研究サイトです。閉鎖環境が維持される仕組みを分析する非診断的概念フレームワーク「複合的多層的虐待（CMA）」の理論定義v2.1.1・5層モデル・学術アーカイブを公開しています。"
   canonicalUrl="https://tatsuki-nakamura.com/"
   ogType="website"
   breadcrumbs={[{ name: "HOME", url: "https://tatsuki-nakamura.com/" }]}
@@ -27,6 +27,9 @@ import PortalLayout from '../layouts/PortalLayout.astro';
       </section>
 
       <div class="quiet-bridge">
+        <p class="quiet-researcher">
+          研究者：中村達希（<span lang="en">Tatsuki Nakamura</span>）
+        </p>
         <p>
           ※ 当事者の経験を出発点とし、経験と理論を区別します（Experience ≠ Theory）。
         </p>
@@ -124,6 +127,12 @@ import PortalLayout from '../layouts/PortalLayout.astro';
     color: var(--ink-secondary);
     line-height: var(--leading-base);
     max-width: var(--width-prose);
+    overflow-wrap: break-word;
+  }
+  .quiet-bridge .quiet-researcher {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--ink-primary);
   }
   .quiet-bridge a {
     color: var(--accent-gold);
