@@ -20,13 +20,53 @@
     <p>
       <strong>Scope Note:</strong> CMA is a non-diagnostic structural analysis framework. Lived experience serves as the empirical starting point, not the model itself.
     </p>
-    <p class="cma-portal-footer-meta">
-      ORCID: <a href="https://orcid.org/0009-0004-9696-7896" target="_blank" rel="noopener noreferrer">0009-0004-9696-7896</a>
-      | 文化庁登録 第41365号の1
-      | 参照定義：<a href="https://doi.org/10.5281/zenodo.24737914" target="_blank" rel="noopener noreferrer">Theory Definition v2.1.1</a>
-      <br />
-      Site Founded: 2026-06-12 | Last Revised: 2026-12-14
-    </p>
+    <div class="cma-footer-bottom">
+      <p class="cma-portal-footer-meta">
+        ORCID: <a href="https://orcid.org/0009-0004-9696-7896" target="_blank" rel="noopener noreferrer">0009-0004-9696-7896</a>
+        | 文化庁登録 第41365号の1
+        | 参照定義：<a href="https://doi.org/10.5281/zenodo.24737914" target="_blank" rel="noopener noreferrer">Theory Definition v2.1.1</a>
+        <br />
+        Site Founded: 2026-06-12 | Last Revised: 2026-12-14
+      </p>
+      <div class="cma-footer-seal" aria-label="GMO サイトシール">
+        <div class="cma-footer-seal-item">
+          <div id="ss_gmo_globalsign_secured_site_seal" oncontextmenu="return false;" style="width:100px; height:50px">
+            <img id="ss_gmo_globalsign_img" src="data:image/gif;base64,R0lGODlhAQABAGAAACH5BAEKAP8ALAAAAAABAAEAAAgEAP8FBAA7" alt="" onclick="ss_open_profile()" style="cursor:pointer; border:0; width:100%" />
+          </div>
+          <script is:inline>
+            window.addEventListener('load', () => {
+              let s = document.createElement("script");
+              s.src = "https://seal.atlas.globalsign.com/gss/one/seal?image=seal_100-50_ja.png";
+              document.body.appendChild(s);
+            });
+          </script>
+        </div>
+
+        <div class="cma-footer-seal-item">
+          <span id="csi_siteseal_tag" oncontextmenu="return false;">
+            <a id="csi_siteseal_profile_link">
+              <img decoding="async" loading="lazy" alt="dark_typeA_100x50.png" id="csi_siteseal_image" width="100" height="50" src="#" style="display: none" />
+            </a>
+          </span>
+          <script is:inline type="text/javascript" src="https://gmo-cybersecurity.com/siteseal/siteseal.js" defer="defer"></script>
+        </div>
+
+        <div class="cma-footer-seal-item">
+          <span id="brs_siteseal_tag" oncontextmenu="return false;">
+            <a id="gmobrs_seal_profile_link">
+              <img decoding="async" alt="dark_typeA_100x50.png" id="gmobrs_seal_image" width="100" height="50" src="data:image/gif;base64,R0lGODlhAQABAGAAACH5BAEKAP8ALAAAAAABAAEAAAgEAP8FBAA7" style="display: none" />
+            </a>
+          </span>
+          <script is:inline>
+            window.addEventListener('load', () => {
+              let s = document.createElement("script");
+              s.src = "https://seal.brandsecurity.gmo/static/js/siteseal.js";
+              document.body.appendChild(s);
+            });
+          </script>
+        </div>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -55,5 +95,31 @@
     color: var(--accent-gold);
     text-decoration: underline;
     text-underline-offset: 0.25em;
+  }
+  .cma-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .cma-footer-bottom .cma-portal-footer-meta {
+    margin: 0;
+  }
+  .cma-footer-seal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+  .cma-footer-seal-item {
+    line-height: 0;
+  }
+  :global([data-theme="invert"]) .cma-footer-seal {
+    background: #ffffff;
+    padding: 6px 8px;
+    border-radius: 6px;
   }
 </style>
