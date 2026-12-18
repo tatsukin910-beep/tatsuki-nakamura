@@ -1,6 +1,6 @@
 ---
 title: "Complex Multilayered Abuse (CMA) Theory Definition Version 2.0（過去の版）"
-description: "閉鎖環境における孤立・依存・正常化・制度的不応答の力学、および結果としての身体化（Layer 05）を構造的に整理したマスター定義書です。"
+description: "閉鎖環境における孤立・依存・正常化・制度的無応答の力学、および結果としての身体化（Layer 05）を構造的に整理したマスター定義書です。"
 category: "Theory Definition"
 categoryBadge: "Theory Definition（過去の版）"
 version: "v2.0"
@@ -15,4 +15,4 @@ order: 4
 draft: false
 ---
 
-閉鎖環境における孤立・依存・正常化・制度的不応答の力学、および結果としての身体化（Layer 05）を構造的に整理したマスター定義書です。
+閉鎖環境における孤立・依存・正常化・制度的無応答の力学、および結果としての身体化（Layer 05）を構造的に整理したマスター定義書です。
