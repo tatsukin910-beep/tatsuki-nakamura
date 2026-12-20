@@ -1,0 +1,682 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+
+interface PrimaryLink {
+  href: string;
+  title: string;
+  titleLangEn?: boolean;
+  routeLabel: string;
+  description: string;
+  external?: boolean;
+  highlight?: boolean;
+}
+
+interface HubLink {
+  href: string;
+  label: string;
+  sublabel?: string;
+  langEn?: boolean;
+  sublabelLangEn?: boolean;
+  external?: boolean;
+}
+
+const primaryLinks: PrimaryLink[] = [
+  {
+    href: '/framework/',
+    title: 'CMA 5層の役割と関係',
+    routeLabel: '/framework/',
+    description: '閉鎖環境が維持される構造を整理した解説',
+  },
+  {
+    href: 'https://doi.org/10.5281/zenodo.24737914',
+    title: 'CMA 理論定義書 v2.1.1',
+    routeLabel: 'Zenodo / DOI',
+    description: '公式理論定義の正本アーカイブ（10.5281/zenodo.24737914）',
+    external: true,
+    highlight: true,
+  },
+  {
+    href: '/research/',
+    title: '資料・研究アーカイブ',
+    routeLabel: '/research/',
+    description: '理論定義・研究方法論・DOI 一覧',
+  },
+  {
+    href: '/lab/',
+    title: 'Gemini AI Lab',
+    titleLangEn: true,
+    routeLabel: '/lab/',
+    description: 'CMA 5層モデルに基づく非診断的構造整理の実験環境',
+  },
+];
+
+const academicLinks: HubLink[] = [
+  {
+    href: 'https://orcid.org/0009-0004-9696-7896',
+    label: 'ORCID',
+    sublabel: '0009-0004-9696-7896',
+    langEn: true,
+    sublabelLangEn: true,
+    external: true,
+  },
+  {
+    href: 'https://scholar.google.com/citations?user=NcwwIIwAAAAJ',
+    label: 'Google Scholar',
+    sublabel: '学術引用プロフィール',
+    langEn: true,
+    external: true,
+  },
+  {
+    href: 'https://github.com/tatsukin910-beep/cma-theory-core',
+    label: 'GitHub',
+    sublabel: 'cma-theory-core',
+    langEn: true,
+    sublabelLangEn: true,
+    external: true,
+  },
+  {
+    href: 'https://tatsu97910.academia.edu/',
+    label: 'Academia.edu',
+    sublabel: 'tatsu97910.academia.edu',
+    langEn: true,
+    sublabelLangEn: true,
+    external: true,
+  },
+  {
+    href: 'https://paperlens.science/app/profile/tatsu97910',
+    label: 'PaperLens',
+    sublabel: '@tatsu97910',
+    langEn: true,
+    sublabelLangEn: true,
+    external: true,
+  },
+  {
+    href: 'https://g.dev/tatsukinakamura',
+    label: 'Google Developers',
+    sublabel: 'g.dev/tatsukinakamura',
+    langEn: true,
+    sublabelLangEn: true,
+    external: true,
+  },
+  {
+    href: 'https://tayo.jp/users/01KSZKVJV1J84SDB73DHN6CAX0',
+    label: 'Tayo',
+    sublabel: '研究者プロフィール',
+    langEn: true,
+    external: true,
+  },
+];
+
+const socialLinks: HubLink[] = [
+  {
+    href: 'https://note.com/tatsu97910',
+    label: 'note',
+    sublabel: '@tatsu97910',
+    langEn: true,
+    external: true,
+  },
+  {
+    href: 'https://x.com/tatsu97910',
+    label: 'X',
+    sublabel: '@tatsu97910',
+    langEn: true,
+    external: true,
+  },
+  {
+    href: 'https://www.youtube.com/@tatsuki-nakamura',
+    label: 'YouTube',
+    sublabel: '@tatsuki-nakamura',
+    langEn: true,
+    external: true,
+  },
+  {
+    href: 'https://www.linkedin.com/in/tatsuki-nakamura',
+    label: 'LinkedIn',
+    sublabel: 'in/tatsuki-nakamura',
+    langEn: true,
+    external: true,
+  },
+  {
+    href: 'https://www.instagram.com/tatsu97910/',
+    label: 'Instagram',
+    sublabel: '@tatsu97910',
+    langEn: true,
+    external: true,
+  },
+];
+
+const musicLinks: HubLink[] = [
+  {
+    href: 'https://musescore.com/user/114146375',
+    label: 'MuseScore',
+    sublabel: 'ピアノ小品・楽譜',
+    langEn: true,
+    external: true,
+  },
+  {
+    href: 'https://audio.com/tatsuki-nakamura',
+    label: 'audio.com',
+    sublabel: 'ピアノ小品・音源',
+    langEn: true,
+    external: true,
+  },
+];
+
+const portalUtilityLinks: HubLink[] = [
+  {
+    href: '/contact/',
+    label: '研究連絡・取材・引用確認',
+    sublabel: '/contact/',
+  },
+  {
+    href: '/support/',
+    label: '研究へのご支援について',
+    sublabel: '/support/',
+  },
+  {
+    href: '/life/',
+    label: '研究とは切り分けた日常の記録',
+    sublabel: '/life/',
+  },
+  {
+    href: '/',
+    label: '公式サイトトップへ戻る',
+    sublabel: '/',
+  },
+];
+---
+
+<PortalLayout
+  title="リンク一覧（Links）｜中村達希（Tatsuki Nakamura）"
+  description="中村達希（Tatsuki Nakamura）の公式研究サイト・CMA 理論定義書 v2.1.1・学術プロフィール・SNS の公式リンク一覧。"
+  canonicalUrl="https://tatsuki-nakamura.com/links/"
+  ogType="profile"
+  breadcrumbs={[
+    { name: "HOME", url: "https://tatsuki-nakamura.com/" },
+    { name: "Links", url: "https://tatsuki-nakamura.com/links/" }
+  ]}
+>
+  <div class="links-wrap" lang="ja">
+    <div class="links-column">
+      <!-- 1. 本人確認ヘッダー -->
+      <header class="links-profile">
+        <div class="links-profile-top">
+          <img
+            class="links-avatar"
+            src="/images/tatsuki-nakamura-profile.jpg"
+            alt="中村達希（Tatsuki Nakamura）"
+            width="76"
+            height="76"
+            loading="eager"
+            decoding="async"
+          />
+          <div class="links-identity">
+            <span class="links-ver-badge">参照定義：v2.1.1</span>
+            <h1 class="links-name">
+              中村達希<span class="links-name-en">（<span lang="en">Tatsuki Nakamura</span>）</span>
+            </h1>
+          </div>
+        </div>
+        <p class="links-bio">
+          独立研究者・当事者研究者｜複合的多層的虐待（CMA）フレームワーク提唱者（非診断の構造分析・<span lang="en">Experience ≠ Theory</span>）
+        </p>
+      </header>
+
+      <!-- 2. 最優先リンク（一次情報・研究） -->
+      <section class="links-group links-group--primary">
+        <h2 class="links-group-title">一次情報・研究</h2>
+        <ul class="links-list links-list--primary" role="list">
+          {primaryLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[
+                  'links-card',
+                  'links-card--primary',
+                  { 'links-card--highlight': item.highlight },
+                ]}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                <div class="links-card-body">
+                  <div class="links-card-heading">
+                    <strong class="links-card-title" lang={item.titleLangEn ? 'en' : undefined}>
+                      {item.title}
+                    </strong>
+                    <span class="links-card-tag" lang="en">{item.routeLabel}</span>
+                  </div>
+                  <span class="links-card-desc">{item.description}</span>
+                </div>
+                <span class="links-arrow" aria-hidden="true">
+                  {item.external ? '↗' : '→'}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 3. 学術プロフィール・コード -->
+      <section class="links-group">
+        <h2 class="links-group-title">学術プロフィール・コード</h2>
+        <ul class="links-list" role="list">
+          {academicLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="links-row"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="links-row-main">
+                  <strong class="links-row-label" lang={item.langEn ? 'en' : undefined}>
+                    {item.label}
+                  </strong>
+                  {item.sublabel && (
+                    <span class="links-row-sub" lang={item.sublabelLangEn ? 'en' : undefined}>
+                      {item.sublabel}
+                    </span>
+                  )}
+                </div>
+                <span class="links-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 4. 発信・SNS -->
+      <section class="links-group">
+        <h2 class="links-group-title">発信・SNS</h2>
+        <ul class="links-list" role="list">
+          {socialLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="links-row"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="links-row-main">
+                  <strong class="links-row-label" lang={item.langEn ? 'en' : undefined}>
+                    {item.label}
+                  </strong>
+                  {item.sublabel && (
+                    <span class="links-row-sub" lang="en">{item.sublabel}</span>
+                  )}
+                </div>
+                <span class="links-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 5. 制作・音楽（控えめなグループ） -->
+      <section class="links-group links-group--quiet">
+        <h2 class="links-group-title links-group-title--quiet">制作・音楽</h2>
+        <ul class="links-list links-list--quiet" role="list">
+          {musicLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="links-row links-row--quiet"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="links-row-main">
+                  <strong class="links-row-label" lang={item.langEn ? 'en' : undefined}>
+                    {item.label}
+                  </strong>
+                  {item.sublabel && (
+                    <span class="links-row-sub" lang={item.sublabelLangEn ? 'en' : undefined}>
+                      {item.sublabel}
+                    </span>
+                  )}
+                </div>
+                <span class="links-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 6. 窓口・支援・補足 -->
+      <section class="links-group">
+        <h2 class="links-group-title">窓口・支援・補足</h2>
+        <ul class="links-list" role="list">
+          {portalUtilityLinks.map((item) => (
+            <li>
+              <a href={item.href} class="links-row">
+                <div class="links-row-main">
+                  <strong class="links-row-label">{item.label}</strong>
+                  {item.sublabel && (
+                    <span class="links-row-sub" lang="en">{item.sublabel}</span>
+                  )}
+                </div>
+                <span class="links-arrow" aria-hidden="true">
+                  {item.href === '/' ? '←' : '→'}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</PortalLayout>
+
+<style>
+  .links-wrap {
+    width: 100%;
+    padding: clamp(24px, 4vw, 44px) 16px clamp(48px, 7vw, 76px);
+    display: flex;
+    justify-content: center;
+  }
+
+  .links-column {
+    width: 100%;
+    max-width: var(--width-prose, 640px);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* ── 1. 本人確認ヘッダー ── */
+  .links-profile {
+    background: var(--surface-pure);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 4vw, 28px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .links-profile-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .links-avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-paper);
+    flex-shrink: 0;
+  }
+
+  .links-identity {
+    min-inline-size: 0;
+  }
+
+  .links-ver-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--accent-gold-text);
+    background: var(--surface-accent-soft);
+    border: 1px solid var(--accent-gold-border);
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+  }
+
+  .links-name {
+    font-family: var(--font-serif);
+    font-size: clamp(1.28rem, 3.6vw, 1.55rem);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .links-name-en {
+    font-size: 0.86em;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .links-bio {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--ink-secondary);
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  /* ── セクション共通 ── */
+  .links-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .links-group-title {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    color: var(--ink-primary);
+    padding-left: 10px;
+    border-left: 3px solid var(--accent-gold);
+    letter-spacing: 0.03em;
+    text-wrap: balance;
+  }
+
+  .links-group-title--quiet {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    border-left-color: var(--border-warm);
+  }
+
+  .links-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .links-list--primary {
+    gap: 10px;
+  }
+
+  .links-list > li {
+    list-style: none;
+    text-wrap: pretty;
+  }
+
+  /* ── 2. 最優先リンク（一次情報・研究） ── */
+  .links-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    min-block-size: 56px;
+    padding: 14px 18px;
+    background: var(--surface-pure);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-gold);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--ink-body);
+    box-shadow: var(--shadow-card);
+    overflow-wrap: anywhere;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .links-card--highlight {
+    background: var(--surface-accent-soft);
+    border-color: var(--accent-gold-border);
+    border-left-color: var(--accent-gold);
+  }
+
+  .links-card:hover {
+    background: var(--surface-accent-soft);
+    border-color: var(--accent-gold);
+    transform: translateY(-1px);
+  }
+
+  .links-card-body {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .links-card-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+  }
+
+  .links-card-title {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink-primary);
+    overflow-wrap: break-word;
+  }
+
+  .links-card-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-gold-text);
+  }
+
+  .links-card-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    overflow-wrap: break-word;
+  }
+
+  /* ── 3〜6. 標準リンク行・控えめなリンク行 ── */
+  .links-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-block-size: 48px;
+    padding: 11px 16px;
+    background: var(--surface-pure);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--ink-body);
+    overflow-wrap: anywhere;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .links-row:hover {
+    background: var(--surface-accent-soft);
+    border-color: var(--accent-gold);
+  }
+
+  .links-row--quiet {
+    background: var(--surface-tint);
+    border-color: var(--border-subtle);
+    padding: 10px 16px;
+  }
+
+  .links-row-main {
+    min-inline-size: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    flex: 1;
+  }
+
+  .links-row-label {
+    font-size: 0.93rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink-primary);
+    overflow-wrap: break-word;
+  }
+
+  .links-row--quiet .links-row-label {
+    font-size: 0.89rem;
+    font-weight: 600;
+    color: var(--ink-body);
+  }
+
+  .links-row-sub {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .links-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--accent-gold-text);
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .links-row--quiet .links-arrow {
+    color: var(--ink-muted);
+  }
+
+  .links-row--quiet:hover .links-arrow {
+    color: var(--accent-gold-text);
+  }
+
+  .links-wrap a:focus-visible {
+    outline: 3px solid var(--accent-gold) !important;
+    outline-offset: 3px !important;
+  }
+
+  @media (max-width: 480px) {
+    .links-wrap {
+      padding: 18px 12px 44px;
+    }
+
+    .links-column {
+      gap: 24px;
+    }
+
+    .links-profile {
+      padding: 18px 16px;
+    }
+
+    .links-avatar {
+      width: 68px;
+      height: 68px;
+    }
+
+    .links-name-en {
+      display: block;
+      margin-top: 2px;
+    }
+
+    .links-card {
+      padding: 13px 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .links-card,
+    .links-row {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>
