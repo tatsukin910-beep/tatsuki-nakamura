@@ -1,6 +1,6 @@
 ---
 title: "Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1"
-description: "閉鎖環境における孤立・依存・正常化・制度的無応答の力学（Layer 01–04：環境維持層）、および長期的作用に伴う帰結としての身体・記憶の断片化（Layer 05：影響層）を整理した現行正本定義書（v2.1.1 / Concept DOI: 10.5281/zenodo.21876468）です。"
+description: "閉鎖環境における孤立・情報遮断／依存固定／正常化・ガスライティング／制度的無応答の力学（Layer 01–04：環境維持層）、および長期的作用に伴う帰結としての身体・記憶の断片化（Layer 05：影響層）を整理した現行正本定義書（v2.1.1 / Concept DOI: 10.5281/zenodo.21876468）です。"
 category: "Theory Definition"
 categoryBadge: "Theory Definition（現行正本）"
 version: "v2.1.1"
