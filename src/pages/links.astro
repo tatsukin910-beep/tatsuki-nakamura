@@ -22,31 +22,12 @@ interface HubLink {
 
 const primaryLinks: PrimaryLink[] = [
   {
-    href: '/framework/',
-    title: 'CMA 5層の役割と関係',
-    routeLabel: '/framework/',
-    description: '閉鎖環境が維持される構造を整理した解説',
-  },
-  {
     href: 'https://doi.org/10.5281/zenodo.24737914',
     title: 'CMA 理論定義書 v2.1.1',
     routeLabel: 'Zenodo / DOI',
     description: '公式理論定義の正本アーカイブ（10.5281/zenodo.24737914）',
     external: true,
     highlight: true,
-  },
-  {
-    href: '/research/',
-    title: '資料・研究アーカイブ',
-    routeLabel: '/research/',
-    description: '理論定義・研究方法論・DOI 一覧',
-  },
-  {
-    href: '/lab/',
-    title: 'Gemini AI Lab',
-    titleLangEn: true,
-    routeLabel: '/lab/',
-    description: 'CMA 5層モデルに基づく非診断的構造整理の実験環境',
   },
 ];
 
@@ -161,29 +142,6 @@ const musicLinks: HubLink[] = [
     external: true,
   },
 ];
-
-const portalUtilityLinks: HubLink[] = [
-  {
-    href: '/contact/',
-    label: '研究連絡・取材・引用確認',
-    sublabel: '/contact/',
-  },
-  {
-    href: '/support/',
-    label: '研究へのご支援について',
-    sublabel: '/support/',
-  },
-  {
-    href: '/life/',
-    label: '研究とは切り分けた日常の記録',
-    sublabel: '/life/',
-  },
-  {
-    href: '/',
-    label: '公式サイトトップへ戻る',
-    sublabel: '/',
-  },
-];
 ---
 
 <PortalLayout
@@ -220,11 +178,21 @@ const portalUtilityLinks: HubLink[] = [
         <p class="links-bio">
           独立研究者・当事者研究者｜複合的多層的虐待（CMA）フレームワーク提唱者（非診断の構造分析・<span lang="en">Experience ≠ Theory</span>）
         </p>
+        <p class="links-card-desc">
+          CMA理論の定義書と、公式アカウントの一覧です。
+        </p>
       </header>
 
-      <!-- 2. 最優先リンク（一次情報・研究） -->
+      <a href="/" class="links-row">
+        <div class="links-row-main">
+          <strong class="links-row-label">公式サイトへ</strong>
+        </div>
+        <span class="links-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- 2. 最優先リンク（一次情報） -->
       <section class="links-group links-group--primary">
-        <h2 class="links-group-title">一次情報・研究</h2>
+        <h2 class="links-group-title">一次情報</h2>
         <ul class="links-list links-list--primary" role="list">
           {primaryLinks.map((item) => (
             <li>
@@ -335,28 +303,6 @@ const portalUtilityLinks: HubLink[] = [
                   )}
                 </div>
                 <span class="links-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <!-- 6. 窓口・支援・補足 -->
-      <section class="links-group">
-        <h2 class="links-group-title">窓口・支援・補足</h2>
-        <ul class="links-list" role="list">
-          {portalUtilityLinks.map((item) => (
-            <li>
-              <a href={item.href} class="links-row">
-                <div class="links-row-main">
-                  <strong class="links-row-label">{item.label}</strong>
-                  {item.sublabel && (
-                    <span class="links-row-sub" lang="en">{item.sublabel}</span>
-                  )}
-                </div>
-                <span class="links-arrow" aria-hidden="true">
-                  {item.href === '/' ? '←' : '→'}
-                </span>
               </a>
             </li>
           ))}
