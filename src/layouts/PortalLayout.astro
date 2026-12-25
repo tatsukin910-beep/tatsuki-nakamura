@@ -1,22 +1,26 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import StructuredData from '../components/StructuredData.astro';
+import StructuredData, {
+  type StructuredDataPageType,
+} from '../components/StructuredData.astro';
 
 interface BreadcrumbItem {
   name: string;
   url: string;
 }
 
-interface Props {
+export interface Props {
   title: string;
   description: string;
   robots?: string;
   canonicalUrl?: string;
   dateModified?: string;
+  dateCreated?: string;
   ogType?: "website" | "article" | "profile";
   ogImage?: string;
   ogImageAlt?: string;
+  pageType?: StructuredDataPageType;
   breadcrumbs?: BreadcrumbItem[];
   includeFaq?: boolean;
   homeHref?: string;
@@ -32,14 +36,12 @@ const {
   description,
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   canonicalUrl = new URL(normalizedPath, siteOrigin).toString(),
-  dateModified = "2026-12-20T00:00:00+09:00",
-  ogType = "article",
+  dateModified = "2026-12-24",
+  dateCreated,
+  ogType = "website",
   ogImage = "/images/og-default.png",
   ogImageAlt = "中村達希 公式研究サイト｜複合的多層的虐待（CMA）の構造分析",
-  breadcrumbs = [
-    { name: "HOME", url: "https://tatsuki-nakamura.com/" }
-  ],
-  includeFaq = false,
+  pageType = "default",
   homeHref = "/"
 } = Astro.props;
 
@@ -69,7 +71,7 @@ const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
 
   <!-- OGP / SNS Share -->
-  <meta property="og:site_name" content="中村達希 公式研究サイト｜CMA">
+  <meta property="og:site_name" content="中村達希 公式研究サイト">
   <meta property="og:type" content={ogType}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
@@ -90,12 +92,12 @@ const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
   <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/style.css">
   <StructuredData
-    pageTitle={title}
-    pageDescription={description}
-    pageUrl={canonicalUrl}
+    pageType={pageType}
+    title={title}
+    description={description}
+    canonicalUrl={canonicalUrl}
     dateModified={dateModified}
-    breadcrumbs={breadcrumbs}
-    includeFaq={includeFaq}
+    dateCreated={dateCreated}
   />
   <slot name="head" />
 </head>
