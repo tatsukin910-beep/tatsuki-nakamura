@@ -38,7 +38,7 @@
   - AI Agent Architecture（AIエージェント設計）
   - Humanitarian Technology（人道支援テクノロジー）
   - Lived Experience Research（当事者研究）
-  - Institutional Non-Response（制度的無応答）
+  - Institutional Non-Responsiveness（制度的無応答）
   - Disability Studies / Affect Regulation
 - **受賞・採択**:
   - IFRC Limitless 2026 Youth Innovation Academy (Phase 2 Cohort / 日本赤十字社支援)
@@ -102,7 +102,7 @@
    生活資源、情報、承認などを特定の主体や環境に依存せざるを得ず、自力での離脱や選択肢の確保が困難になる構造。
 3. **Layer 3: 正常化・ガスライティング（Normalization & Gaslighting）**
    不当な扱いが「当たり前」「当然のルール」とされ、違和感や認識を否定されることを通じて、問題を問題として認識しにくくなる構造。
-4. **Layer 4: 制度的無応答（Institutional Non-Response）**
+4. **Layer 4: 制度的無応答（Institutional Non-Responsiveness）**
    外部の機関や支援制度による応答が十分に機能せず、結果として既存の閉鎖環境の持続に関与してしまう状況。
 
 ### 影響層・長期的作用の帰結（Layer 5 / Stabilization & Consequence）
