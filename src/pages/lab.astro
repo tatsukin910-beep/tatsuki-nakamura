@@ -121,24 +121,15 @@ import PortalLayout from '../layouts/PortalLayout.astro';
             ></textarea>
             <span class="lab-char-count" data-for="lab-cma-text"></span>
           </div>
-          <div class="lab-row-2">
-            <div class="lab-field">
-              <label for="lab-cma-focus">着目したい観点（任意・最大 500 文字）</label>
-              <input
-                id="lab-cma-focus"
-                type="text"
-                maxlength="500"
-                placeholder="例: L1（孤立）と L4（制度的無応答）の連動"
-              />
-              <span class="lab-char-count" data-for="lab-cma-focus"></span>
-            </div>
-            <div class="lab-field">
-              <label for="lab-cma-temp">Temperature</label>
-              <div class="lab-range-wrap">
-                <input id="lab-cma-temp" type="range" min="0" max="2" step="0.1" value="0.2" />
-                <span id="lab-cma-temp-val" class="lab-range-val">0.2</span>
-              </div>
-            </div>
+          <div class="lab-field">
+            <label for="lab-cma-focus">着目したい観点（任意・最大 500 文字）</label>
+            <input
+              id="lab-cma-focus"
+              type="text"
+              maxlength="500"
+              placeholder="例: L1（孤立）と L4（制度的無応答）の連動"
+            />
+            <span class="lab-char-count" data-for="lab-cma-focus"></span>
           </div>
           <div class="lab-actions">
             <button type="submit" class="lab-btn-primary" id="lab-cma-submit">CMA 構造整理を実行</button>
@@ -199,24 +190,15 @@ import PortalLayout from '../layouts/PortalLayout.astro';
             ></textarea>
             <span class="lab-char-count" data-for="lab-chat-prompt"></span>
           </div>
-          <div class="lab-row-2">
-            <div class="lab-field">
-              <label for="lab-chat-system">System Instruction（任意・最大 2,000 文字）</label>
-              <input
-                id="lab-chat-system"
-                type="text"
-                maxlength="2000"
-                placeholder="例: 簡潔かつ丁寧に答えてください"
-              />
-              <span class="lab-char-count" data-for="lab-chat-system"></span>
-            </div>
-            <div class="lab-field">
-              <label for="lab-chat-temp">Temperature</label>
-              <div class="lab-range-wrap">
-                <input id="lab-chat-temp" type="range" min="0" max="2" step="0.1" value="0.7" />
-                <span id="lab-chat-temp-val" class="lab-range-val">0.7</span>
-              </div>
-            </div>
+          <div class="lab-field">
+            <label for="lab-chat-system">System Instruction（任意・最大 2,000 文字）</label>
+            <input
+              id="lab-chat-system"
+              type="text"
+              maxlength="2000"
+              placeholder="例: 簡潔かつ丁寧に答えてください"
+            />
+            <span class="lab-char-count" data-for="lab-chat-system"></span>
           </div>
           <div class="lab-actions">
             <button type="submit" class="lab-btn-primary" id="lab-chat-submit">送信する</button>
@@ -245,21 +227,12 @@ import PortalLayout from '../layouts/PortalLayout.astro';
             ></textarea>
             <span class="lab-char-count" data-for="lab-sum-text"></span>
           </div>
-          <div class="lab-row-2">
-            <div class="lab-field">
-              <label for="lab-sum-lang">出力言語</label>
-              <select id="lab-sum-lang">
-                <option value="ja" selected>日本語 (ja)</option>
-                <option value="en">English (en)</option>
-              </select>
-            </div>
-            <div class="lab-field">
-              <label for="lab-sum-temp">Temperature</label>
-              <div class="lab-range-wrap">
-                <input id="lab-sum-temp" type="range" min="0" max="2" step="0.1" value="0.2" />
-                <span id="lab-sum-temp-val" class="lab-range-val">0.2</span>
-              </div>
-            </div>
+          <div class="lab-field">
+            <label for="lab-sum-lang">出力言語</label>
+            <select id="lab-sum-lang">
+              <option value="ja" selected>日本語 (ja)</option>
+              <option value="en">English (en)</option>
+            </select>
           </div>
           <div class="lab-actions">
             <button type="submit" class="lab-btn-primary" id="lab-sum-submit">構造化要約を実行</button>
@@ -453,19 +426,6 @@ import PortalLayout from '../layouts/PortalLayout.astro';
       });
     });
 
-    // Temperature 表示同期
-    [
-      ["lab-cma-temp", "lab-cma-temp-val"],
-      ["lab-chat-temp", "lab-chat-temp-val"],
-      ["lab-sum-temp", "lab-sum-temp-val"],
-    ].forEach(function (pair) {
-      var input = document.getElementById(pair[0]);
-      var label = document.getElementById(pair[1]);
-      if (input && label) {
-        input.addEventListener("input", function () { label.textContent = input.value; });
-      }
-    });
-
     // CMA Analyze
     document.getElementById("lab-cma-form").addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -482,7 +442,6 @@ import PortalLayout from '../layouts/PortalLayout.astro';
       try {
         var payload = {
           text: document.getElementById("lab-cma-text").value,
-          temperature: Number(document.getElementById("lab-cma-temp").value),
         };
         var focus = document.getElementById("lab-cma-focus").value.trim();
         if (focus) payload.focus = focus;
@@ -527,7 +486,6 @@ import PortalLayout from '../layouts/PortalLayout.astro';
       try {
         var payload = {
           prompt: document.getElementById("lab-chat-prompt").value,
-          temperature: Number(document.getElementById("lab-chat-temp").value),
         };
         var sys = document.getElementById("lab-chat-system").value.trim();
         if (sys) payload.system_instruction = sys;
@@ -563,7 +521,6 @@ import PortalLayout from '../layouts/PortalLayout.astro';
         var payload = {
           text: document.getElementById("lab-sum-text").value,
           language: document.getElementById("lab-sum-lang").value,
-          temperature: Number(document.getElementById("lab-sum-temp").value),
         };
         var out = await postJson("/summarize", payload);
         var r = out.data && out.data.result;
@@ -695,16 +652,9 @@ import PortalLayout from '../layouts/PortalLayout.astro';
     gap: 12px;
   }
 
-  .lab-row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-
   @media (max-width: 640px) {
     .lab-card { padding: 1.25rem; }
-    .lab-settings-grid,
-    .lab-row-2 { grid-template-columns: 1fr; }
+    .lab-settings-grid { grid-template-columns: 1fr; }
   }
 
   .lab-field {
@@ -803,25 +753,6 @@ import PortalLayout from '../layouts/PortalLayout.astro';
     inset: auto 0 0;
     border-block-end: 3px solid var(--cma-gold);
     border-radius: 0 0 8px 8px;
-  }
-
-  .lab-range-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-top: 0.35rem;
-  }
-
-  .lab-range-wrap input[type="range"] {
-    flex: 1;
-  }
-
-  .lab-range-val {
-    min-width: 34px;
-    text-align: right;
-    font-family: var(--font-mono);
-    font-size: 0.88rem;
-    color: var(--cma-secondary);
   }
 
   .lab-actions {
