@@ -24,6 +24,9 @@ export interface Props {
   breadcrumbs?: BreadcrumbItem[];
   includeFaq?: boolean;
   homeHref?: string;
+  standalone?: boolean;
+  hideHeader?: boolean;
+  hideFooter?: boolean;
 }
 
 const siteOrigin = Astro.site ?? "https://tatsuki-nakamura.com";
@@ -42,8 +45,14 @@ const {
   ogImage = "/images/og-default.png",
   ogImageAlt = "中村達希 公式研究サイト｜複合的多層的虐待（CMA）の構造分析",
   pageType = "default",
-  homeHref = "/"
+  homeHref = "/",
+  standalone = false,
+  hideHeader = false,
+  hideFooter = false
 } = Astro.props;
+
+const showHeader = !(standalone || hideHeader);
+const showFooter = !(standalone || hideFooter);
 
 const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
 ---
@@ -107,12 +116,12 @@ const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip-link" href="#content">本文へ進む</a>
-  <div id="home" class="cma-home-root">
-    <Header homeHref={homeHref} />
+  <div id="home" class:list={["cma-home-root", { "cma-standalone-root": standalone }]}>
+    {showHeader && <Header homeHref={homeHref} />}
     <main id="content">
       <slot />
     </main>
-    <Footer />
+    {showFooter ? <Footer /> : <slot name="footer" />}
   </div>
 
   <script is:inline>

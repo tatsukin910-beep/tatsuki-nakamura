@@ -17,7 +17,7 @@ interface HubLink {
   sublabel?: string;
   langEn?: boolean;
   sublabelLangEn?: boolean;
-  external?: boolean;
+  relMe?: boolean;
 }
 
 const primaryLinks: PrimaryLink[] = [
@@ -29,6 +29,13 @@ const primaryLinks: PrimaryLink[] = [
     external: true,
     highlight: true,
   },
+  {
+    href: '/',
+    title: '公式サイト（CMA 研究ポータル）',
+    routeLabel: 'tatsuki-nakamura.com',
+    description: '5層構造モデル（Framework）・DOIアーカイブ（Research）・研究者プロフィール',
+    external: false,
+  },
 ];
 
 const academicLinks: HubLink[] = [
@@ -38,14 +45,14 @@ const academicLinks: HubLink[] = [
     sublabel: '0009-0004-9696-7896',
     langEn: true,
     sublabelLangEn: true,
-    external: true,
+    relMe: true,
   },
   {
     href: 'https://scholar.google.com/citations?user=NcwwIIwAAAAJ',
     label: 'Google Scholar',
     sublabel: '学術引用プロフィール',
     langEn: true,
-    external: true,
+    relMe: true,
   },
   {
     href: 'https://github.com/tatsukin910-beep/cma-theory-core',
@@ -53,7 +60,6 @@ const academicLinks: HubLink[] = [
     sublabel: 'cma-theory-core',
     langEn: true,
     sublabelLangEn: true,
-    external: true,
   },
   {
     href: 'https://tatsu97910.academia.edu/',
@@ -61,7 +67,7 @@ const academicLinks: HubLink[] = [
     sublabel: 'tatsu97910.academia.edu',
     langEn: true,
     sublabelLangEn: true,
-    external: true,
+    relMe: true,
   },
   {
     href: 'https://paperlens.science/app/profile/tatsu97910',
@@ -69,22 +75,14 @@ const academicLinks: HubLink[] = [
     sublabel: '@tatsu97910',
     langEn: true,
     sublabelLangEn: true,
-    external: true,
-  },
-  {
-    href: 'https://g.dev/tatsukinakamura',
-    label: 'Google Developers',
-    sublabel: 'g.dev/tatsukinakamura',
-    langEn: true,
-    sublabelLangEn: true,
-    external: true,
+    relMe: true,
   },
   {
     href: 'https://tayo.jp/users/01KSZKVJV1J84SDB73DHN6CAX0',
     label: 'Tayo',
     sublabel: '研究者プロフィール',
     langEn: true,
-    external: true,
+    relMe: true,
   },
 ];
 
@@ -94,53 +92,72 @@ const socialLinks: HubLink[] = [
     label: 'note',
     sublabel: '@tatsu97910',
     langEn: true,
-    external: true,
+    sublabelLangEn: true,
+    relMe: true,
   },
   {
     href: 'https://x.com/tatsu97910',
     label: 'X',
     sublabel: '@tatsu97910',
     langEn: true,
-    external: true,
+    sublabelLangEn: true,
+    relMe: true,
   },
   {
     href: 'https://www.youtube.com/@tatsuki-nakamura',
     label: 'YouTube',
     sublabel: '@tatsuki-nakamura',
     langEn: true,
-    external: true,
+    sublabelLangEn: true,
+    relMe: true,
   },
   {
     href: 'https://www.linkedin.com/in/tatsuki-nakamura',
     label: 'LinkedIn',
     sublabel: 'in/tatsuki-nakamura',
     langEn: true,
-    external: true,
+    sublabelLangEn: true,
+    relMe: true,
   },
   {
     href: 'https://www.instagram.com/tatsu97910/',
     label: 'Instagram',
     sublabel: '@tatsu97910',
     langEn: true,
-    external: true,
+    sublabelLangEn: true,
+    relMe: true,
   },
 ];
 
-const musicLinks: HubLink[] = [
+const creativeLinks: HubLink[] = [
+  {
+    href: 'https://g.dev/tatsukinakamura',
+    label: 'Google Developers',
+    sublabel: 'g.dev/tatsukinakamura',
+    langEn: true,
+    sublabelLangEn: true,
+    relMe: true,
+  },
   {
     href: 'https://musescore.com/user/114146375',
     label: 'MuseScore',
     sublabel: 'ピアノ小品・楽譜',
     langEn: true,
-    external: true,
+    relMe: true,
   },
   {
     href: 'https://audio.com/tatsuki-nakamura',
     label: 'audio.com',
     sublabel: 'ピアノ小品・音源',
     langEn: true,
-    external: true,
+    relMe: true,
   },
+];
+
+const jumpAnchors = [
+  { href: '#academic', label: '学術・コード' },
+  { href: '#social', label: '発信・SNS' },
+  { href: '#creative', label: '開発・音楽' },
 ];
 ---
 
@@ -148,7 +165,9 @@ const musicLinks: HubLink[] = [
   title="リンク一覧（Links）｜中村達希（Tatsuki Nakamura）"
   description="中村達希（Tatsuki Nakamura）の公式研究サイト・CMA 理論定義書 v2.1.1・学術プロフィール・SNS の公式リンク一覧。"
   canonicalUrl="https://tatsuki-nakamura.com/links/"
+  dateModified="2026-12-27"
   ogType="profile"
+  standalone={true}
   breadcrumbs={[
     { name: "HOME", url: "https://tatsuki-nakamura.com/" },
     { name: "Links", url: "https://tatsuki-nakamura.com/links/" }
@@ -156,7 +175,7 @@ const musicLinks: HubLink[] = [
 >
   <div class="links-wrap" lang="ja">
     <div class="links-column">
-      <!-- 1. 本人確認ヘッダー -->
+      <!-- 1. プロフィールカード（右上に白黒反転ボタン） -->
       <header class="links-profile">
         <div class="links-profile-top">
           <img
@@ -169,7 +188,18 @@ const musicLinks: HubLink[] = [
             decoding="async"
           />
           <div class="links-identity">
-            <span class="links-ver-badge">参照定義：v2.1.1</span>
+            <div class="links-identity-row">
+              <span class="links-ver-badge">参照定義：v2.1.1</span>
+              <button
+                type="button"
+                id="contrast-toggle"
+                class="links-contrast-btn"
+                aria-pressed="false"
+              >
+                白黒反転
+              </button>
+            </div>
+            <p id="theme-status" class="visually-hidden" aria-live="polite"></p>
             <h1 class="links-name">
               中村達希<span class="links-name-en">（<span lang="en">Tatsuki Nakamura</span>）</span>
             </h1>
@@ -178,21 +208,18 @@ const musicLinks: HubLink[] = [
         <p class="links-bio">
           独立研究者・当事者研究者｜複合的多層的虐待（CMA）フレームワーク提唱者（非診断の構造分析・<span lang="en">Experience ≠ Theory</span>）
         </p>
-        <p class="links-card-desc">
-          CMA理論の定義書と、公式アカウントの一覧です。
-        </p>
       </header>
 
-      <a href="/" class="links-row">
-        <div class="links-row-main">
-          <strong class="links-row-label">公式サイトへ</strong>
-        </div>
-        <span class="links-arrow" aria-hidden="true">→</span>
-      </a>
+      <!-- 2. ページ内アンカー（JS不要・3チップ） -->
+      <nav class="links-anchor-nav" aria-label="カテゴリへ移動">
+        {jumpAnchors.map((anchor) => (
+          <a href={anchor.href} class="links-chip">{anchor.label}</a>
+        ))}
+      </nav>
 
-      <!-- 2. 最優先リンク（一次情報） -->
-      <section class="links-group links-group--primary">
-        <h2 class="links-group-title">一次情報</h2>
+      <!-- 3. 最優先（一次情報・公式サイト） -->
+      <section id="primary" class="links-group links-group--primary" aria-labelledby="heading-primary">
+        <h2 id="heading-primary" class="links-group-title">最優先</h2>
         <ul class="links-list links-list--primary" role="list">
           {primaryLinks.map((item) => (
             <li>
@@ -224,9 +251,9 @@ const musicLinks: HubLink[] = [
         </ul>
       </section>
 
-      <!-- 3. 学術プロフィール・コード -->
-      <section class="links-group">
-        <h2 class="links-group-title">学術プロフィール・コード</h2>
+      <!-- 4. 学術・コード -->
+      <section id="academic" class="links-group" aria-labelledby="heading-academic">
+        <h2 id="heading-academic" class="links-group-title">学術・コード</h2>
         <ul class="links-list" role="list">
           {academicLinks.map((item) => (
             <li>
@@ -234,7 +261,7 @@ const musicLinks: HubLink[] = [
                 href={item.href}
                 class="links-row"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={item.relMe ? 'me noopener noreferrer' : 'noopener noreferrer'}
               >
                 <div class="links-row-main">
                   <strong class="links-row-label" lang={item.langEn ? 'en' : undefined}>
@@ -253,9 +280,9 @@ const musicLinks: HubLink[] = [
         </ul>
       </section>
 
-      <!-- 4. 発信・SNS -->
-      <section class="links-group">
-        <h2 class="links-group-title">発信・SNS</h2>
+      <!-- 5. 発信・SNS -->
+      <section id="social" class="links-group" aria-labelledby="heading-social">
+        <h2 id="heading-social" class="links-group-title">発信・SNS</h2>
         <ul class="links-list" role="list">
           {socialLinks.map((item) => (
             <li>
@@ -263,14 +290,16 @@ const musicLinks: HubLink[] = [
                 href={item.href}
                 class="links-row"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={item.relMe ? 'me noopener noreferrer' : 'noopener noreferrer'}
               >
                 <div class="links-row-main">
                   <strong class="links-row-label" lang={item.langEn ? 'en' : undefined}>
                     {item.label}
                   </strong>
                   {item.sublabel && (
-                    <span class="links-row-sub" lang="en">{item.sublabel}</span>
+                    <span class="links-row-sub" lang={item.sublabelLangEn ? 'en' : undefined}>
+                      {item.sublabel}
+                    </span>
                   )}
                 </div>
                 <span class="links-arrow" aria-hidden="true">↗</span>
@@ -280,17 +309,17 @@ const musicLinks: HubLink[] = [
         </ul>
       </section>
 
-      <!-- 5. 制作・音楽（控えめなグループ） -->
-      <section class="links-group links-group--quiet">
-        <h2 class="links-group-title links-group-title--quiet">制作・音楽</h2>
+      <!-- 6. 開発・制作・音楽（控えめ表示） -->
+      <section id="creative" class="links-group links-group--quiet" aria-labelledby="heading-creative">
+        <h2 id="heading-creative" class="links-group-title links-group-title--quiet">開発・制作・音楽</h2>
         <ul class="links-list links-list--quiet" role="list">
-          {musicLinks.map((item) => (
+          {creativeLinks.map((item) => (
             <li>
               <a
                 href={item.href}
                 class="links-row links-row--quiet"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={item.relMe ? 'me noopener noreferrer' : 'noopener noreferrer'}
               >
                 <div class="links-row-main">
                   <strong class="links-row-label" lang={item.langEn ? 'en' : undefined}>
@@ -310,12 +339,30 @@ const musicLinks: HubLink[] = [
       </section>
     </div>
   </div>
+
+  <footer slot="footer" class="links-footer" role="contentinfo" lang="ja">
+    <div class="links-footer-inner">
+      <nav class="links-footer-nav" aria-label="フッターナビゲーション">
+        <a href="/">公式サイトへ戻る</a>
+        <span aria-hidden="true">·</span>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <p class="links-footer-meta">
+        <span lang="en">&copy; Tatsuki Nakamura</span>
+        <span aria-hidden="true">·</span>
+        <span lang="en">ORCID:</span>
+        <a href="https://orcid.org/0009-0004-9696-7896" target="_blank" rel="me noopener noreferrer" lang="en">
+          0009-0004-9696-7896
+        </a>
+      </p>
+    </div>
+  </footer>
 </PortalLayout>
 
 <style>
   .links-wrap {
     width: 100%;
-    padding: clamp(24px, 4vw, 44px) 16px clamp(48px, 7vw, 76px);
+    padding: clamp(20px, 4vw, 36px) 16px clamp(32px, 5vw, 48px);
     display: flex;
     justify-content: center;
   }
@@ -323,12 +370,13 @@ const musicLinks: HubLink[] = [
   .links-column {
     width: 100%;
     max-width: var(--width-prose, 640px);
+    min-inline-size: 0;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 24px;
   }
 
-  /* ── 1. 本人確認ヘッダー ── */
+  /* ── 1. プロフィールカード & 反転ボタン ── */
   .links-profile {
     background: var(--surface-pure);
     border: 1px solid var(--border-subtle);
@@ -355,7 +403,16 @@ const musicLinks: HubLink[] = [
   }
 
   .links-identity {
+    flex: 1;
     min-inline-size: 0;
+  }
+
+  .links-identity-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
   }
 
   .links-ver-badge {
@@ -370,6 +427,53 @@ const musicLinks: HubLink[] = [
     padding: 3px 9px;
     border-radius: var(--radius-sm);
     margin-bottom: 6px;
+  }
+
+  .links-identity-row .links-ver-badge {
+    margin-bottom: 0;
+  }
+
+  .links-contrast-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 2px 10px;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: var(--surface-pure);
+    border: 1px solid var(--border-subtle);
+    border-radius: 9999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.16s, border-color 0.16s, color 0.16s;
+  }
+
+  /* 見た目30pxのままタップ領域を上下左右へ広げる */
+  .links-contrast-btn::before {
+    content: "";
+    position: absolute;
+    inset: -7px -6px;
+  }
+
+  .links-contrast-btn:hover {
+    background: var(--surface-accent-soft);
+    border-color: var(--accent-gold-border);
+    color: var(--ink-primary);
+  }
+
+  .links-contrast-btn[aria-pressed="true"] {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+  }
+
+  .links-contrast-btn:focus-visible {
+    outline: 3px solid var(--accent-gold);
+    outline-offset: 3px;
   }
 
   .links-name {
@@ -397,11 +501,59 @@ const musicLinks: HubLink[] = [
     text-wrap: pretty;
   }
 
+  /* ── ページ内アンカーチップ ── */
+  .links-anchor-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-inline-size: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-block: 2px;
+  }
+
+  .links-anchor-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .links-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: var(--surface-tint);
+    border: 1px solid var(--border-subtle);
+    border-radius: 9999px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.16s, border-color 0.16s, color 0.16s;
+  }
+
+  .links-chip:hover {
+    background: var(--surface-accent-soft);
+    border-color: var(--accent-gold-border);
+    color: var(--ink-primary);
+  }
+
+  .links-chip:focus-visible {
+    outline: 3px solid var(--accent-gold) !important;
+    outline-offset: 3px !important;
+  }
+
   /* ── セクション共通 ── */
   .links-group {
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+
+  .links-group[id] {
+    scroll-margin-top: 20px;
   }
 
   .links-group-title {
@@ -439,7 +591,7 @@ const musicLinks: HubLink[] = [
     text-wrap: pretty;
   }
 
-  /* ── 2. 最優先リンク（一次情報・研究） ── */
+  /* ── 2. 最優先リンク ── */
   .links-card {
     display: flex;
     align-items: center;
@@ -508,7 +660,7 @@ const musicLinks: HubLink[] = [
     overflow-wrap: break-word;
   }
 
-  /* ── 3〜6. 標準リンク行・控えめなリンク行 ── */
+  /* ── 3〜5. 標準リンク行・控えめなリンク行 ── */
   .links-row {
     display: flex;
     align-items: center;
@@ -585,18 +737,81 @@ const musicLinks: HubLink[] = [
     color: var(--accent-gold-text);
   }
 
-  .links-wrap a:focus-visible {
+  /* ── 最小限フッター ── */
+  .links-footer {
+    width: 100%;
+    padding: 0 16px clamp(32px, 5vw, 48px);
+    display: flex;
+    justify-content: center;
+  }
+
+  .links-footer-inner {
+    width: 100%;
+    max-width: var(--width-prose, 640px);
+    padding-top: 18px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .links-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .links-footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 2px;
+    color: var(--ink-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .links-footer-nav a:hover {
+    color: var(--accent-gold-text);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .links-footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .links-footer-meta a {
+    color: var(--accent-gold-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .links-wrap a:focus-visible,
+  .links-wrap button:focus-visible,
+  .links-footer a:focus-visible {
     outline: 3px solid var(--accent-gold) !important;
     outline-offset: 3px !important;
   }
 
   @media (max-width: 480px) {
     .links-wrap {
-      padding: 18px 12px 44px;
+      padding: 14px 12px 28px;
     }
 
     .links-column {
-      gap: 24px;
+      gap: 20px;
     }
 
     .links-profile {
@@ -616,9 +831,27 @@ const musicLinks: HubLink[] = [
     .links-card {
       padding: 13px 15px;
     }
+
+    .links-footer {
+      padding: 0 12px 32px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .links-profile-top {
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html) {
+      scroll-behavior: smooth;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .links-contrast-btn,
+    .links-chip,
     .links-card,
     .links-row {
       transition: none !important;
