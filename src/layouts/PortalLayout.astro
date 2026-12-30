@@ -121,7 +121,7 @@ const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
     <main id="content">
       <slot />
     </main>
-    {showFooter ? <Footer /> : <slot name="footer" />}
+    {showFooter ? <Footer dateModified={dateModified} /> : <slot name="footer" />}
   </div>
 
   <script is:inline>
