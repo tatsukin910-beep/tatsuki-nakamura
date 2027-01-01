@@ -1,5 +1,5 @@
 ---
-// Common portal footer (Colophon / License / Scope Note)
+// Common portal footer (v3.1 Unified Editorial Colophon / License / Scope Note / GMO Seals)
 export interface Props {
   dateModified?: string;
 }
@@ -7,31 +7,55 @@ export interface Props {
 const { dateModified = "2026-12-24" } = Astro.props;
 ---
 
-<footer class="cma-portal-footer" role="contentinfo">
-  <div class="cma-portal-footer-inner">
-    <nav class="cma-footer-links" aria-label="補助ナビゲーション">
-      <a href="/contact/">Contact</a>
-      <span aria-hidden="true">·</span>
-      <a href="/support/">Support</a>
-      <span aria-hidden="true">·</span>
-      <a href="/life/">日常の記録</a>
+<footer class="cma-editorial-footer" role="contentinfo">
+  <div class="wrap cma-editorial-footer-inner">
+    <section class="shiori" aria-labelledby="shiori-heading">
+      <h2 id="shiori-heading">このサイトのしおり</h2>
+      <p>
+        ここは、研究を静かに育て、日々の暮らしを少しずつ残す場所です。<br />
+        経験と理論を区別しながら、必要な言葉を、必要なときに残していきます。
+      </p>
+      <p>
+        広げることより、整えること。<br />
+        更新を急ぐことより、大切なものを守ること。<br />
+        自分のペースで、長く続けられる場所を目指しています。
+      </p>
+    </section>
+    <div class="life-entry">
+      <a href="/life/">日常の記録を読む <span aria-hidden="true">→</span></a>
+      <p><span>研究を離れて、</span><span>日々のことを綴ります。</span></p>
+    </div>
+    <nav class="links" aria-label="フッターナビゲーション">
+      <a href="/contact/">研究連絡・取材</a>
+      <a href="#top">ページ上部へ ↑</a>
     </nav>
-    <p>
+    <details class="footer-extra">
+      <summary>支援・外部リンク</summary>
+      <div class="links">
+        <a href="/support/">研究を支援する（任意）</a>
+        <a href="/links/">外部リンク集</a>
+      </div>
+    </details>
+    <p>本研究は、個人の診断や重症度の点数化を目的としていません。</p>
+    <p lang="en" class="license">
       <strong>License:</strong> Unless otherwise noted, official CMA theoretical texts and specifications are licensed under{" "}
       <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
         Creative Commons Attribution 4.0 International (CC BY 4.0)
       </a>.
     </p>
-    <p>
+    <p lang="en">
       <strong>Scope Note:</strong> CMA is a non-diagnostic structural analysis framework. Lived experience serves as the empirical starting point, not the model itself.
     </p>
-    <div class="cma-footer-bottom">
-      <p class="cma-portal-footer-meta">
-        ORCID: <a href="https://orcid.org/0009-0004-9696-7896" target="_blank" rel="noopener noreferrer">0009-0004-9696-7896</a>{" "}
-        | 文化庁登録 第41365号の1
-        | 参照定義：<a href="https://doi.org/10.5281/zenodo.24737914" target="_blank" rel="noopener noreferrer">Theory Definition v2.1.1</a>
-        <br />
-        Site Founded: 2026-06-12 | Last Revised: {dateModified}
+    <div class="meta">
+      <span>© 2026 Tatsuki Nakamura</span>
+      <a href="https://doi.org/10.5281/zenodo.24737914" target="_blank" rel="noopener noreferrer">Theory Definition v2.1.1</a>
+      <a href="https://orcid.org/0009-0004-9696-7896" target="_blank" rel="noopener noreferrer">ORCID 0009-0004-9696-7896</a>
+      <span>文化庁登録 第41365号の1</span>
+    </div>
+    <div class="cma-footer-bottom cma-editorial-footer-bottom">
+      <p class="dates" lang="en">
+        <span>Site Founded: <time datetime="2026-06-12">2026-06-12</time></span>
+        <span>Last Revised: <time datetime={dateModified}>{dateModified}</time></span>
       </p>
       <div class="cma-footer-seal" aria-label="セキュリティ サイトシール">
         <div class="cma-footer-seal-item" style="display:flex; flex-wrap:wrap; align-items:center; gap:20px;">
@@ -97,39 +121,63 @@ const { dateModified = "2026-12-24" } = Astro.props;
 </footer>
 
 <style>
-  .cma-footer-links {
+  .cma-editorial-footer {
+    border-top: 1px solid var(--line);
+    padding: 36px 0 44px;
+    color: var(--sub);
+    font-size: 1rem;
+  }
+  :global(.resource) + .cma-editorial-footer {
+    border-top: 0;
+  }
+  .cma-editorial-footer .links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.86rem;
-    color: var(--ink-muted);
+    gap: 6px 22px;
+    color: var(--ink);
+    font-weight: 550;
+    font-size: calc(1rem + 2px);
   }
-  .cma-footer-links a {
+  .cma-editorial-footer .links a,
+  .cma-editorial-footer .meta a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 4px 2px;
-    color: var(--ink-secondary);
-    text-decoration: none;
-    font-weight: 600;
+    min-width: 44px;
+    max-width: 100%;
   }
-  .cma-footer-links a:hover {
-    color: var(--accent-gold-text);
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+  .cma-editorial-footer .license a {
+    display: inline;
+    line-height: 1.7;
+    padding-block: 10px;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cma-editorial-footer .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px 24px;
+  }
+  .cma-editorial-footer p {
+    margin-top: 8px;
   }
   .cma-footer-bottom {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
+    margin-top: 16px;
   }
-  .cma-footer-bottom .cma-portal-footer-meta {
+  .cma-editorial-footer .dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+    font-variant-numeric: tabular-nums;
     margin: 0;
   }
   .cma-footer-seal {
@@ -143,13 +191,18 @@ const { dateModified = "2026-12-24" } = Astro.props;
   .cma-footer-seal-item {
     line-height: 0;
   }
+  @media (max-width: 450px) {
+    .cma-editorial-footer .links {
+      column-gap: 15px;
+    }
+  }
   #ss_gmo_globalsign_img:focus-visible {
-    outline: 2px solid var(--accent-gold);
+    outline: 3px solid var(--focus);
     outline-offset: 4px;
     border-radius: 4px;
   }
   :global(html[data-theme="invert"]) .cma-footer-seal {
-    filter: invert(1) hue-rotate(180deg);
+    filter: none;
     background: #ffffff;
     padding: 6px 8px;
     border-radius: 6px;

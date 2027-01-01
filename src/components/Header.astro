@@ -1,53 +1,47 @@
 ---
-import OrbitalLogo from './OrbitalLogo.astro';
-
 interface Props {
-  versionText?: string;
   homeHref?: string;
 }
 
-const {
-  versionText = "参照定義：v2.1.1",
-  homeHref = "/"
-} = Astro.props;
+const { homeHref = "/" } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const navLinks = [
-  { href: "/framework/", label: "Framework", match: (p: string) => p.startsWith("/framework") },
-  { href: "/research/", label: "Research", match: (p: string) => p.startsWith("/research") },
-  { href: "/about/", label: "About", match: (p: string) => p.startsWith("/about") },
-  { href: "/contact/", label: "Contact", match: (p: string) => p.startsWith("/contact") },
-  { href: "/lab/", label: "AI Lab", match: (p: string) => p.startsWith("/lab") },
+  { href: "/framework/", label: "5層の考え方", match: (p: string) => p.startsWith("/framework") },
+  { href: "/research/", label: "研究資料", match: (p: string) => p.startsWith("/research") },
+  { href: "/about/", label: "研究者紹介", match: (p: string) => p.startsWith("/about") },
+  { href: "/contact/", label: "お問い合わせ", match: (p: string) => p.startsWith("/contact") },
 ];
 ---
 
-<header id="cma-header">
-  <div class="inner">
-    <a href={homeHref} class="brand-group" aria-label="CMA ホームへ">
-      <OrbitalLogo />
-      <div>
-        <div class="cma-title">CMA</div>
-        <div class="cma-sub">中村達希</div>
-      </div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={homeHref} aria-label="CMA 中村達希 ホーム">
+      <svg viewBox="0 0 32 32" width="34" height="34" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-linecap="round">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="7" stroke-width="1.8" />
+          <path d="M8 11.5h16M8 21.5h10" stroke-width="2.2" />
+          <path d="M8 16.5h16" stroke-width="1.2" opacity=".55" />
+        </g>
+        <circle cx="22.5" cy="21.5" r="2.1" fill="var(--rust)" />
+      </svg>CMA<span class="brand-name"><span class="jp-name">中村達希</span> <small lang="en">（TATSUKI NAKAMURA）</small></span>
     </a>
-    <div class="header-tools">
-      <button type="button" id="contrast-toggle" class="contrast-toggle" aria-pressed="false">白黒反転</button>
-      <p id="theme-status" class="visually-hidden" aria-live="polite"></p>
-      <div class="ver-badge">{versionText}</div>
-    </div>
-  </div>
-  <nav class="portal-subnav" aria-label="研究ポータルナビゲーション">
-    <ul>
+    <nav aria-label="メインメニュー">
       {navLinks.map((item) => {
         const isCurrent = item.match(pathname);
         return (
-          <li>
-            <a href={item.href} aria-current={isCurrent ? "page" : undefined}>
-              {item.label}
-            </a>
-          </li>
+          <a href={item.href} aria-current={isCurrent ? "page" : undefined}>
+            {item.label}
+          </a>
         );
       })}
-    </ul>
-  </nav>
+    </nav>
+    <button hidden class="toggle" id="contrast-toggle" type="button" aria-pressed="false">
+      <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M10 1.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" />
+      </svg>白黒反転
+    </button>
+    <span class="sr" id="theme-status" aria-live="polite"></span>
+  </div>
 </header>

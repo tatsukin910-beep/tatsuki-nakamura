@@ -152,15 +152,18 @@ const resolvedBibtex =
   }
   .cma-citation-title {
     margin: 0;
-    font-family: var(--font-serif);
+    font-family: var(--sans);
     font-size: 1.12rem;
-    color: var(--ink-primary, #1C1915);
+    color: var(--ink);
   }
   .cma-citation-doi-link {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
     font-weight: 700;
-    color: var(--accent-impact, #3A6085);
+    color: var(--impact);
     text-decoration: underline;
     text-underline-offset: 0.22em;
   }
@@ -190,27 +193,28 @@ const resolvedBibtex =
     color: var(--ink-secondary, #556270);
   }
   .cma-copy-btn {
-    min-height: 30px;
-    padding: 4px 12px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 14px;
     border-radius: 6px;
-    border: 1px solid var(--accent-gold-border, rgba(168, 123, 29, 0.28));
-    background: var(--surface-pure, #FFFFFF);
-    color: var(--ink-body, #242D38);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
+    border: 1px solid var(--rust-border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .cma-copy-btn:hover {
-    background: var(--surface-accent-soft, #FDF9EE);
-    border-color: var(--accent-gold, #A87B1D);
-    color: var(--accent-gold, #A87B1D);
+    background: var(--accent-soft);
+    border-color: var(--rust);
+    color: var(--rust);
   }
   .cma-copy-btn.is-copied {
-    background: var(--accent-gold, #A87B1D);
-    border-color: var(--accent-gold, #A87B1D);
-    color: #FFFFFF;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
   }
   .cma-citation-pre {
     margin: 0;

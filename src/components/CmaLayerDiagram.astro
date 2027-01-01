@@ -206,14 +206,15 @@
     margin-bottom: 14px;
   }
   .cma-diag-btn {
-    min-height: 38px;
-    padding: 6px 12px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 14px;
     border-radius: 999px;
-    border: 1px solid var(--cma-border);
-    background: var(--cma-surface);
-    color: var(--cma-secondary);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
     font: inherit;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 700;
     cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -300,10 +301,13 @@
     stroke-width: 1.6;
     transition: stroke 0.2s ease, stroke-width 0.2s ease, fill 0.2s ease;
   }
-  .cma-svg-node:hover rect,
-  .cma-svg-node:focus-visible rect {
+  .cma-svg-node:hover rect {
     stroke: var(--cma-gold);
     stroke-width: 2.2;
+  }
+  .cma-svg-node:focus-visible rect {
+    stroke: var(--focus);
+    stroke-width: 2.8;
   }
   .cma-svg-node:focus-visible {
     outline: none;

@@ -1,4 +1,5 @@
 ---
+import '../styles/common.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StructuredData, {
@@ -58,7 +59,7 @@ const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
 ---
 
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme-mode="tokens">
 <head>
   <!-- Google Tag Manager -->
   <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -98,8 +99,6 @@ const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
   <meta name="twitter:image" content={resolvedOgImage} />
   <meta name="twitter:image:alt" content={ogImageAlt} />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/style.css">
   <StructuredData
     pageType={pageType}
     title={title}
@@ -108,19 +107,33 @@ const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
     dateModified={dateModified}
     dateCreated={dateCreated}
   />
+  <script is:inline>
+    (function () {
+      var key = "cma-theme";
+      var root = document.documentElement;
+      var mq = window.matchMedia("(prefers-contrast: more)");
+      var manual = null;
+      try { manual = localStorage.getItem(key); } catch (e) {}
+      var on = manual ? manual === "invert" : mq.matches;
+      root.setAttribute("data-theme", on ? "invert" : "standard");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", on ? "#000000" : "#FAF8F5");
+    })();
+  </script>
   <slot name="head" />
 </head>
-<body>
+<body id="top">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PW9VCRS8"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip-link" href="#content">本文へ進む</a>
-  <div id="home" class:list={["cma-home-root", { "cma-standalone-root": standalone }]}>
-    {showHeader && <Header homeHref={homeHref} />}
-    <main id="content">
+  <div id="home" class:list={["cma-site-root", { "cma-standalone-root": standalone }]}>
+    {showHeader ? <Header homeHref={homeHref} /> : <slot name="header" />}
+    <main id="content" tabindex="-1">
       <slot />
     </main>
+    <slot name="after-main" />
     {showFooter ? <Footer dateModified={dateModified} /> : <slot name="footer" />}
   </div>
 
@@ -130,21 +143,40 @@ const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
       var root = document.documentElement;
       var btn = document.getElementById("contrast-toggle");
       var live = document.getElementById("theme-status");
-      function apply(on, announce) {
+      var mq = window.matchMedia("(prefers-contrast: more)");
+      var manual = null;
+      try { manual = localStorage.getItem(key); } catch (e) {}
+
+      function apply(on, save, announce) {
         root.setAttribute("data-theme", on ? "invert" : "standard");
         if (btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", on ? "#111111" : "#FAF8F5");
-        try { localStorage.setItem(key, on ? "invert" : "standard"); } catch (e) {}
-        if (announce && live) live.textContent = on ? "白黒反転にしました" : "標準の色に戻しました";
+        if (meta) meta.setAttribute("content", on ? "#000000" : "#FAF8F5");
+        if (save) {
+          manual = on ? "invert" : "standard";
+          try { localStorage.setItem(key, manual); } catch (e) {}
+        }
+        if (announce && live) {
+          live.textContent = on ? "黒い背景に白い文字で表示します" : "通常の配色に戻しました";
+        }
       }
-      var saved = null;
-      try { saved = localStorage.getItem(key); } catch (e) {}
-      var prefer = window.matchMedia("(prefers-contrast: more)").matches;
-      apply(saved ? saved === "invert" : prefer, false);
-      if (btn) btn.addEventListener("click", function () {
-        apply(root.getAttribute("data-theme") !== "invert", true);
-      });
+
+      if (btn) {
+        btn.hidden = false;
+      }
+      apply(root.getAttribute("data-theme") === "invert", false, false);
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          apply(root.getAttribute("data-theme") !== "invert", true, true);
+        });
+      }
+
+      if (mq && typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", function (e) {
+          if (!manual) apply(e.matches, false, false);
+        });
+      }
     })();
   </script>
 </body>
