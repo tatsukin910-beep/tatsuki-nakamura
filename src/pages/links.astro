@@ -61,29 +61,6 @@ const academicLinks: HubLink[] = [
     langEn: true,
     sublabelLangEn: true,
   },
-  {
-    href: 'https://tatsu97910.academia.edu/',
-    label: 'Academia.edu',
-    sublabel: 'tatsu97910.academia.edu',
-    langEn: true,
-    sublabelLangEn: true,
-    relMe: true,
-  },
-  {
-    href: 'https://paperlens.science/app/profile/tatsu97910',
-    label: 'PaperLens',
-    sublabel: '@tatsu97910',
-    langEn: true,
-    sublabelLangEn: true,
-    relMe: true,
-  },
-  {
-    href: 'https://tayo.jp/users/01KSZKVJV1J84SDB73DHN6CAX0',
-    label: 'Tayo',
-    sublabel: '研究者プロフィール',
-    langEn: true,
-    relMe: true,
-  },
 ];
 
 const socialLinks: HubLink[] = [
@@ -111,6 +88,32 @@ const socialLinks: HubLink[] = [
     sublabelLangEn: true,
     relMe: true,
   },
+];
+
+const moreLinks: HubLink[] = [
+  {
+    href: 'https://tatsu97910.academia.edu/',
+    label: 'Academia.edu',
+    sublabel: 'tatsu97910.academia.edu',
+    langEn: true,
+    sublabelLangEn: true,
+    relMe: true,
+  },
+  {
+    href: 'https://paperlens.science/app/profile/tatsu97910',
+    label: 'PaperLens',
+    sublabel: '@tatsu97910',
+    langEn: true,
+    sublabelLangEn: true,
+    relMe: true,
+  },
+  {
+    href: 'https://tayo.jp/users/01KSZKVJV1J84SDB73DHN6CAX0',
+    label: 'Tayo',
+    sublabel: '研究者プロフィール',
+    langEn: true,
+    relMe: true,
+  },
   {
     href: 'https://www.linkedin.com/in/tatsuki-nakamura',
     label: 'LinkedIn',
@@ -127,9 +130,6 @@ const socialLinks: HubLink[] = [
     sublabelLangEn: true,
     relMe: true,
   },
-];
-
-const creativeLinks: HubLink[] = [
   {
     href: 'https://g.dev/tatsukinakamura',
     label: 'Google Developers',
@@ -152,12 +152,6 @@ const creativeLinks: HubLink[] = [
     langEn: true,
     relMe: true,
   },
-];
-
-const jumpAnchors = [
-  { href: '#academic', label: '学術・コード' },
-  { href: '#social', label: '発信・SNS' },
-  { href: '#creative', label: '開発・音楽' },
 ];
 ---
 
@@ -210,14 +204,7 @@ const jumpAnchors = [
         </p>
       </header>
 
-      <!-- 2. ページ内アンカー（JS不要・3チップ） -->
-      <nav class="links-anchor-nav" aria-label="カテゴリへ移動">
-        {jumpAnchors.map((anchor) => (
-          <a href={anchor.href} class="links-chip">{anchor.label}</a>
-        ))}
-      </nav>
-
-      <!-- 3. 最優先（一次情報・公式サイト） -->
+      <!-- 2. 最優先（2件：一次情報・公式サイト） -->
       <section id="primary" class="links-group links-group--primary" aria-labelledby="heading-primary">
         <h2 id="heading-primary" class="links-group-title">最優先</h2>
         <ul class="links-list links-list--primary" role="list">
@@ -251,7 +238,7 @@ const jumpAnchors = [
         </ul>
       </section>
 
-      <!-- 4. 学術・コード -->
+      <!-- 3. 学術・コード（3件） -->
       <section id="academic" class="links-group" aria-labelledby="heading-academic">
         <h2 id="heading-academic" class="links-group-title">学術・コード</h2>
         <ul class="links-list" role="list">
@@ -280,9 +267,9 @@ const jumpAnchors = [
         </ul>
       </section>
 
-      <!-- 5. 発信・SNS -->
+      <!-- 4. 主な発信（3件） -->
       <section id="social" class="links-group" aria-labelledby="heading-social">
-        <h2 id="heading-social" class="links-group-title">発信・SNS</h2>
+        <h2 id="heading-social" class="links-group-title">主な発信</h2>
         <ul class="links-list" role="list">
           {socialLinks.map((item) => (
             <li>
@@ -309,11 +296,11 @@ const jumpAnchors = [
         </ul>
       </section>
 
-      <!-- 6. 開発・制作・音楽（控えめ表示） -->
-      <section id="creative" class="links-group links-group--quiet" aria-labelledby="heading-creative">
-        <h2 id="heading-creative" class="links-group-title links-group-title--quiet">開発・制作・音楽</h2>
+      <!-- 5. その他のプロフィール・制作物（8件・折りたたみ） -->
+      <details id="more-links" class="links-extra">
+        <summary>その他のプロフィール・制作物</summary>
         <ul class="links-list links-list--quiet" role="list">
-          {creativeLinks.map((item) => (
+          {moreLinks.map((item) => (
             <li>
               <a
                 href={item.href}
@@ -336,7 +323,7 @@ const jumpAnchors = [
             </li>
           ))}
         </ul>
-      </section>
+      </details>
     </div>
   </div>
 
@@ -409,6 +396,7 @@ const jumpAnchors = [
 
   .links-identity-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
@@ -426,21 +414,16 @@ const jumpAnchors = [
     border: 1px solid var(--accent-gold-border);
     padding: 3px 9px;
     border-radius: var(--radius-sm);
-    margin-bottom: 6px;
-  }
-
-  .links-identity-row .links-ver-badge {
-    margin-bottom: 0;
   }
 
   .links-contrast-btn {
     position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 30px;
-    padding: 2px 10px;
+    min-height: 44px;
+    padding: 6px 14px;
     font-family: var(--font-sans);
-    font-size: 0.74rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--ink-secondary);
     background: var(--surface-pure);
@@ -452,13 +435,6 @@ const jumpAnchors = [
     transition: background-color 0.16s, border-color 0.16s, color 0.16s;
   }
 
-  /* 見た目30pxのままタップ領域を上下左右へ広げる */
-  .links-contrast-btn::before {
-    content: "";
-    position: absolute;
-    inset: -7px -6px;
-  }
-
   .links-contrast-btn:hover {
     background: var(--surface-accent-soft);
     border-color: var(--accent-gold-border);
@@ -466,18 +442,18 @@ const jumpAnchors = [
   }
 
   .links-contrast-btn[aria-pressed="true"] {
-    background: #111;
-    color: #fff;
-    border-color: #111;
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
   }
 
   .links-contrast-btn:focus-visible {
-    outline: 3px solid var(--accent-gold);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
 
   .links-name {
-    font-family: var(--font-serif);
+    font-family: var(--sans);
     font-size: clamp(1.28rem, 3.6vw, 1.55rem);
     font-weight: 700;
     line-height: var(--leading-tight);
@@ -501,50 +477,6 @@ const jumpAnchors = [
     text-wrap: pretty;
   }
 
-  /* ── ページ内アンカーチップ ── */
-  .links-anchor-nav {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 8px;
-    min-inline-size: 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-block: 2px;
-  }
-
-  .links-anchor-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .links-chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 6px 14px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--ink-secondary);
-    background: var(--surface-tint);
-    border: 1px solid var(--border-subtle);
-    border-radius: 9999px;
-    text-decoration: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: background-color 0.16s, border-color 0.16s, color 0.16s;
-  }
-
-  .links-chip:hover {
-    background: var(--surface-accent-soft);
-    border-color: var(--accent-gold-border);
-    color: var(--ink-primary);
-  }
-
-  .links-chip:focus-visible {
-    outline: 3px solid var(--accent-gold) !important;
-    outline-offset: 3px !important;
-  }
-
   /* ── セクション共通 ── */
   .links-group {
     display: flex;
@@ -557,7 +489,7 @@ const jumpAnchors = [
   }
 
   .links-group-title {
-    font-family: var(--font-serif);
+    font-family: var(--sans);
     font-size: 0.98rem;
     font-weight: 700;
     line-height: var(--leading-tight);
@@ -568,15 +500,10 @@ const jumpAnchors = [
     text-wrap: balance;
   }
 
-  .links-group-title--quiet {
-    font-family: var(--font-sans);
-    font-size: 0.88rem;
-    color: var(--ink-secondary);
-    border-left-color: var(--border-warm);
-  }
-
   .links-list {
     list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -638,7 +565,7 @@ const jumpAnchors = [
   }
 
   .links-card-title {
-    font-family: var(--font-serif);
+    font-family: var(--sans);
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.45;
@@ -660,7 +587,7 @@ const jumpAnchors = [
     overflow-wrap: break-word;
   }
 
-  /* ── 3〜5. 標準リンク行・控えめなリンク行 ── */
+  /* ── 3〜5. 標準リンク行・折りたたみ内リンク行 ── */
   .links-row {
     display: flex;
     align-items: center;
@@ -737,6 +664,33 @@ const jumpAnchors = [
     color: var(--accent-gold-text);
   }
 
+  /* ── 5. その他のプロフィール・制作物（フッターと同トーンの折りたたみ） ── */
+  .links-extra {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .links-extra summary {
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+    padding: 6px 0;
+    align-content: center;
+  }
+
+  .links-extra summary:hover {
+    color: var(--rust);
+  }
+
+  .links-extra[open] summary {
+    margin-bottom: 10px;
+    color: var(--ink-primary);
+  }
+
   /* ── 最小限フッター ── */
   .links-footer {
     width: 100%;
@@ -792,6 +746,9 @@ const jumpAnchors = [
   }
 
   .links-footer-meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--accent-gold-text);
     font-weight: 600;
     text-decoration: underline;
@@ -800,8 +757,9 @@ const jumpAnchors = [
 
   .links-wrap a:focus-visible,
   .links-wrap button:focus-visible,
+  .links-wrap summary:focus-visible,
   .links-footer a:focus-visible {
-    outline: 3px solid var(--accent-gold) !important;
+    outline: 3px solid var(--focus) !important;
     outline-offset: 3px !important;
   }
 
@@ -851,7 +809,6 @@ const jumpAnchors = [
 
   @media (prefers-reduced-motion: reduce) {
     .links-contrast-btn,
-    .links-chip,
     .links-card,
     .links-row {
       transition: none !important;
