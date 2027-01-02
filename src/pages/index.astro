@@ -18,7 +18,7 @@ import PortalLayout from '../layouts/PortalLayout.astro';
       <p class="label" lang="en">Complex Multilayered Abuse</p>
       <h1><span>助けを求めにくく</span><span>なるのは、なぜか。</span></h1>
       <p class="premise">
-        ※ 当事者の経験を出発点とし、経験と理論を区別します<span class="nowrap" lang="en">（Experience ≠ Theory）</span>。
+        ※ 当事者の経験を出発点とし、経験と理論を区別します<span class="premise-note">（<span lang="en">Experience ≠ Theory</span>）。</span>
       </p>
     </div>
     <div>
@@ -239,6 +239,10 @@ import PortalLayout from '../layouts/PortalLayout.astro';
     font-size: 1rem;
     color: var(--sub);
     margin-top: 1.6rem;
+  }
+  .premise-note {
+    display: inline-block;
+    max-width: 100%;
   }
   .lead + .lead {
     margin-top: 0.8rem;

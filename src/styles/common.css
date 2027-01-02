@@ -246,6 +246,7 @@ svg {
 
 .site-header .bar {
   min-height: 90px;
+  flex-wrap: wrap;
   gap: clamp(18px, 2.7vw, 36px);
   padding-block: 16px;
 }
@@ -260,10 +261,16 @@ svg {
 
 .site-header .brand {
   gap: 11px;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
   font: bold 1.7rem var(--serif);
   letter-spacing: 0.025em;
   color: var(--ink);
+}
+
+.site-header .brand svg {
+  flex-shrink: 0;
 }
 
 .site-header .brand:hover {
@@ -276,6 +283,7 @@ svg {
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 0.25em;
+  min-width: 0;
   font: 600 calc(1.12rem + 2px) var(--sans);
   letter-spacing: 0.04em;
   border-left: 1px solid var(--line);
@@ -285,7 +293,7 @@ svg {
 .site-header .brand-name small {
   font-size: calc(0.7rem + 2px);
   color: var(--sub);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .site-header nav {

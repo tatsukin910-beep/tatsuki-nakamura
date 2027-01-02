@@ -175,20 +175,24 @@
       });
     });
 
+    function toggleNode(node) {
+      var target = node.getAttribute("data-node") || "ALL";
+      var current = root.querySelector(".cma-diag-btn.is-active");
+      if (current && current.getAttribute("data-layer") === target) {
+        selectLayer("ALL");
+      } else {
+        selectLayer(target);
+      }
+    }
+
     nodes.forEach(function (node) {
       node.addEventListener("click", function () {
-        var target = node.getAttribute("data-node") || "ALL";
-        var current = root.querySelector(".cma-diag-btn.is-active");
-        if (current && current.getAttribute("data-layer") === target) {
-          selectLayer("ALL");
-        } else {
-          selectLayer(target);
-        }
+        toggleNode(node);
       });
       node.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
           e.preventDefault();
-          node.click();
+          toggleNode(node);
         }
       });
     });
